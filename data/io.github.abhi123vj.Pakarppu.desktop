@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Pakarppu
+GenericName=Clipboard History
+Comment=Search and reuse what you copied
+Exec=pakarppu
+Icon=io.github.abhi123vj.Pakarppu
+Categories=Utility;GTK;
+Keywords=clipboard;copy;paste;history;
+StartupNotify=true

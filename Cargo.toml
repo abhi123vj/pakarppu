@@ -1,0 +1,36 @@
+[package]
+name = "pakarppu"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Native clipboard history for Ubuntu"
+license = "MIT"
+repository = "https://github.com/abhi123vj/pakarppu"
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_7"] }
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "global_shortcuts", "remote_desktop", "screencast"] }
+async-channel = "2.5"
+futures-util = { version = "0.3", default-features = false }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "tiff", "webp"] }
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+rusqlite = { version = "0.44", features = ["bundled", "functions"] }
+rustix = { version = "1", features = ["event"] }
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.11"
+thiserror = "2"
+toml = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+x11rb = { version = "0.14", features = ["res", "xfixes"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+strip = true
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"

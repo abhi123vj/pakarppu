@@ -1,0 +1,180 @@
+/* Colours of the popup. Everything else follows the desktop's style. */
+.clipboard {
+  --window-bg-color: #fafafa;
+  --window-fg-color: #202124;
+  --dialog-bg-color: #fafafa;
+  --popover-bg-color: #ffffff;
+  --accent-bg-color: #2b7a6c;
+  --accent-fg-color: #ffffff;
+  --accent-color: #23695d;
+  --item-bg: #ffffff;
+  --item-hover: #f0f1f3;
+  --item-selected: #dcefeb;
+  --item-border: #dfe1e5;
+  --quiet: #5f6368;
+  border-radius: 14px;
+}
+
+.clipboard.dark {
+  --window-bg-color: #202124;
+  --window-fg-color: #e8eaed;
+  --dialog-bg-color: #292b2e;
+  --popover-bg-color: #292b2e;
+  --accent-bg-color: #62b5a5;
+  --accent-fg-color: #10201d;
+  --accent-color: #7cc9ba;
+  --item-bg: #292b2e;
+  --item-hover: #34373a;
+  --item-selected: #2f4541;
+  --item-border: #3a3d40;
+  --quiet: #9aa0a6;
+}
+
+.clipboard .dim-label,
+.clipboard .quiet {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.clipboard .search {
+  min-height: 38px;
+  border-radius: 10px;
+  background-color: var(--item-bg);
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--item-border);
+}
+
+.clipboard .search:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent-bg-color);
+}
+
+.clipboard .filters {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.clipboard .filters > toggle {
+  min-height: 26px;
+  padding: 0 11px;
+  border-radius: 13px;
+  font-size: 0.9em;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+.clipboard .filters > toggle:checked {
+  color: var(--accent-color);
+  background-color: var(--item-selected);
+  box-shadow: none;
+  font-weight: bold;
+}
+
+.clipboard-list {
+  background: none;
+  padding: 0 10px 8px;
+}
+
+.clipboard-list > row {
+  margin: 2px 0;
+  padding: 0;
+  border-radius: 10px;
+  background-color: var(--item-bg);
+  outline: none;
+  transition: background-color 100ms ease-out;
+}
+
+/* Inside the row, so that the whole row reacts to clicks. */
+.clipboard-list .entry {
+  padding: 7px 12px 5px;
+}
+
+.clipboard-list > row:hover {
+  background-color: var(--item-hover);
+}
+
+.clipboard-list > row:selected {
+  color: inherit;
+  background-color: var(--item-selected);
+  box-shadow: inset 0 0 0 1px var(--accent-bg-color);
+}
+
+.clipboard-list > header {
+  padding: 8px 4px 2px;
+}
+
+.clipboard-list .title {
+  font-weight: bold;
+}
+
+.clipboard-list .code {
+  font-family: monospace;
+  font-size: 0.92em;
+}
+
+.clipboard-list .thumbnail {
+  border-radius: 6px;
+  background-color: alpha(currentColor, 0.07);
+}
+
+.clipboard-list .number {
+  font-size: 0.8em;
+  font-feature-settings: "tnum";
+  color: var(--quiet);
+}
+
+/* The buttons share the line of the details, where they hide no content. */
+.clipboard-list .actions {
+  opacity: 0;
+  transition: opacity 100ms ease-out;
+}
+
+.clipboard-list > row:hover .actions,
+.clipboard-list > row:selected .actions {
+  opacity: 1;
+}
+
+.clipboard-list .actions button {
+  min-width: 24px;
+  min-height: 20px;
+  padding: 0;
+  border-radius: 6px;
+  -gtk-icon-size: 14px;
+}
+
+.clipboard-list .pinned {
+  color: var(--accent-color);
+}
+
+.clipboard .footer {
+  min-height: 34px;
+  padding: 0 12px;
+  border-top: 1px solid var(--item-border);
+  font-size: 0.85em;
+  color: var(--quiet);
+}
+
+.clipboard .footer .key {
+  padding: 0 5px;
+  border-radius: 5px;
+  color: var(--window-fg-color);
+  background-color: alpha(currentColor, 0.1);
+}
+
+.clipboard .footer button {
+  min-height: 24px;
+  padding: 0 10px;
+}
+
+.clipboard .editor {
+  font-family: monospace;
+  background: none;
+}
+
+.clipboard .large-picture {
+  margin: 0 12px;
+}
+
+.clipboard statuspage.compact image.icon {
+  -gtk-icon-size: 64px;
+}
