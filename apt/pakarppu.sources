@@ -1,0 +1,16 @@
+Types: deb
+URIs: https://abhi123vj.github.io/pakarppu/apt
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By:
+ -----BEGIN PGP PUBLIC KEY BLOCK-----
+ .
+ mDMEay0E9RYJKwYBBAHaRw8BAQdA+WFGYzI/M6M5qzSEs24n+4M+lM/tuTBHH6Zj
+ CU65rMK0RVBha2FycHB1IEFQVCByZXBvc2l0b3J5IDw0NTM5MjI5OCthYmhpMTIz
+ dmpAdXNlcnMubm9yZXBseS5naXRodWIuY29tPoiQBBMWCgA4FiEE1FnOyWsbTBVo
+ nCu+T2PiEezYNdYFAmstBPUCGwMFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AACgkQ
+ T2PiEezYNdZOUQD+OxRccRIqRDgavAljDOThQdu2As9GuR6y0p7e+bmOO/cA/3uh
+ Pdk49GcqLvzdM9M6sJKbroY1lSzEW0ur8Pvj30oM
+ =gBtx
+ -----END PGP PUBLIC KEY BLOCK-----
