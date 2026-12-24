@@ -378,6 +378,9 @@ impl Popup {
         self.companion.prepare().await;
         self.window.present();
         self.focus_list();
+        // The frames that `refresh` waited for can pass before the window is
+        // shown, and the list then stays where it was when it was closed.
+        self.scroll_after_layout(0.0);
         for message in self.messages.take() {
             self.toasts.add_toast(adw::Toast::new(&message));
         }
@@ -394,6 +397,8 @@ impl Popup {
             dialog.force_close();
         }
         let was_visible = self.window.is_visible();
+        // Otherwise the next opening shows the old position for a moment.
+        self.scroller.vadjustment().set_value(0.0);
         self.window.set_visible(false);
         // Frees the images, and lets the next opening start afresh.
         self.reload.set(self.reload.get() + 1);
