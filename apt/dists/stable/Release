@@ -2,11 +2,11 @@ Origin: Pakarppu
 Label: Pakarppu
 Suite: stable
 Codename: stable
-Date: Thu, 24 Dec 2026 20:47:49 +0000
+Date: Thu, 24 Dec 2026 21:17:25 +0000
 Architectures: amd64
 Components: main
 Description: Pakarppu, a clipboard history for GNOME
 Acquire-By-Hash: yes
 SHA256:
- 64b5953e9a6450c43d3ec41031d28a2e27bba16f68203637aef1f8acff7d082f 1940 main/binary-amd64/Packages
- 71d5e7d7833c2f86098982b9233feabbfc2f4193d7031ed930bde6a851213bdd 807 main/binary-amd64/Packages.gz
+ 9c546e1a04b51eaab0688dfa006f1914a6b74a47347bd50539ea9e97a52b8a77 2985 main/binary-amd64/Packages
+ 7fec0d97f89d6feb11968afc4a32aedd7acc316dcfaf5a9fa1fd4a762b3c3802 922 main/binary-amd64/Packages.gz

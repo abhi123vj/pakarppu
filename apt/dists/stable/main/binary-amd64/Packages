@@ -41,3 +41,26 @@ Description: clipboard history for GNOME
  Includes an optional GNOME Shell extension, off by default, which opens the
  popup at the mouse and pastes without the Remote Desktop permission.
 
+Package: pakarppu
+Version: 0.2.1
+Architecture: amd64
+Maintainer: Abhiram <45392298+abhi123vj@users.noreply.github.com>
+Installed-Size: 13740
+Depends: libadwaita-1-0 (>= 1.7~alpha), libc6 (>= 2.39), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libpango-1.0-0 (>= 1.14.0)
+Recommends: xdg-desktop-portal-gnome, xwayland, gnome-shell-ubuntu-extensions
+Conflicts: ubuntu-clipboard
+Replaces: ubuntu-clipboard
+Filename: pool/pakarppu_0.2.1_amd64.deb
+Size: 4026848
+MD5sum: 755e498ff064ff25ba14c489535b768d
+SHA1: 2e79387f0ddabda869fdde8e28f7c565aca2222c
+SHA256: 4050958ee145b901c9ae81bc28e3a01b73abc6e7d3d6baa37424ef1173de5e5b
+Section: utils
+Priority: optional
+Description: clipboard history for GNOME
+ Keeps a searchable history of copied text, files and images on this
+ computer, opens with a keyboard shortcut, and can paste the chosen item.
+ .
+ Includes an optional GNOME Shell extension, off by default, which opens the
+ popup at the mouse and pastes without the Remote Desktop permission.
+
