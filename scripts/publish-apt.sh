@@ -22,7 +22,8 @@ gpg --list-secret-keys "$key" > /dev/null
 
 work=$(mktemp -d)
 site=$work/site
-clean() { git worktree remove --force "$site" 2> /dev/null || true; rm -rf "$work"; }
+repo=$PWD
+clean() { cd "$repo"; git worktree remove --force "$site" 2> /dev/null || true; rm -rf "$work"; }
 trap clean EXIT
 git fetch --quiet origin gh-pages
 git worktree add --quiet --detach "$site" origin/gh-pages
@@ -87,5 +88,11 @@ fi
 git add -A .
 if git diff --cached --quiet; then echo "Nothing to publish."; exit; fi
 git commit --quiet -m "Publish Pakarppu $version to the apt repository"
-git push origin HEAD:gh-pages
+# The larger buffer sends the package in one piece. GitHub refused it in chunks.
+git -c http.postBuffer=67108864 push origin HEAD:gh-pages
+# Git can report success after a broken connection, so ask GitHub.
+if [ "$(git ls-remote origin refs/heads/gh-pages | cut -f1)" != "$(git rev-parse HEAD)" ]; then
+  echo "The push did not arrive. Nothing was published." >&2
+  exit 1
+fi
 echo "Published $version. GitHub needs a minute or two to show it."
