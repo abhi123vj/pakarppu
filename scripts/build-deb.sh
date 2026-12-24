@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds target/deb/pakarppu_<version>_<architecture>.deb.
-# Set DEB_MAINTAINER="Name <address>" before giving the package to others.
+# Set DEB_MAINTAINER="Name <address>" to build it under another name.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
 id=io.github.abhi123vj.Pakarppu
@@ -11,6 +11,8 @@ out=target/deb
 root=$out/root
 package=$out/${name}_${version}_$arch.deb
 
+# Keeps the folders of this computer out of the program.
+export RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$PWD=/build"
 cargo build --release --locked
 rm -rf "$root"
 install -D -m 755 "target/release/$name" "$root/usr/bin/$name"
@@ -18,6 +20,7 @@ install -D -m 644 "data/$id.desktop" "$root/usr/share/applications/$id.desktop"
 (cd data/icons && find hicolor -type f -exec install -D -m 644 {} "$OLDPWD/$root/usr/share/icons/{}" \;)
 install -D -m 644 LICENSE "$root/usr/share/doc/$name/copyright"
 install -D -m 644 README.md "$root/usr/share/doc/$name/README.md"
+scripts/third-party-licenses.py > "$root/usr/share/doc/$name/THIRD-PARTY-LICENSES.txt"
 
 # dpkg-shlibdeps finds the libraries and their minimum versions. It expects a
 # source package around it.
@@ -31,7 +34,7 @@ cat > "$root/DEBIAN/control" <<CONTROL
 Package: $name
 Version: $version
 Architecture: $arch
-Maintainer: ${DEB_MAINTAINER:-Local build <root@localhost>}
+Maintainer: ${DEB_MAINTAINER:-Abhiram <45392298+abhi123vj@users.noreply.github.com>}
 Installed-Size: $(du -sk --exclude=DEBIAN "$root" | cut -f1)
 Depends: $depends
 Recommends: xdg-desktop-portal-gnome, xwayland, gnome-shell-ubuntu-extensions

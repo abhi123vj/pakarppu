@@ -14,7 +14,16 @@ Developed and tested on Ubuntu 26.04 with GNOME 50 on Wayland. Other systems are
 
 ## Install
 
-Build the package, then install it:
+On Ubuntu 26.04, for 64-bit Intel and AMD. Add the repository once, then install:
+
+    sudo wget -O /etc/apt/sources.list.d/pakarppu.sources https://abhi123vj.github.io/pakarppu/apt/pakarppu.sources
+    sudo apt update
+    sudo apt install pakarppu
+
+New versions then arrive with the other updates of the system. The package is also on the
+[releases page](https://github.com/abhi123vj/pakarppu/releases).
+
+### Build it yourself
 
     sudo apt install libgtk-4-dev libadwaita-1-dev dpkg-dev    # needed for building only
     scripts/build-deb.sh
@@ -53,8 +62,9 @@ the package:
 
 ## Update
 
-Install the new package, then restart the application, because the old version keeps running:
+Install the new version, then restart the application, because the old one keeps running:
 
+    sudo apt update && sudo apt install pakarppu
     gapplication action io.github.abhi123vj.Pakarppu quit
     pakarppu --background
 
@@ -73,6 +83,7 @@ them:
 
     gapplication action io.github.abhi123vj.Pakarppu quit
     sudo apt remove pakarppu
+    sudo rm -f /etc/apt/sources.list.d/pakarppu.sources
 
 This keeps your history and settings. To delete them too, along with the autostart entry:
 
