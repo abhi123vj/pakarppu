@@ -1,0 +1,8 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-cairo+trim+notray-cfg", "n": 200, "task": "start", "metric": "start", "ms": 201.5, "cpu": 196.3}
+{"label": "hw-cairo+trim+notray-cfg", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 260.5, "pss": 116.0, "uss": 104.2, "anon": 100.9}, "app": {"rss": 50.2, "pss": 15.6, "uss": 14.5, "anon": 8.8}, "hwm": 50.2, "threads": 9}
+{"label": "hw-cairo+trim+notray-cfg", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 260.4, "pss": 114.9, "uss": 102.8, "anon": 99.4}, "app": {"rss": 65.7, "pss": 25.7, "uss": 23.4, "anon": 17.3}, "hwm": 74.4, "threads": 12}
+{"label": "hw-cairo+trim+notray-cfg", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 268.82, "app_cpu": 0.0, "app_wakes": 0}
+{"label": "hw-cairo+trim+notray-cfg", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[71390]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

@@ -1,0 +1,12 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "copyous", "n": 50, "task": "big", "metric": "start", "ms": 93.9, "shell_stall": 49.8}
+{"label": "copyous", "n": 50, "task": "big", "metric": "memory", "at": "before", "shell": {"rss": 278.4, "pss": 138.3, "uss": 125.4, "anon": 121.5}}
+{"label": "copyous", "n": 50, "task": "big", "metric": "text", "shell_cpu": 486.6, "app_cpu": 0}
+{"label": "copyous", "n": 50, "task": "big", "metric": "peak", "what": "text", "shell_anon": 278.3, "app_anon": 0}
+{"label": "copyous", "n": 50, "task": "big", "metric": "memory", "at": "after text", "shell": {"rss": 378.6, "pss": 238.5, "uss": 225.5, "anon": 221.6}}
+{"label": "copyous", "n": 50, "task": "big", "metric": "file", "shell_cpu": 222.8, "app_cpu": 0}
+{"label": "copyous", "n": 50, "task": "big", "metric": "peak", "what": "file", "shell_anon": 283.1, "app_anon": 0}
+{"label": "copyous", "n": 50, "task": "big", "metric": "memory", "at": "after file", "shell": {"rss": 410.9, "pss": 273.6, "uss": 257.9, "anon": 253.9}}
+{"label": "copyous", "n": 50, "task": "big", "metric": "js-errors", "lines": ["(gnome-shell:78122): Gjs-WARNING **: 19:23:14.752: JS ERROR: ImportError: Unable to load file async from: file://RUN/bench.oiqF1P/home/.local/share/copyous@boerdereinar.dev/highlight.min.js (Error opening file RUN/bench.oiqF1P/home/.local/share/copyous@boerdereinar.dev/highlight.min.js: No such file or directory)"]}
+
+gnome-shell-calendar-server[78366]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

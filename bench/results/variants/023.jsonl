@@ -1,0 +1,18 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "start", "ms": 100.8, "cpu": 96.1}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 260.1, "pss": 116.7, "uss": 105.1, "anon": 101.8}, "app": {"rss": 51.6, "pss": 13.6, "uss": 9.0, "anon": 9.0}, "hwm": 51.6, "threads": 13}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "open", "shell_cpu": 31.8, "app_cpu": 172.0, "ms": 213.1, "shell_stall": 2.5, "i": 0}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "open", "shell_cpu": 23.6, "app_cpu": 34.4, "ms": 61.1, "shell_stall": 2.0, "i": 1}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "open", "shell_cpu": 23.4, "app_cpu": 37.7, "ms": 65.2, "shell_stall": 1.9, "i": 2}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "open", "shell_cpu": 23.6, "app_cpu": 24.9, "ms": 49.9, "shell_stall": 2.7, "i": 3}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "open", "shell_cpu": 24.2, "app_cpu": 25.6, "ms": 49.2, "shell_stall": 1.6, "i": 4}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "open", "shell_cpu": 22.2, "app_cpu": 26.9, "ms": 49.0, "shell_stall": 1.7, "i": 5}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 258.0, "pss": 114.4, "uss": 103.0, "anon": 99.7}, "app": {"rss": 177.5, "pss": 53.3, "uss": 41.5, "anon": 41.5}, "hwm": 177.5, "threads": 23}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 207.26, "app_cpu": 0.92, "app_wakes": 15}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 16.0, "app_cpu": 34.0, "i": 0}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 12.5, "app_cpu": 29.4, "i": 1}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 16.1, "app_cpu": 33.0, "i": 2}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 9.1, "app_cpu": 29.5, "i": 3}
+{"label": "hw-page40", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[109059]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

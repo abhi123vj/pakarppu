@@ -1,0 +1,12 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "start", "ms": 101.0, "cpu": 87.9}
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "memory", "at": "0", "shell": {"rss": 256.6, "pss": 109.4, "uss": 101.2, "anon": 97.9}, "app": {"rss": 52.7, "pss": 11.9, "uss": 9.0, "anon": 9.0}, "hwm": 52.7, "threads": 13}
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "memory", "at": "300 copies, 10 openings", "shell": {"rss": 258.1, "pss": 110.6, "uss": 102.0, "anon": 98.7}, "app": {"rss": 189.9, "pss": 64.6, "uss": 53.5, "anon": 53.2}, "hwm": 189.9, "threads": 21}
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "memory", "at": "600 copies, 20 openings", "shell": {"rss": 257.8, "pss": 113.0, "uss": 101.7, "anon": 98.3}, "app": {"rss": 189.9, "pss": 70.1, "uss": 61.6, "anon": 53.2}, "hwm": 189.9, "threads": 21}
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "memory", "at": "900 copies, 30 openings", "shell": {"rss": 258.0, "pss": 110.6, "uss": 101.8, "anon": 98.5}, "app": {"rss": 189.9, "pss": 68.2, "uss": 61.6, "anon": 53.2}, "hwm": 189.9, "threads": 21}
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "memory", "at": "1200 copies, 40 openings", "shell": {"rss": 258.1, "pss": 110.5, "uss": 101.9, "anon": 98.6}, "app": {"rss": 189.9, "pss": 62.4, "uss": 53.3, "anon": 53.2}, "hwm": 189.9, "threads": 21}
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "memory", "at": "1500 copies, 50 openings", "shell": {"rss": 258.5, "pss": 110.6, "uss": 102.3, "anon": 99.0}, "app": {"rss": 189.9, "pss": 61.3, "uss": 53.2, "anon": 53.2}, "hwm": 189.9, "threads": 21}
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "memory", "at": "1800 copies, 60 openings", "shell": {"rss": 258.5, "pss": 110.8, "uss": 102.3, "anon": 99.0}, "app": {"rss": 189.9, "pss": 63.3, "uss": 53.2, "anon": 53.2}, "hwm": 189.9, "threads": 21}
+{"label": "pakarppu", "n": 200, "task": "soak", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[90908]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

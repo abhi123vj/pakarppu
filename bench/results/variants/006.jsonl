@@ -1,0 +1,18 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "start", "ms": 100.7, "cpu": 100.0}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 262.6, "pss": 114.9, "uss": 106.6, "anon": 103.2}, "app": {"rss": 51.6, "pss": 13.4, "uss": 9.0, "anon": 9.0}, "hwm": 51.6, "threads": 13}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "open", "shell_cpu": 32.0, "app_cpu": 218.7, "ms": 263.5, "shell_stall": 2.2, "i": 0}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "open", "shell_cpu": 23.1, "app_cpu": 95.6, "ms": 108.6, "shell_stall": 1.6, "i": 1}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "open", "shell_cpu": 25.0, "app_cpu": 103.7, "ms": 116.7, "shell_stall": 1.9, "i": 2}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "open", "shell_cpu": 28.1, "app_cpu": 85.4, "ms": 100.8, "shell_stall": 1.8, "i": 3}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "open", "shell_cpu": 27.9, "app_cpu": 85.3, "ms": 99.6, "shell_stall": 2.1, "i": 4}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "open", "shell_cpu": 23.7, "app_cpu": 83.4, "ms": 100.9, "shell_stall": 2.4, "i": 5}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 260.1, "pss": 112.3, "uss": 104.1, "anon": 100.7}, "app": {"rss": 172.1, "pss": 45.8, "uss": 36.1, "anon": 36.0}, "hwm": 188.3, "threads": 20}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 142.78, "app_cpu": 0.9, "app_wakes": 22}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 13.3, "app_cpu": 88.0, "i": 0}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 9.1, "app_cpu": 46.9, "i": 1}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 13.9, "app_cpu": 45.9, "i": 2}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 5.8, "app_cpu": 54.1, "i": 3}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[93692]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

@@ -1,0 +1,12 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "start", "ms": 100.8, "cpu": 94.9}
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "memory", "at": "before", "shell": {"rss": 260.0, "pss": 120.0, "uss": 104.1, "anon": 100.7}, "app": {"rss": 52.9, "pss": 18.9, "uss": 17.2, "anon": 9.0}, "hwm": 52.9, "threads": 13}
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "text", "shell_cpu": 82.0, "app_cpu": 39.6}
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "peak", "what": "text", "shell_anon": 116.2, "app_anon": 37.6}
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "memory", "at": "after text", "shell": {"rss": 269.2, "pss": 129.2, "uss": 113.3, "anon": 109.9}, "app": {"rss": 81.5, "pss": 47.6, "uss": 45.8, "anon": 37.6}, "hwm": 90.4, "threads": 13}
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "file", "shell_cpu": 22.3, "app_cpu": 83.3}
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "peak", "what": "file", "shell_anon": 115.2, "app_anon": 72.3}
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "memory", "at": "after file", "shell": {"rss": 274.2, "pss": 139.3, "uss": 118.9, "anon": 114.9}, "app": {"rss": 98.2, "pss": 64.8, "uss": 62.5, "anon": 53.5}, "hwm": 121.2, "threads": 13}
+{"label": "pakarppu", "n": 50, "task": "big", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[80643]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

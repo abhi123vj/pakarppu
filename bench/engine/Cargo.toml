@@ -1,0 +1,11 @@
+[package]
+name = "engine-bench"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+pakarppu = { path = "../.." }
+rusqlite = "0.44"
+image = { version = "0.25", default-features = false, features = ["png"] }
+[profile.release]
+debug = 1
+[workspace]

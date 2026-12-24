@@ -1,0 +1,18 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "start", "ms": 100.8, "cpu": 99.8}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 259.7, "pss": 112.0, "uss": 103.6, "anon": 100.2}, "app": {"rss": 53.0, "pss": 14.0, "uss": 9.0, "anon": 9.0}, "hwm": 53.0, "threads": 13}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "open", "shell_cpu": 21.2, "app_cpu": 91.3, "ms": 111.6, "shell_stall": 2.2, "i": 0}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "open", "shell_cpu": 28.3, "app_cpu": 87.4, "ms": 109.0, "shell_stall": 3.1, "i": 1}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "open", "shell_cpu": 32.4, "app_cpu": 89.1, "ms": 98.8, "shell_stall": 2.7, "i": 2}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "open", "shell_cpu": 30.6, "app_cpu": 106.3, "ms": 118.4, "shell_stall": 2.7, "i": 3}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "open", "shell_cpu": 32.5, "app_cpu": 90.7, "ms": 99.6, "shell_stall": 1.9, "i": 4}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "open", "shell_cpu": 26.8, "app_cpu": 81.5, "ms": 99.2, "shell_stall": 2.3, "i": 5}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 260.7, "pss": 113.7, "uss": 103.2, "anon": 99.8}, "app": {"rss": 78.9, "pss": 38.5, "uss": 36.4, "anon": 28.0}, "hwm": 78.9, "threads": 19}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 172.99, "app_cpu": -0.77, "app_wakes": 3}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 16.0, "app_cpu": 90.3, "i": 0}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 12.3, "app_cpu": 49.9, "i": 1}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 15.7, "app_cpu": 48.7, "i": 2}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 8.8, "app_cpu": 40.7, "i": 3}
+{"label": "hw-cairo", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[101022]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

@@ -1,0 +1,16 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "start", "ms": 100.9, "cpu": 94.4}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "display", "mode": "2560x1600@165.000", "scale": 1.0}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 41.7, "app_cpu": 191.6, "ms": 220.3, "shell_stall": 2.3, "i": 0}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 44.5, "app_cpu": 60.9, "ms": 50.5, "shell_stall": 1.5, "i": 1}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 43.7, "app_cpu": 66.2, "ms": 56.5, "shell_stall": 1.8, "i": 2}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 40.9, "app_cpu": 52.0, "ms": 44.3, "shell_stall": 1.9, "i": 3}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 38.1, "app_cpu": 53.5, "ms": 46.0, "shell_stall": 2.0, "i": 4}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "memory", "at": "idle", "shell": {"rss": 261.9, "pss": 117.4, "uss": 105.9, "anon": 102.5}, "app": {"rss": 169.9, "pss": 44.1, "uss": 33.3, "anon": 33.3}, "hwm": 174.9, "threads": 20}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "scroll down", "frames_per_s": 165, "interval_median": 6.1, "interval_p95": 6.3, "interval_max": 29.0, "late_percent": 1.4, "work_median": 0.5, "work_p95": 0.7, "app_cpu_percent": 33, "shell_cpu_percent": 9}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "scroll fast", "frames_per_s": 168, "interval_median": 6.1, "interval_p95": 6.3, "interval_max": 18.2, "late_percent": 0.6, "work_median": 0.5, "work_p95": 0.8, "app_cpu_percent": 64, "shell_cpu_percent": 8}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "memory", "at": "open", "shell": {"rss": 278.0, "pss": 133.0, "uss": 121.2, "anon": 117.9}, "app": {"rss": 183.2, "pss": 57.4, "uss": 46.6, "anon": 46.6}, "hwm": 183.2, "threads": 20}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "memory", "at": "hidden", "shell": {"rss": 277.3, "pss": 132.3, "uss": 120.6, "anon": 117.2}, "app": {"rss": 172.6, "pss": 46.7, "uss": 36.0, "anon": 35.9}, "hwm": 180.1, "threads": 20}
+{"label": "vulkan-1", "n": 200, "task": "scroll", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[332887]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

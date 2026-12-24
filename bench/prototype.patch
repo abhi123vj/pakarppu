@@ -1,0 +1,504 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -9,12 +9,10 @@
+ 
+ [dependencies]
+ adw = { package = "libadwaita", version = "0.9", features = ["v1_7"] }
+-ashpd = { version = "0.14", default-features = false, features = ["async-io", "global_shortcuts", "remote_desktop", "screencast"] }
+ async-channel = "2.5"
+ futures-util = { version = "0.3", default-features = false }
+ gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }
+ image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "tiff", "webp"] }
+-ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+ rusqlite = { version = "0.44", features = ["bundled", "functions"] }
+ rustix = { version = "1", features = ["event"] }
+ serde = { version = "1", features = ["derive"] }
+@@ -30,6 +28,8 @@
+ 
+ [profile.release]
+ strip = true
++lto = "fat"
++codegen-units = 1
+ 
+ [lints.clippy]
+ unwrap_used = "warn"
+--- a/src/ui/popup.rs
++++ b/src/ui/popup.rs
+@@ -347,18 +347,24 @@
+     }
+ 
+     async fn load_and_present(self: &Rc<Self>) {
++        let t0 = Instant::now();
+         self.search.set_text("");
+         self.filters.set_active_name(Some("all"));
+         if let Some(callback) = &*self.opening.borrow() {
+             callback();
+         }
++        let banner = t0.elapsed();
+         if !self.refresh(Select::Recent).await {
+             // Another call is already opening the popup.
+             return;
+         }
++        let listed = t0.elapsed();
+         self.companion.prepare().await;
++        let prepared = t0.elapsed();
+         self.window.present();
++        let presented = t0.elapsed();
+         self.focus_list();
++        eprintln!("BENCH open banner={:?} list={:?} prepare={:?} present={:?} focus={:?}", banner, listed - banner, prepared - listed, presented - prepared, t0.elapsed() - presented);
+         if let Some(message) = self.message.take() {
+             self.toasts.add_toast(adw::Toast::new(&message));
+         }
+@@ -380,6 +386,17 @@
+         self.shown.replace(None);
+         self.entries.remove_all();
+         self.thumbnails.schedule();
++        if std::env::var_os("BENCH_UNREALIZE").is_some() {
++            gtk::prelude::WidgetExt::unrealize(&self.window);
++        }
++        if std::env::var_os("BENCH_TRIM").is_some() {
++            glib::timeout_add_local_once(Duration::from_millis(300), || {
++                unsafe extern "C" { fn malloc_trim(pad: usize) -> i32; }
++                let t = Instant::now();
++                unsafe { malloc_trim(0); }
++                eprintln!("BENCH trim={:?}", t.elapsed());
++            });
++        }
+     }
+ 
+     fn connect(self: &Rc<Self>) {
+@@ -713,17 +730,20 @@
+ 
+     /// Returns false when a newer reload took over.
+     async fn refresh(self: &Rc<Self>, select: Select) -> bool {
++        let started = Instant::now();
+         let ticket = self.reload.get() + 1;
+         self.reload.set(ticket);
+         let wanted = self.wanted();
+         let (search, filter) = wanted.clone();
+         let result = self
+-            .in_background(move |engine| engine.list(&search, filter, MAX_SHOWN))
++            .in_background(move |engine| engine.list(&search, filter, std::env::var("BENCH_PAGE").ok().and_then(|v| v.parse().ok()).unwrap_or(MAX_SHOWN)))
+             .await;
+         if self.reload.get() != ticket {
+             return false;
+         }
+         let Some(entries) = result else { return true };
++        let ui = Instant::now();
++        eprintln!("BENCH query={:?} rows={}", started.elapsed(), entries.len());
+         let new = items(entries, &wanted.0);
+ 
+         // Keys must keep working when the focused row goes away.
+@@ -783,6 +803,7 @@
+             Select::Current => scrolled,
+         });
+         self.thumbnails.schedule();
++        eprintln!("BENCH refresh_ui={:?} total={:?}", ui.elapsed(), started.elapsed());
+         true
+     }
+ 
+--- a/src/tray.rs
++++ b/src/tray.rs
+@@ -1,90 +1,7 @@
+-//! Icon in the top bar, on desktops that support StatusNotifierItem.
+-
+ use async_channel::Sender;
+-use ksni::{
+-    MenuItem,
+-    blocking::{Handle, TrayMethods},
+-    menu::{CheckmarkItem, StandardItem},
+-};
+-
+-use crate::app::APP_ID;
+-
+-pub enum TrayEvent {
+-    /// With a token that lets the window take the focus.
+-    Open(Option<String>),
+-    TogglePause,
+-    Preferences,
+-    Quit,
+-}
+-
+-pub struct Icon {
+-    paused: bool,
+-    events: Sender<TrayEvent>,
+-}
+-
+-pub type TrayHandle = Handle<Icon>;
+-
+-/// Shows the icon. It appears once the desktop is ready for it.
+-pub fn show(paused: bool, events: Sender<TrayEvent>) -> Result<TrayHandle, ksni::Error> {
+-    Icon { paused, events }.assume_sni_available(true).spawn()
+-}
+-
+-pub fn set_paused(handle: &TrayHandle, paused: bool) {
+-    handle.update(|icon| icon.paused = paused);
+-}
+-
+-impl Icon {
+-    fn send(&self, event: TrayEvent) {
+-        let _ = self.events.try_send(event);
+-    }
+-}
+-
+-fn item(label: &str, event: fn() -> TrayEvent) -> MenuItem<Icon> {
+-    StandardItem {
+-        label: label.into(),
+-        activate: Box::new(move |icon: &mut Icon| icon.send(event())),
+-        ..Default::default()
+-    }
+-    .into()
+-}
+-
+-impl ksni::Tray for Icon {
+-    fn id(&self) -> String {
+-        APP_ID.into()
+-    }
+-
+-    fn title(&self) -> String {
+-        "Pakarppu".into()
+-    }
+-
+-    fn icon_name(&self) -> String {
+-        if self.paused {
+-            "media-playback-pause-symbolic"
+-        } else {
+-            "io.github.abhi123vj.Pakarppu-symbolic"
+-        }
+-        .into()
+-    }
+-
+-    fn activate(&mut self, _: i32, _: i32) {
+-        self.send(TrayEvent::Open(ksni::current_xdg_activation_token()));
+-    }
+-
+-    fn menu(&self) -> Vec<MenuItem<Self>> {
+-        vec![
+-            item("Clipboard History", || {
+-                TrayEvent::Open(ksni::current_xdg_activation_token())
+-            }),
+-            CheckmarkItem {
+-                label: "Pause Recording".into(),
+-                checked: self.paused,
+-                activate: Box::new(|icon: &mut Icon| icon.send(TrayEvent::TogglePause)),
+-                ..Default::default()
+-            }
+-            .into(),
+-            item("Preferences…", || TrayEvent::Preferences),
+-            MenuItem::Separator,
+-            item("Quit", || TrayEvent::Quit),
+-        ]
+-    }
+-}
++#[allow(dead_code)]
++pub enum TrayEvent { Open(Option<String>), TogglePause, Preferences, Quit }
++pub struct TrayHandle;
++impl TrayHandle { pub fn shutdown(&self) {} }
++pub fn show(_: bool, _: Sender<TrayEvent>) -> Result<TrayHandle, std::io::Error> { Ok(TrayHandle) }
++pub fn set_paused(_: &TrayHandle, _: bool) {}
+--- a/src/paste.rs
++++ b/src/paste.rs
+@@ -1,150 +1,5 @@
+-//! Presses the paste keys in the focused application, through the
+-//! RemoteDesktop portal.
+-
+-use std::{
+-    fs,
+-    path::PathBuf,
+-    time::{Duration, Instant},
+-};
+-
+-use ashpd::desktop::{
+-    PersistMode, Session,
+-    remote_desktop::{DeviceType, KeyState, RemoteDesktop, SelectDevicesOptions},
+-};
+-use gtk::{gdk, prelude::*};
+-use tracing::{info, warn};
+-
+-use crate::{
+-    config::{PasteKeys, data_dir, write_private},
+-    portal::{PortalError, register},
+-};
+-
+-/// A session normally opens much faster than this. A slower one means the user
+-/// was asked for permission, and the focus may have moved since.
+-const MAX_DELAY: Duration = Duration::from_secs(1);
+-
+-// Linux input event codes.
+-const LEFT_CTRL: i32 = 29;
+-const LEFT_SHIFT: i32 = 42;
+-const INSERT: i32 = 110;
+-const V_ON_QWERTY: i32 = 47;
+-
+-/// Asks for permission to press keys. Later sessions need no confirmation.
+-pub async fn authorize() -> Result<(), PortalError> {
+-    let (_, session) = open().await?;
+-    let _ = session.close().await;
+-    Ok(())
+-}
+-
+-/// Without it, pasting would make GNOME ask.
+-pub fn has_permission() -> bool {
+-    token_path().exists()
+-}
+-
+-pub fn forget_permission() {
+-    let _ = fs::remove_file(token_path());
+-}
+-
+-/// Sends the paste keys. The clipboard must already hold the content.
+-pub async fn paste(keys: PasteKeys) -> Result<(), PortalError> {
+-    let started = Instant::now();
+-    let (portal, session) = open().await?;
+-    let result = if started.elapsed() > MAX_DELAY {
+-        info!("skipped pasting because the permission took too long");
+-        Ok(())
+-    } else {
+-        press(&portal, &session, &sequence(keys)).await
+-    };
+-    let _ = session.close().await;
+-    result
+-}
+-
+-async fn open() -> Result<(RemoteDesktop, Session<RemoteDesktop>), PortalError> {
+-    register().await?;
+-    let portal = RemoteDesktop::new().await?;
+-    let session = portal.create_session(Default::default()).await?;
+-    match start(&portal, &session).await {
+-        Ok(()) => Ok((portal, session)),
+-        Err(error) => {
+-            let _ = session.close().await;
+-            Err(error)
+-        }
+-    }
+-}
+-
+-async fn start(
+-    portal: &RemoteDesktop,
+-    session: &Session<RemoteDesktop>,
+-) -> Result<(), PortalError> {
+-    let token = fs::read_to_string(token_path()).ok();
+-    let options = SelectDevicesOptions::default()
+-        .set_devices(DeviceType::KEYBOARD)
+-        .set_persist_mode(PersistMode::ExplicitlyRevoked)
+-        .set_restore_token(token.as_deref());
+-    portal.select_devices(session, options).await?.response()?;
+-    let selected = portal
+-        .start(session, None, Default::default())
+-        .await?
+-        .response()?;
+-    if selected.devices() & DeviceType::KEYBOARD != DeviceType::KEYBOARD {
+-        return Err(PortalError::Declined);
+-    }
+-    // Each token works once, so the new one replaces it.
+-    match selected.restore_token() {
+-        Some(token) => {
+-            if let Err(error) = write_private(&token_path(), token) {
+-                warn!(%error, "could not save the paste permission");
+-            }
+-        }
+-        None => forget_permission(),
+-    }
+-    Ok(())
+-}
+-
+-async fn press(
+-    portal: &RemoteDesktop,
+-    session: &Session<RemoteDesktop>,
+-    keys: &[i32],
+-) -> Result<(), PortalError> {
+-    let mut result = Ok(());
+-    let mut pressed = 0;
+-    for key in keys {
+-        result = portal
+-            .notify_keyboard_keycode(session, *key, KeyState::Pressed, Default::default())
+-            .await;
+-        if result.is_err() {
+-            break;
+-        }
+-        pressed += 1;
+-    }
+-    // Release even after a failure, so that no key stays down.
+-    for key in keys[..pressed].iter().rev() {
+-        let released = portal
+-            .notify_keyboard_keycode(session, *key, KeyState::Released, Default::default())
+-            .await;
+-        result = result.and(released);
+-    }
+-    Ok(result?)
+-}
+-
+-fn sequence(keys: PasteKeys) -> Vec<i32> {
+-    match keys {
+-        PasteKeys::CtrlV => vec![LEFT_CTRL, v_key()],
+-        PasteKeys::CtrlShiftV => vec![LEFT_CTRL, LEFT_SHIFT, v_key()],
+-        PasteKeys::ShiftInsert => vec![LEFT_SHIFT, INSERT],
+-    }
+-}
+-
+-/// The physical key that types "v" in the current keyboard layouts.
+-fn v_key() -> i32 {
+-    gdk::Display::default()
+-        .and_then(|display| display.map_keyval(gdk::Key::v))
+-        .and_then(|keys| keys.into_iter().find(|k| k.level() == 0))
+-        // XKB key codes are the Linux ones plus 8.
+-        .and_then(|key| i32::try_from(key.keycode()).ok()?.checked_sub(8))
+-        .unwrap_or(V_ON_QWERTY)
+-}
+-
+-fn token_path() -> PathBuf {
+-    data_dir().join("paste-permission")
+-}
++use crate::{config::PasteKeys, portal::PortalError};
++pub async fn authorize() -> Result<(), PortalError> { Err(PortalError::Declined) }
++pub fn has_permission() -> bool { false }
++pub fn forget_permission() {}
++pub async fn paste(_: PasteKeys) -> Result<(), PortalError> { Ok(()) }
+--- a/src/portal.rs
++++ b/src/portal.rs
+@@ -1,53 +1,8 @@
+-//! Shared access to the desktop portals.
+-
+-use std::cell::Cell;
+-
+-use ashpd::desktop::ResponseError;
+-use tracing::warn;
+-
+-use crate::app::APP_ID;
+-
+-thread_local! {
+-    static REGISTERED: Cell<bool> = const { Cell::new(false) };
+-}
+-
+ #[derive(Debug, thiserror::Error)]
++#[allow(dead_code)]
+ pub enum PortalError {
+-    #[error("the request was declined")]
+-    Declined,
+-    /// Without its desktop file the portal would attribute requests to
+-    /// whichever program started this one.
+-    #[error("the application is not installed: {0}")]
+-    NotInstalled(ashpd::Error),
+-    #[error("{0}")]
+-    Failed(ashpd::Error),
+-}
+-
+-impl From<ashpd::Error> for PortalError {
+-    fn from(error: ashpd::Error) -> Self {
+-        match error {
+-            ashpd::Error::Response(ResponseError::Cancelled) => Self::Declined,
+-            error => Self::Failed(error),
+-        }
+-    }
+-}
+-
+-/// Tells the portal which application this is. Must come before other calls.
+-pub async fn register() -> Result<(), PortalError> {
+-    if REGISTERED.get() {
+-        return Ok(());
+-    }
+-    let id = APP_ID.parse().map_err(PortalError::Failed)?;
+-    ashpd::register_host_app(id)
+-        .await
+-        .map_err(PortalError::NotInstalled)?;
+-    REGISTERED.set(true);
+-    Ok(())
+-}
+-
+-/// A restarted portal has forgotten the registration.
+-pub fn portal_vanished() {
+-    if REGISTERED.replace(false) {
+-        warn!("the desktop portal stopped");
+-    }
++    #[error("the request was declined")] Declined,
++    #[error("the application is not installed: {0}")] NotInstalled(String),
++    #[error("{0}")] Failed(String),
+ }
++pub fn portal_vanished() {}
+--- a/src/shortcut/mod.rs
++++ b/src/shortcut/mod.rs
+@@ -4,16 +4,12 @@
+ 
+ use std::pin::Pin;
+ 
+-use ashpd::desktop::{
+-    Session,
+-    global_shortcuts::{Activated, BindShortcutsOptions, GlobalShortcuts, NewShortcut},
+-};
+-use futures_util::{Stream, StreamExt};
++use futures_util::Stream;
+ use gtk::gdk;
+ 
+ pub use conflicts::{Conflict, find_conflicts, release};
+ 
+-use crate::portal::{PortalError, register};
++use crate::portal::PortalError;
+ 
+ const SHORTCUT_ID: &str = "toggle";
+ 
+@@ -24,7 +20,6 @@
+ 
+ /// A shortcut registered with the desktop. It works until it is closed.
+ pub struct Shortcut {
+-    session: Session<GlobalShortcuts>,
+     /// Empty when the user did not choose a key.
+     pub accelerator: String,
+ }
+@@ -34,56 +29,14 @@
+ 
+ /// Asks the desktop for the shortcut. GNOME shows a dialog the first time and
+ /// afterwards keeps the user's choice, ignoring `suggest_default`.
+-pub async fn bind(suggest_default: bool) -> Result<(Shortcut, Presses), PortalError> {
+-    register().await?;
+-    let portal = GlobalShortcuts::new().await?;
+-    let session = portal.create_session(Default::default()).await?;
+-    let presses = portal.receive_activated().await?;
+-    let wanted = NewShortcut::new(SHORTCUT_ID, "Open clipboard history")
+-        .preferred_trigger(suggest_default.then_some(DEFAULT_TRIGGER));
+-    let bound = portal
+-        .bind_shortcuts(&session, &[wanted], None, BindShortcutsOptions::default())
+-        .await
+-        .and_then(|request| request.response());
+-    let bound = match bound {
+-        Ok(bound) => bound,
+-        Err(error) => {
+-            let _ = session.close().await;
+-            return Err(match error {
+-                // GNOME reports a cancelled dialog this way.
+-                ashpd::Error::Response(_) => PortalError::Declined,
+-                error => error.into(),
+-            });
+-        }
+-    };
+-    let accelerator = bound
+-        .shortcuts()
+-        .iter()
+-        .find(|s| s.id() == SHORTCUT_ID)
+-        .map(|s| accelerator_in(s.trigger_description()))
+-        .unwrap_or_default();
+-    let presses = presses
+-        .filter(|a| std::future::ready(a.shortcut_id() == SHORTCUT_ID))
+-        .map(|a| activation_token(&a));
+-    let shortcut = Shortcut {
+-        session,
+-        accelerator,
+-    };
+-    Ok((shortcut, Box::pin(presses)))
+-}
++pub async fn bind(_: bool) -> Result<(Shortcut, Presses), PortalError> { Err(PortalError::Declined) }
+ 
+ impl Shortcut {
+     pub async fn close(self) {
+         // The session is gone already if the portal restarted.
+-        let _ = self.session.close().await;
+     }
+ }
+ 
+-fn activation_token(activated: &Activated) -> Option<String> {
+-    let token = activated.options().get("activation_token")?;
+-    token.downcast_ref::<&str>().ok().map(str::to_owned)
+-}
+-
+ /// GNOME describes triggers as translated text such as "Press <Super>v".
+ fn accelerator_in(description: &str) -> String {
+     description

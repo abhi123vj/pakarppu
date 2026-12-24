@@ -1,0 +1,32 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "copyous", "n": 50, "task": "main", "metric": "start", "ms": 93.9, "shell_stall": 50.4}
+{"label": "copyous", "n": 50, "task": "main", "metric": "memory", "at": "idle, never opened", "shell": {"rss": 281.9, "pss": 138.4, "uss": 125.6, "anon": 121.6}}
+{"label": "copyous", "n": 50, "task": "main", "metric": "idle", "seconds": 10, "shell_cpu": 95.75, "app_cpu": 0, "app_wakes": 0}
+{"label": "copyous", "n": 50, "task": "main", "metric": "open", "shell_cpu": 198.1, "app_cpu": 0, "ms": 61.5, "shell_stall": 55.7, "i": 0}
+{"label": "copyous", "n": 50, "task": "main", "metric": "memory", "at": "open", "shell": {"rss": 281.1, "pss": 136.9, "uss": 124.3, "anon": 120.2}}
+{"label": "copyous", "n": 50, "task": "main", "metric": "open", "shell_cpu": 63.1, "app_cpu": 0, "ms": 13.9, "shell_stall": 25.3, "i": 1}
+{"label": "copyous", "n": 50, "task": "main", "metric": "open", "shell_cpu": 46.7, "app_cpu": 0, "ms": 17.0, "shell_stall": 10.7, "i": 2}
+{"label": "copyous", "n": 50, "task": "main", "metric": "open", "shell_cpu": 39.5, "app_cpu": 0, "ms": 16.5, "shell_stall": 11.0, "i": 3}
+{"label": "copyous", "n": 50, "task": "main", "metric": "open", "shell_cpu": 44.4, "app_cpu": 0, "ms": 17.9, "shell_stall": 10.6, "i": 4}
+{"label": "copyous", "n": 50, "task": "main", "metric": "open", "shell_cpu": 45.2, "app_cpu": 0, "ms": 17.3, "shell_stall": 11.7, "i": 5}
+{"label": "copyous", "n": 50, "task": "main", "metric": "open", "shell_cpu": 44.8, "app_cpu": 0, "ms": 16.7, "shell_stall": 13.0, "i": 6}
+{"label": "copyous", "n": 50, "task": "main", "metric": "open", "shell_cpu": 46.2, "app_cpu": 0, "ms": 17.2, "shell_stall": 12.8, "i": 7}
+{"label": "copyous", "n": 50, "task": "main", "metric": "memory", "at": "hidden after 8 openings", "shell": {"rss": 284.2, "pss": 139.9, "uss": 127.4, "anon": 123.4}}
+{"label": "copyous", "n": 50, "task": "main", "metric": "idle-after", "seconds": 10, "shell_cpu": 178.26, "app_cpu": 0, "app_wakes": 0}
+{"label": "copyous", "n": 50, "task": "main", "metric": "keystroke", "shell_cpu": 27.0, "app_cpu": 0, "i": 0}
+{"label": "copyous", "n": 50, "task": "main", "metric": "keystroke", "shell_cpu": 10.5, "app_cpu": 0, "i": 1}
+{"label": "copyous", "n": 50, "task": "main", "metric": "keystroke", "shell_cpu": 10.6, "app_cpu": 0, "i": 2}
+{"label": "copyous", "n": 50, "task": "main", "metric": "keystroke", "shell_cpu": 10.9, "app_cpu": 0, "i": 3}
+{"label": "copyous", "n": 50, "task": "main", "metric": "keystroke", "shell_cpu": 6.0, "app_cpu": 0, "i": 4}
+{"label": "copyous", "n": 50, "task": "main", "metric": "keystroke", "shell_cpu": 5.8, "app_cpu": 0, "i": 5}
+{"label": "copyous", "n": 50, "task": "main", "metric": "paste", "ms": 293.9}
+{"label": "copyous", "n": 50, "task": "main", "metric": "paste", "ms": 290.3}
+{"label": "copyous", "n": 50, "task": "main", "metric": "paste", "ms": 288.8}
+{"label": "copyous", "n": 50, "task": "main", "metric": "paste", "ms": 289.8}
+{"label": "copyous", "n": 50, "task": "main", "metric": "paste", "ms": 291.3}
+{"label": "copyous", "n": 50, "task": "main", "metric": "paste", "ms": 289.6}
+{"label": "copyous", "n": 50, "task": "main", "metric": "100 copies", "shell_cpu": 510.2, "app_cpu": 0}
+{"label": "copyous", "n": 50, "task": "main", "metric": "memory", "at": "after 100 copies", "shell": {"rss": 300.4, "pss": 157.0, "uss": 143.5, "anon": 139.4}}
+{"label": "copyous", "n": 50, "task": "main", "metric": "js-errors", "lines": ["(gnome-shell:47403): Gjs-WARNING **: 19:14:59.179: JS ERROR: ImportError: Unable to load file async from: file://RUN/bench.1FgZso/home/.local/share/copyous@boerdereinar.dev/highlight.min.js (Error opening file RUN/bench.1FgZso/home/.local/share/copyous@boerdereinar.dev/highlight.min.js: No such file or directory)"]}
+
+gnome-shell-calendar-server[47492]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

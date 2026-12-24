@@ -1,0 +1,16 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "start", "ms": 100.9, "cpu": 89.4}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "display", "mode": "2560x1600@165.000", "scale": 1.667}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 60.7, "app_cpu": 124.3, "ms": 149.8, "shell_stall": 2.7, "i": 0}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 48.8, "app_cpu": 80.8, "ms": 50.0, "shell_stall": 2.2, "i": 1}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 60.6, "app_cpu": 124.2, "ms": 101.3, "shell_stall": 2.2, "i": 2}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 58.9, "app_cpu": 77.9, "ms": 47.1, "shell_stall": 2.0, "i": 3}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 58.8, "app_cpu": 79.9, "ms": 53.4, "shell_stall": 2.1, "i": 4}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "memory", "at": "idle", "shell": {"rss": 263.8, "pss": 129.7, "uss": 109.8, "anon": 104.8}, "app": {"rss": 129.3, "pss": 42.9, "uss": 31.9, "anon": 24.4}, "hwm": 135.9, "threads": 28}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "scroll down", "frames_per_s": 167, "interval_median": 6.1, "interval_p95": 6.3, "interval_max": 24.7, "late_percent": 0.7, "work_median": 0.4, "work_p95": 0.6, "app_cpu_percent": 25, "shell_cpu_percent": 11}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "scroll fast", "frames_per_s": 169, "interval_median": 6.1, "interval_p95": 6.2, "interval_max": 7.2, "late_percent": 0.0, "work_median": 0.4, "work_p95": 0.6, "app_cpu_percent": 44, "shell_cpu_percent": 9}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "memory", "at": "open", "shell": {"rss": 278.3, "pss": 143.9, "uss": 123.7, "anon": 118.6}, "app": {"rss": 143.3, "pss": 56.8, "uss": 45.8, "anon": 38.3}, "hwm": 143.3, "threads": 21}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "memory", "at": "hidden", "shell": {"rss": 278.0, "pss": 143.6, "uss": 123.3, "anon": 118.3}, "app": {"rss": 132.2, "pss": 45.7, "uss": 34.7, "anon": 27.2}, "hwm": 141.1, "threads": 19}
+{"label": "vulkan-no-nvidia", "n": 200, "task": "scroll", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[355070]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

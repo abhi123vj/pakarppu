@@ -1,0 +1,32 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "start", "ms": 100.9, "cpu": 83.1}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "memory", "at": "idle, never opened", "shell": {"rss": 260.1, "pss": 116.5, "uss": 104.1, "anon": 100.8}, "app": {"rss": 53.3, "pss": 14.8, "uss": 9.5, "anon": 9.5}, "hwm": 53.3, "threads": 13}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "idle", "seconds": 10, "shell_cpu": 60.93, "app_cpu": 0.45, "app_wakes": 20}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 112.7, "app_cpu": 224.4, "ms": 2923.2, "shell_stall": 7.6, "i": 0}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "memory", "at": "open", "shell": {"rss": 260.9, "pss": 116.1, "uss": 104.2, "anon": 100.8}, "app": {"rss": 190.4, "pss": 66.3, "uss": 53.5, "anon": 53.5}, "hwm": 190.4, "threads": 20}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 29.4, "app_cpu": 98.9, "ms": 109.0, "shell_stall": 2.4, "i": 1}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 27.8, "app_cpu": 99.7, "ms": 113.1, "shell_stall": 1.5, "i": 2}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 25.7, "app_cpu": 113.0, "ms": 133.4, "shell_stall": 2.2, "i": 3}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 20.3, "app_cpu": 88.1, "ms": 99.2, "shell_stall": 2.1, "i": 4}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 38.0, "app_cpu": 89.4, "ms": 99.1, "shell_stall": 1.6, "i": 5}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 31.1, "app_cpu": 88.2, "ms": 97.5, "shell_stall": 2.2, "i": 6}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 39.8, "app_cpu": 90.7, "ms": 104.6, "shell_stall": 8.3, "i": 7}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "memory", "at": "hidden after 8 openings", "shell": {"rss": 259.8, "pss": 116.1, "uss": 103.1, "anon": 99.8}, "app": {"rss": 192.3, "pss": 74.1, "uss": 63.8, "anon": 55.3}, "hwm": 192.4, "threads": 20}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "idle-after", "seconds": 10, "shell_cpu": 170.75, "app_cpu": 2.58, "app_wakes": 33}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 16.6, "app_cpu": 127.5, "i": 0}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 11.6, "app_cpu": 103.4, "i": 1}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 14.4, "app_cpu": 105.3, "i": 2}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 8.3, "app_cpu": 97.1, "i": 3}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 10.6, "app_cpu": 96.3, "i": 4}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 13.3, "app_cpu": 104.2, "i": 5}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 48.4}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 44.8}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 44.2}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 49.0}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 49.3}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 42.8}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "100 copies", "shell_cpu": 175.4, "app_cpu": 85.3}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "memory", "at": "after 100 copies", "shell": {"rss": 260.2, "pss": 116.9, "uss": 103.5, "anon": 100.1}, "app": {"rss": 197.1, "pss": 80.1, "uss": 68.3, "anon": 59.9}, "hwm": 197.1, "threads": 19}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[53229]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

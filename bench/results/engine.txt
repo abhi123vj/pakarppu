@@ -1,0 +1,39 @@
+--- 200 entries of 100 bytes
+open database                                median     0.108 ms  max     0.153 ms       10 allocs  peak      0.4 KB
+list                                         median     0.169 ms  max     0.338 ms      811 allocs  peak     84.2 KB
+search, common word                          median     0.189 ms  max     0.201 ms     1069 allocs  peak     82.2 KB
+search, no match                             median     0.345 ms  max     0.352 ms     2206 allocs  peak      1.6 KB
+store a copy, history not full               median    11.024 ms  max    84.422 ms       40 allocs  peak      0.2 KB
+store a copy, history full                   median    17.999 ms  max    19.996 ms       43 allocs  peak      0.2 KB
+--- 1000 entries of 100 bytes
+open database                                median     0.143 ms  max     0.203 ms       10 allocs  peak      0.4 KB
+list                                         median     0.874 ms  max     1.045 ms     4013 allocs  peak    385.2 KB
+search, common word                          median     1.043 ms  max     1.835 ms     5929 allocs  peak    348.7 KB
+search, no match                             median     1.677 ms  max     1.705 ms    11006 allocs  peak      1.6 KB
+store a copy, history not full               median    10.019 ms  max    22.012 ms       40 allocs  peak      0.2 KB
+store a copy, history full                   median    18.007 ms  max    20.026 ms       43 allocs  peak      0.2 KB
+--- 200 entries of 10000 bytes
+open database                                median     0.101 ms  max     0.194 ms       10 allocs  peak      0.4 KB
+list                                         median     0.156 ms  max     0.375 ms      811 allocs  peak    122.7 KB
+search, common word                          median     0.779 ms  max     0.879 ms     1215 allocs  peak    122.8 KB
+search, no match                             median     1.292 ms  max     1.307 ms     2406 allocs  peak      9.9 KB
+store a copy, history not full               median     9.911 ms  max    10.946 ms       40 allocs  peak      0.2 KB
+store a copy, history full                   median    18.012 ms  max    19.997 ms       43 allocs  peak      0.2 KB
+--- 1000 entries of 10000 bytes
+open database                                median     0.596 ms  max     1.248 ms       10 allocs  peak      0.4 KB
+list                                         median     1.018 ms  max     1.275 ms     4013 allocs  peak    577.6 KB
+search, common word                          median     4.377 ms  max     4.906 ms     6057 allocs  peak    577.7 KB
+search, no match                             median     6.938 ms  max     7.180 ms    12006 allocs  peak      9.9 KB
+store a copy, history not full               median    10.807 ms  max    18.088 ms       40 allocs  peak      0.2 KB
+store a copy, history full                   median    20.004 ms  max    21.229 ms       43 allocs  peak      0.2 KB
+--- 200 entries of 1000000 bytes
+open database                                median     0.213 ms  max     0.502 ms       10 allocs  peak      0.4 KB
+list                                         median     0.157 ms  max     0.467 ms      811 allocs  peak    122.7 KB
+search, common word                          median    68.313 ms  max    68.773 ms     1216 allocs  peak    976.7 KB
+search, no match                             median    72.388 ms  max    72.619 ms     2407 allocs  peak    976.7 KB
+store a copy, history not full               median    10.006 ms  max    16.164 ms       40 allocs  peak      0.2 KB
+store a copy, history full                   median    25.989 ms  max   214.206 ms       43 allocs  peak      0.2 KB
+--- large copies
+prepare 16 MB text                           median    22.174 ms  max    26.633 ms       34 allocs  peak  32009.6 KB
+decode and shrink a 4K picture               median    64.051 ms  max    70.146 ms       40 allocs  peak  32423.1 KB
+store a 4K picture                           median    79.458 ms  max    79.458 ms      122 allocs  peak  32423.1 KB

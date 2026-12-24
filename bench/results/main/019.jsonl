@@ -1,0 +1,32 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "start", "ms": 100.9, "cpu": 85.1}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "memory", "at": "idle, never opened", "shell": {"rss": 261.8, "pss": 118.1, "uss": 105.9, "anon": 102.5}, "app": {"rss": 52.7, "pss": 14.7, "uss": 9.6, "anon": 9.4}, "hwm": 52.7, "threads": 13}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "idle", "seconds": 10, "shell_cpu": 27.13, "app_cpu": 0.33, "app_wakes": 20}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 25.4, "app_cpu": 215.4, "ms": 223.8, "shell_stall": 2.1, "i": 0}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "memory", "at": "open", "shell": {"rss": 262.6, "pss": 118.1, "uss": 105.9, "anon": 102.6}, "app": {"rss": 183.2, "pss": 59.8, "uss": 47.2, "anon": 47.0}, "hwm": 183.2, "threads": 22}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 25.5, "app_cpu": 158.7, "ms": 66.9, "shell_stall": 6.7, "i": 1}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 25.3, "app_cpu": 172.5, "ms": 68.6, "shell_stall": 3.4, "i": 2}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 28.5, "app_cpu": 170.5, "ms": 66.1, "shell_stall": 6.0, "i": 3}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 28.9, "app_cpu": 143.9, "ms": 65.9, "shell_stall": 4.3, "i": 4}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 25.8, "app_cpu": 147.2, "ms": 83.2, "shell_stall": 3.7, "i": 5}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 28.3, "app_cpu": 181.2, "ms": 83.6, "shell_stall": 6.2, "i": 6}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 21.1, "app_cpu": 149.6, "ms": 67.4, "shell_stall": 6.3, "i": 7}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "memory", "at": "hidden after 8 openings", "shell": {"rss": 260.9, "pss": 116.7, "uss": 104.3, "anon": 100.9}, "app": {"rss": 220.6, "pss": 98.0, "uss": 84.4, "anon": 84.1}, "hwm": 220.6, "threads": 24}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "idle-after", "seconds": 10, "shell_cpu": 127.91, "app_cpu": 2.24, "app_wakes": 28}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 15.1, "app_cpu": 66.1, "i": 0}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 9.0, "app_cpu": -2.1, "i": 1}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 15.8, "app_cpu": -78.0, "i": 2}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 6.5, "app_cpu": 5.5, "i": 3}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 11.9, "app_cpu": 7.4, "i": 4}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 14.2, "app_cpu": 9.0, "i": 5}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "100 copies", "shell_cpu": 228.8, "app_cpu": 93.8}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "memory", "at": "after 100 copies", "shell": {"rss": 259.8, "pss": 115.3, "uss": 103.2, "anon": 99.8}, "app": {"rss": 222.2, "pss": 98.4, "uss": 85.6, "anon": 85.5}, "hwm": 222.2, "threads": 24}
+{"label": "pakarppu", "n": 100, "task": "mainimg", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[57012]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting
