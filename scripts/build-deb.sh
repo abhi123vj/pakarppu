@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
 id=io.github.abhi123vj.Pakarppu
 name=pakarppu
+extension=pakarppu@abhi123vj.github.io
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 arch=$(dpkg --print-architecture)
 out=target/deb
@@ -18,6 +19,8 @@ rm -rf "$root"
 install -D -m 755 "target/release/$name" "$root/usr/bin/$name"
 install -D -m 644 "data/$id.desktop" "$root/usr/share/applications/$id.desktop"
 (cd data/icons && find hicolor -type f -exec install -D -m 644 {} "$OLDPWD/$root/usr/share/icons/{}" \;)
+# GNOME finds it there for every user, but leaves it off until the user turns it on.
+install -D -m 644 -t "$root/usr/share/gnome-shell/extensions/$extension" "extension/$extension/"{extension.js,metadata.json}
 install -D -m 644 LICENSE "$root/usr/share/doc/$name/copyright"
 install -D -m 644 README.md "$root/usr/share/doc/$name/README.md"
 scripts/third-party-licenses.py > "$root/usr/share/doc/$name/THIRD-PARTY-LICENSES.txt"
@@ -45,6 +48,9 @@ Priority: optional
 Description: clipboard history for GNOME
  Keeps a searchable history of copied text, files and images on this
  computer, opens with a keyboard shortcut, and can paste the chosen item.
+ .
+ Includes an optional GNOME Shell extension, off by default, which opens the
+ popup at the mouse and pastes without the Remote Desktop permission.
 CONTROL
 (cd "$root" && find usr -type f -exec md5sum {} + > DEBIAN/md5sums)
 chmod -R u=rwX,go=rX "$root"

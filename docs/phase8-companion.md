@@ -3,7 +3,8 @@
 An optional GNOME Shell extension for the three things a Wayland application cannot do. History, images,
 search and the popup stay in the application, so a fault there cannot stop the desktop.
 
-Tested in the isolated GNOME Shell 50.1 session. Not yet run on the live desktop.
+Tested in the isolated GNOME Shell 50.1 session. It is also turned on on one live desktop, but was not
+tested there systematically.
 
 ## How it works
 
@@ -16,6 +17,11 @@ The application calls two methods on `org.gnome.Shell`, at `/io/github/abhi123vj
 
 If the extension is missing, GNOME places the popup and pasting uses the portal as before. If the portal was
 never allowed, nothing is typed and no permission dialog appears.
+
+## Installation
+
+The package puts it in `/usr/share/gnome-shell/extensions`. GNOME finds it there after the next login and leaves it off
+until the user turns it on. A copy in the home folder, from `scripts/install-extension.sh`, takes precedence.
 
 ## Security
 
@@ -38,3 +44,5 @@ never allowed, nothing is typed and no permission dialog appears.
     spikes/harness/run.sh companion.py place
     spikes/harness/run.sh companion.py paste
     spikes/harness/run.sh companion.py fallback
+
+With `DEB_ROOT` and `APP` set, these test the extension from an unpacked package.
