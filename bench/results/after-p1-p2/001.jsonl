@@ -1,0 +1,18 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "old", "n": 200, "task": "start", "metric": "start", "ms": 151.7, "cpu": 123.6}
+{"label": "old", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 256.9, "pss": 115.6, "uss": 103.8, "anon": 100.5}, "app": {"rss": 51.6, "pss": 13.7, "uss": 9.1, "anon": 9.0}, "hwm": 51.6, "threads": 13}
+{"label": "old", "n": 200, "task": "start", "metric": "open", "shell_cpu": 37.3, "app_cpu": 252.7, "ms": 317.0, "shell_stall": 2.6, "i": 0}
+{"label": "old", "n": 200, "task": "start", "metric": "open", "shell_cpu": 33.3, "app_cpu": 113.6, "ms": 110.8, "shell_stall": 1.4, "i": 1}
+{"label": "old", "n": 200, "task": "start", "metric": "open", "shell_cpu": 36.3, "app_cpu": 97.6, "ms": 115.6, "shell_stall": 2.3, "i": 2}
+{"label": "old", "n": 200, "task": "start", "metric": "open", "shell_cpu": 35.8, "app_cpu": 84.3, "ms": 98.0, "shell_stall": 1.9, "i": 3}
+{"label": "old", "n": 200, "task": "start", "metric": "open", "shell_cpu": 39.2, "app_cpu": 85.8, "ms": 97.1, "shell_stall": 3.3, "i": 4}
+{"label": "old", "n": 200, "task": "start", "metric": "open", "shell_cpu": 30.0, "app_cpu": 105.5, "ms": 113.4, "shell_stall": 1.5, "i": 5}
+{"label": "old", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 256.4, "pss": 114.8, "uss": 103.3, "anon": 100.0}, "app": {"rss": 188.0, "pss": 65.2, "uss": 53.5, "anon": 53.3}, "hwm": 188.0, "threads": 21}
+{"label": "old", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 252.15, "app_cpu": 1.57, "app_wakes": 22}
+{"label": "old", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 15.9, "app_cpu": 88.0, "i": 0}
+{"label": "old", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 10.3, "app_cpu": 51.0, "i": 1}
+{"label": "old", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 11.6, "app_cpu": 50.9, "i": 2}
+{"label": "old", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 7.5, "app_cpu": 47.1, "i": 3}
+{"label": "old", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[201531]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

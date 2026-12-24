@@ -1,0 +1,18 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "start", "ms": 100.7, "cpu": 100.0}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 259.4, "pss": 111.6, "uss": 103.3, "anon": 100.0}, "app": {"rss": 54.1, "pss": 13.2, "uss": 10.2, "anon": 10.2}, "hwm": 54.1, "threads": 13}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "open", "shell_cpu": 31.4, "app_cpu": 185.8, "ms": 231.5, "shell_stall": 2.3, "i": 0}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "open", "shell_cpu": 30.3, "app_cpu": 109.9, "ms": 110.2, "shell_stall": 2.5, "i": 1}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "open", "shell_cpu": 28.0, "app_cpu": 100.8, "ms": 118.1, "shell_stall": 2.4, "i": 2}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "open", "shell_cpu": 22.7, "app_cpu": 81.7, "ms": 101.5, "shell_stall": 2.4, "i": 3}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "open", "shell_cpu": 23.1, "app_cpu": 79.5, "ms": 100.5, "shell_stall": 1.9, "i": 4}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "open", "shell_cpu": 25.0, "app_cpu": 80.0, "ms": 101.6, "shell_stall": 1.8, "i": 5}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 258.3, "pss": 110.3, "uss": 102.2, "anon": 98.9}, "app": {"rss": 148.9, "pss": 49.4, "uss": 43.4, "anon": 43.4}, "hwm": 148.9, "threads": 20}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 155.99, "app_cpu": 1.15, "app_wakes": 22}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 11.1, "app_cpu": 82.8, "i": 0}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 7.4, "app_cpu": 48.4, "i": 1}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 9.7, "app_cpu": 42.9, "i": 2}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 5.3, "app_cpu": 43.4, "i": 3}
+{"label": "hw-vulkan-without-nvidia", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[98602]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

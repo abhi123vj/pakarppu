@@ -1,0 +1,12 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "copyous", "n": 200, "task": "soak", "metric": "start", "ms": 203.6, "shell_stall": 145.7}
+{"label": "copyous", "n": 200, "task": "soak", "metric": "memory", "at": "0", "shell": {"rss": 302.7, "pss": 160.8, "uss": 147.8, "anon": 143.8}}
+{"label": "copyous", "n": 200, "task": "soak", "metric": "memory", "at": "300 copies, 10 openings", "shell": {"rss": 381.4, "pss": 238.7, "uss": 225.8, "anon": 221.8}}
+{"label": "copyous", "n": 200, "task": "soak", "metric": "memory", "at": "600 copies, 20 openings", "shell": {"rss": 458.9, "pss": 316.2, "uss": 303.3, "anon": 299.3}}
+{"label": "copyous", "n": 200, "task": "soak", "metric": "memory", "at": "900 copies, 30 openings", "shell": {"rss": 535.0, "pss": 395.0, "uss": 379.5, "anon": 375.5}}
+{"label": "copyous", "n": 200, "task": "soak", "metric": "memory", "at": "1200 copies, 40 openings", "shell": {"rss": 619.5, "pss": 479.8, "uss": 464.0, "anon": 459.9}}
+{"label": "copyous", "n": 200, "task": "soak", "metric": "memory", "at": "1500 copies, 50 openings", "shell": {"rss": 694.1, "pss": 554.4, "uss": 538.6, "anon": 534.6}}
+{"label": "copyous", "n": 200, "task": "soak", "metric": "memory", "at": "1800 copies, 60 openings", "shell": {"rss": 774.3, "pss": 642.4, "uss": 619.4, "anon": 614.7}}
+{"label": "copyous", "n": 200, "task": "soak", "metric": "js-errors", "lines": ["(gnome-shell:83194): Gjs-WARNING **: 19:23:54.006: JS ERROR: ImportError: Unable to load file async from: file://RUN/bench.zwXI7C/home/.local/share/copyous@boerdereinar.dev/highlight.min.js (Error opening file RUN/bench.zwXI7C/home/.local/share/copyous@boerdereinar.dev/highlight.min.js: No such file or directory)"]}
+
+gnome-shell-calendar-server[83438]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

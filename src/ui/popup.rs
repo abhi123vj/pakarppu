@@ -18,6 +18,8 @@ use pakarppu::{
 };
 use tracing::error;
 
+use crate::{companion::Companion, memory};
+
 use super::{
     editor,
     item::{Group, Item, difference},
@@ -29,6 +31,10 @@ use super::{
 
 /// Search still covers entries beyond this many.
 const MAX_SHOWN: usize = 1000;
+
+/// How many entries the list gets at first. GTK would otherwise build about 200
+/// rows at each opening, although only a few fit on the screen.
+const FIRST_ROWS: u32 = 40;
 
 const WIDTH: i32 = 500;
 const MAX_HEIGHT: i32 = 620;
@@ -51,6 +57,9 @@ const FILTERS: [(Filter, &str, &str); 6] = [
 /// Pressing the global shortcut can take the focus away before the press is
 /// reported. Within this time, the press means "close", not "open again".
 const TOGGLE_GRACE: Duration = Duration::from_millis(300);
+
+/// Time for GTK to free the rows of a closed popup.
+const RELEASE_DELAY: Duration = Duration::from_millis(300);
 
 /// Time for the desktop to give the focus back after a menu closed.
 const FOCUS_RETURN_DELAY: Duration = Duration::from_millis(200);
@@ -79,9 +88,8 @@ enum Pick {
 /// A notice at the top of the popup.
 pub struct Banner {
     pub text: String,
-    pub button: &'static str,
-    /// Runs when the button is clicked.
-    pub action: &'static str,
+    /// Its label and action.
+    pub button: Option<(&'static str, &'static str)>,
 }
 
 pub struct Popup {
@@ -94,12 +102,18 @@ pub struct Popup {
     empty: adw::StatusPage,
     scroller: gtk::ScrolledWindow,
     list: gtk::ListView,
+    /// Everything found.
     entries: gio::ListStore,
+    /// The part of `entries` that is in the list. It grows on the way down.
+    listed: gtk::SliceListModel,
+    /// Prevents checking twice whether the list has to grow.
+    growing: Cell<bool>,
     selection: gtk::MultiSelection,
     rows: Rows,
     thumbnails: Rc<Thumbnails>,
     footer: Footer,
     engine: Arc<Engine>,
+    companion: Companion,
     /// Identifies the newest reload, so slower earlier ones are discarded.
     reload: Cell<u64>,
     /// The search and filter that the list currently shows.
@@ -107,7 +121,7 @@ pub struct Popup {
     /// The last deletion, while it can be undone.
     deleted: Cell<Option<i64>>,
     /// Shown at the next opening.
-    message: RefCell<Option<String>>,
+    messages: RefCell<Vec<String>>,
     /// Losing the focus must not throw away an unsaved text.
     editing: Cell<bool>,
     /// When the popup last closed because it lost the focus.
@@ -182,7 +196,8 @@ impl Popup {
         let banner = adw::Banner::new("");
 
         let entries = gio::ListStore::new::<BoxedAnyObject>();
-        let selection = gtk::MultiSelection::new(Some(sectioned(&entries)));
+        let listed = gtk::SliceListModel::new(Some(entries.clone()), 0, FIRST_ROWS);
+        let selection = gtk::MultiSelection::new(Some(sectioned(&listed)));
         let list = gtk::ListView::builder()
             .model(&selection)
             .header_factory(&header_factory())
@@ -236,15 +251,18 @@ impl Popup {
             scroller,
             list,
             entries,
+            listed,
+            growing: Cell::default(),
             selection,
             rows,
             thumbnails,
             footer,
             engine,
+            companion: Companion::new(app),
             reload: Cell::new(0),
             shown: RefCell::default(),
             deleted: Cell::default(),
-            message: RefCell::default(),
+            messages: RefCell::default(),
             editing: Cell::default(),
             focus_lost: Cell::default(),
             opening: RefCell::default(),
@@ -285,8 +303,9 @@ impl Popup {
     pub fn set_banner(&self, content: Option<&Banner>) {
         if let Some(content) = content {
             self.banner.set_title(&content.text);
-            self.banner.set_button_label(Some(content.button));
-            self.banner.set_action_name(Some(content.action));
+            let (label, action) = content.button.unzip();
+            self.banner.set_button_label(label);
+            self.banner.set_action_name(action);
         }
         self.banner.set_revealed(content.is_some());
     }
@@ -298,12 +317,16 @@ impl Popup {
             .set_text(if pastes { "Paste" } else { "Copy" });
     }
 
-    /// Shows a message now, or at the next opening when nobody would see it.
+    /// Shows a message now, or once at the next opening when nobody would see
+    /// it.
     pub fn notify(&self, message: &str) {
         if self.window.is_visible() {
             self.toasts.add_toast(adw::Toast::new(message));
         } else {
-            self.message.replace(Some(message.to_owned()));
+            let mut messages = self.messages.borrow_mut();
+            if !messages.iter().any(|m| m == message) {
+                messages.push(message.to_owned());
+            }
         }
     }
 
@@ -321,7 +344,7 @@ impl Popup {
         self.toasts.add_toast(adw::Toast::new(message));
     }
 
-    fn finish_pick(&self, pick: Pick) {
+    fn finish_pick(self: &Rc<Self>, pick: Pick) {
         // The previous window has the focus again before anything is pasted.
         self.hide();
         if pick == Pick::Copy {
@@ -352,9 +375,10 @@ impl Popup {
             // Another call is already opening the popup.
             return;
         }
+        self.companion.prepare().await;
         self.window.present();
         self.focus_list();
-        if let Some(message) = self.message.take() {
+        for message in self.messages.take() {
             self.toasts.add_toast(adw::Toast::new(&message));
         }
     }
@@ -365,16 +389,32 @@ impl Popup {
         }
     }
 
-    fn hide(&self) {
+    fn hide(self: &Rc<Self>) {
         if let Some(dialog) = self.window.visible_dialog() {
             dialog.force_close();
         }
+        let was_visible = self.window.is_visible();
         self.window.set_visible(false);
         // Frees the images, and lets the next opening start afresh.
         self.reload.set(self.reload.get() + 1);
         self.shown.replace(None);
         self.entries.remove_all();
+        self.listed.set_size(FIRST_ROWS);
         self.thumbnails.schedule();
+        if was_visible {
+            glib::timeout_add_local_once(
+                RELEASE_DELAY,
+                clone!(
+                    #[weak(rename_to = popup)]
+                    self,
+                    move || {
+                        if !popup.window.is_visible() {
+                            memory::release();
+                        }
+                    }
+                ),
+            );
+        }
     }
 
     fn connect(self: &Rc<Self>) {
@@ -414,6 +454,14 @@ impl Popup {
             move |_, _| popup.confirm_clear()
         ));
         self.window.add_action(&clear);
+        let scrolled = clone!(
+            #[weak(rename_to = popup)]
+            self,
+            move |_: &gtk::Adjustment| popup.grow_when_near_end()
+        );
+        let position = self.scroller.vadjustment();
+        position.connect_value_changed(scrolled.clone());
+        position.connect_changed(scrolled);
         self.selection.connect_selection_changed(clone!(
             #[weak(rename_to = popup)]
             self,
@@ -532,6 +580,7 @@ impl Popup {
             gdk::Key::p if ctrl => self.toggle_pin(&self.selected()),
             gdk::Key::e if ctrl => self.edit(&self.selected()),
             gdk::Key::a if ctrl && !(searching && has_text) => {
+                self.list_all();
                 self.focus_list();
                 self.selection.select_all();
             }
@@ -556,6 +605,19 @@ impl Popup {
                 }
                 self.search.grab_focus();
                 self.search.set_position(-1);
+            }
+            gdk::Key::End | gdk::Key::KP_End if !searching => {
+                // GTK then moves to the last row of the list. It does not know
+                // the height of new rows yet, so it can stop too early.
+                if self.listed.size() < self.entries.n_items() {
+                    self.list_all();
+                    self.after_layout(|popup| {
+                        if let Some(last) = popup.selection.n_items().checked_sub(1) {
+                            popup.list.scroll_to(last, gtk::ListScrollFlags::NONE, None);
+                        }
+                    });
+                }
+                return glib::Propagation::Proceed;
             }
             gdk::Key::Tab | gdk::Key::ISO_Left_Tab if !ctrl => {
                 let count = self.filters.n_toggles();
@@ -747,6 +809,13 @@ impl Popup {
                 }
             }
         };
+        // The selected entries must be in the list, with some more below.
+        let last = positions.last().copied().unwrap_or(0);
+        let size = last.saturating_add(FIRST_ROWS);
+        self.listed.set_size(match select {
+            Select::First | Select::Recent => size,
+            Select::Current => size.max(self.listed.size()),
+        });
         let old: Vec<Item> = self
             .entries
             .iter::<BoxedAnyObject>()
@@ -779,6 +848,32 @@ impl Popup {
         });
         self.thumbnails.schedule();
         true
+    }
+
+    fn list_all(&self) {
+        self.listed.set_size(self.entries.n_items().max(FIRST_ROWS));
+    }
+
+    /// Lists more entries before the user reaches the last one.
+    fn grow_when_near_end(self: &Rc<Self>) {
+        if self.listed.size() >= self.entries.n_items() || self.growing.replace(true) {
+            return;
+        }
+        // This can be called while GTK lays out the rows, which is no time to
+        // change them.
+        glib::idle_add_local_once(clone!(
+            #[weak(rename_to = popup)]
+            self,
+            move || {
+                popup.growing.set(false);
+                let position = popup.scroller.vadjustment();
+                let below = position.upper() - position.value() - position.page_size();
+                let size = popup.listed.size();
+                if below < 2.0 * position.page_size() && size < popup.entries.n_items() {
+                    popup.listed.set_size(size.saturating_mul(2));
+                }
+            }
+        ));
     }
 
     /// Rows that stay in the list also get older.
@@ -879,6 +974,23 @@ impl Popup {
     /// Scrolls to `value` once new rows have their final size, then as far as
     /// needed to show the selected entry.
     fn scroll_after_layout(self: &Rc<Self>, value: f64) {
+        self.after_layout(move |popup| {
+            let selected = popup.selected().first().copied().unwrap_or(0);
+            // Scrolling to the first entry would hide its heading.
+            popup
+                .scroller
+                .vadjustment()
+                .set_value(if selected == 0 { 0.0 } else { value });
+            if selected != 0 && selected < popup.selection.n_items() {
+                popup
+                    .list
+                    .scroll_to(selected, gtk::ListScrollFlags::NONE, None);
+            }
+        });
+    }
+
+    /// Runs `work` once new rows have their final size.
+    fn after_layout(self: &Rc<Self>, work: impl Fn(&Rc<Self>) + 'static) {
         // The second frame is the first one after the rows are laid out.
         let first_frame = Cell::new(true);
         self.scroller.add_tick_callback(clone!(
@@ -886,20 +998,11 @@ impl Popup {
             self,
             #[upgrade_or]
             glib::ControlFlow::Break,
-            move |scroller, _| {
+            move |_, _| {
                 if first_frame.replace(false) {
                     return glib::ControlFlow::Continue;
                 }
-                let selected = popup.selected().first().copied().unwrap_or(0);
-                // Scrolling to the first entry would hide its heading.
-                scroller
-                    .vadjustment()
-                    .set_value(if selected == 0 { 0.0 } else { value });
-                if selected != 0 && selected < popup.selection.n_items() {
-                    popup
-                        .list
-                        .scroll_to(selected, gtk::ListScrollFlags::NONE, None);
-                }
+                work(&popup);
                 glib::ControlFlow::Break
             }
         ));
@@ -1276,7 +1379,7 @@ impl Footer {
 }
 
 /// Splits the list into its groups.
-fn sectioned(entries: &gio::ListStore) -> gtk::SortListModel {
+fn sectioned(entries: &gtk::SliceListModel) -> gtk::SortListModel {
     let by_group = gtk::CustomSorter::new(|a, b| {
         let group = |o: &glib::Object| {
             o.downcast_ref::<BoxedAnyObject>()

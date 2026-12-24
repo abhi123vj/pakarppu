@@ -1,0 +1,16 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "start", "ms": 101.3, "cpu": 90.4}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "display", "mode": "2560x1600@165.000", "scale": 1.667}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 54.1, "app_cpu": 87.7, "ms": 101.0, "shell_stall": 3.7, "i": 0}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 58.1, "app_cpu": 89.7, "ms": 81.8, "shell_stall": 2.8, "i": 1}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 63.7, "app_cpu": 127.2, "ms": 92.2, "shell_stall": 3.1, "i": 2}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 62.1, "app_cpu": 132.3, "ms": 96.2, "shell_stall": 2.2, "i": 3}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 60.9, "app_cpu": 129.5, "ms": 95.9, "shell_stall": 2.2, "i": 4}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "memory", "at": "idle", "shell": {"rss": 268.1, "pss": 132.1, "uss": 109.9, "anon": 104.9}, "app": {"rss": 68.3, "pss": 28.5, "uss": 23.3, "anon": 15.9}, "hwm": 69.8, "threads": 18}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "scroll down", "frames_per_s": 143, "interval_median": 6.1, "interval_p95": 12.1, "interval_max": 31.2, "late_percent": 17.3, "work_median": 1.7, "work_p95": 3.3, "app_cpu_percent": 53, "shell_cpu_percent": 17}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "scroll fast", "frames_per_s": 134, "interval_median": 6.4, "interval_p95": 11.8, "interval_max": 13.6, "late_percent": 26.4, "work_median": 1.5, "work_p95": 1.9, "app_cpu_percent": 66, "shell_cpu_percent": 18}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "memory", "at": "open", "shell": {"rss": 283.9, "pss": 147.6, "uss": 125.1, "anon": 120.1}, "app": {"rss": 82.6, "pss": 42.8, "uss": 37.6, "anon": 30.2}, "hwm": 82.6, "threads": 18}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "memory", "at": "hidden", "shell": {"rss": 283.2, "pss": 146.9, "uss": 124.4, "anon": 119.4}, "app": {"rss": 72.2, "pss": 32.3, "uss": 27.1, "anon": 19.7}, "hwm": 80.3, "threads": 17}
+{"label": "cairo", "n": 200, "task": "scroll", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[357066]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

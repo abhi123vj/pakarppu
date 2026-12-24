@@ -1,0 +1,32 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "new", "n": 100, "task": "mainimg", "metric": "start", "ms": 101.5, "cpu": 83.1}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "memory", "at": "idle, never opened", "shell": {"rss": 257.0, "pss": 116.0, "uss": 104.6, "anon": 101.2}, "app": {"rss": 52.0, "pss": 14.2, "uss": 9.5, "anon": 9.4}, "hwm": 52.0, "threads": 13}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "idle", "seconds": 10, "shell_cpu": 21.4, "app_cpu": 0.56, "app_wakes": 20}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 45.4, "app_cpu": 212.2, "ms": 221.2, "shell_stall": 4.1, "i": 0}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "memory", "at": "open", "shell": {"rss": 258.2, "pss": 116.6, "uss": 105.1, "anon": 101.7}, "app": {"rss": 178.0, "pss": 53.8, "uss": 42.6, "anon": 42.6}, "hwm": 178.0, "threads": 21}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 37.4, "app_cpu": 95.0, "ms": 65.8, "shell_stall": 2.6, "i": 1}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 27.1, "app_cpu": 184.1, "ms": 61.2, "shell_stall": 2.0, "i": 2}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 31.2, "app_cpu": 164.7, "ms": 62.9, "shell_stall": 1.4, "i": 3}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 33.2, "app_cpu": 170.7, "ms": 61.3, "shell_stall": 2.8, "i": 4}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 28.9, "app_cpu": 149.1, "ms": 64.1, "shell_stall": 2.1, "i": 5}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 30.5, "app_cpu": 150.6, "ms": 64.0, "shell_stall": 1.9, "i": 6}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 26.1, "app_cpu": 100.1, "ms": 49.7, "shell_stall": 2.2, "i": 7}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "memory", "at": "hidden after 8 openings", "shell": {"rss": 258.3, "pss": 118.8, "uss": 105.2, "anon": 101.8}, "app": {"rss": 180.5, "pss": 66.1, "uss": 52.2, "anon": 44.9}, "hwm": 187.7, "threads": 24}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "idle-after", "seconds": 10, "shell_cpu": 170.96, "app_cpu": 2.64, "app_wakes": 58}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 11.5, "app_cpu": 66.2, "i": 0}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 18.3, "app_cpu": -6.4, "i": 1}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 11.0, "app_cpu": -16.9, "i": 2}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 12.1, "app_cpu": 5.4, "i": 3}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 9.0, "app_cpu": 6.4, "i": 4}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 12.7, "app_cpu": 9.9, "i": 5}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "100 copies", "shell_cpu": 260.1, "app_cpu": 109.2}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "memory", "at": "after 100 copies", "shell": {"rss": 258.2, "pss": 116.6, "uss": 105.1, "anon": 101.7}, "app": {"rss": 183.8, "pss": 59.3, "uss": 48.2, "anon": 47.8}, "hwm": 187.7, "threads": 24}
+{"label": "new", "n": 100, "task": "mainimg", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[201547]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

@@ -1,7 +1,10 @@
 mod app;
 mod autostart;
+mod companion;
 mod config;
+mod graphics;
 mod integration;
+mod memory;
 mod migration;
 mod paste;
 mod portal;
@@ -13,5 +16,7 @@ fn main() -> gtk::glib::ExitCode {
     tracing_subscriber::fmt()
         .with_writer(std::io::stderr)
         .init();
+    // SAFETY: Nothing has started a thread yet.
+    unsafe { graphics::skip_unused_driver() };
     app::run()
 }

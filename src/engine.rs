@@ -35,8 +35,8 @@ pub enum Change {
     Failed,
 }
 
-/// Except for `set_rules`, all methods touch the disk or wait for the
-/// clipboard, so call them away from a UI thread.
+/// Except for `set_rules` and `is_connected`, all methods touch the disk or
+/// wait for the clipboard, so call them away from a UI thread.
 pub struct Engine {
     repository: Arc<Mutex<Repository>>,
     retention: Arc<Mutex<Retention>>,
@@ -54,7 +54,9 @@ impl Engine {
         retention: Retention,
         on_change: impl Fn(Change) + Send + 'static,
     ) -> Result<Self, EngineError> {
-        repository.prune(retention)?;
+        if let Err(error) = repository.prune(retention) {
+            warn!(%error, "could not apply the limits of the history");
+        }
         let repository = Arc::new(Mutex::new(repository));
         let store = Arc::clone(&repository);
         let retention = Arc::new(Mutex::new(retention));
@@ -174,6 +176,12 @@ impl Engine {
         Ok(())
     }
 
+    /// False when copies cannot be recorded for lack of a clipboard
+    /// connection. Does not block.
+    pub fn is_connected(&self) -> bool {
+        self.backend.is_connected()
+    }
+
     pub fn set_rules(&self, rules: Rules) -> Result<(), EngineError> {
         Ok(self.backend.set_rules(rules)?)
     }
@@ -203,7 +211,10 @@ fn store_capture(
         lock(repository).insert(&entry)?;
     }
     let retention = *lock(retention);
-    lock(repository).prune(retention)?;
+    // The copy is stored, so this must not be reported as a lost copy.
+    if let Err(error) = lock(repository).prune(retention) {
+        warn!(%error, "could not apply the limits of the history");
+    }
     Ok(true)
 }
 
@@ -230,6 +241,9 @@ mod tests {
         }
         fn set_rules(&self, _: Rules) -> Result<(), ClipboardError> {
             Ok(())
+        }
+        fn is_connected(&self) -> bool {
+            true
         }
     }
 

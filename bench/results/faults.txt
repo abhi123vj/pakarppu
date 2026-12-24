@@ -1,0 +1,7 @@
+damaged header: open -> Err(Database(SqliteFailure(Error { code: NotADatabase, extended_code: 26 }, Some("file is not a database"))))
+damaged pages: open -> Err(database error: database disk image is malformed)
+truncated picture, copied again: repaired = false
+one leftover picture that cannot be deleted: open -> Err(File(Os { code: 13, kind: PermissionDenied, message: "Permission denied" }))
+8000x8000 picture of 923 KB: accepted = true, process peak 9 -> 192 MB
+13000x13000 picture of 2432 KB: accepted = true, process peak 192 -> 495 MB
+14000x14000 picture of 2813 KB: accepted = false, process peak 495 -> 495 MB

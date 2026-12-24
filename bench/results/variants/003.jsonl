@@ -1,0 +1,18 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "start", "ms": 150.8, "cpu": 134.5}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 256.0, "pss": 113.7, "uss": 103.7, "anon": 100.3}, "app": {"rss": 52.5, "pss": 12.8, "uss": 9.0, "anon": 9.0}, "hwm": 52.5, "threads": 13}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "open", "shell_cpu": 60.9, "app_cpu": 761.6, "ms": 882.9, "shell_stall": 6.3, "i": 0}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "open", "shell_cpu": 30.2, "app_cpu": 120.9, "ms": 113.8, "shell_stall": 1.9, "i": 1}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "open", "shell_cpu": 32.8, "app_cpu": 106.5, "ms": 115.6, "shell_stall": 2.3, "i": 2}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "open", "shell_cpu": 30.0, "app_cpu": 83.1, "ms": 100.6, "shell_stall": 1.8, "i": 3}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "open", "shell_cpu": 28.4, "app_cpu": 86.3, "ms": 100.0, "shell_stall": 2.4, "i": 4}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "open", "shell_cpu": 23.4, "app_cpu": 91.7, "ms": 101.6, "shell_stall": 2.5, "i": 5}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 255.3, "pss": 111.0, "uss": 102.9, "anon": 99.6}, "app": {"rss": 262.0, "pss": 137.0, "uss": 130.6, "anon": 130.3}, "hwm": 263.2, "threads": 22}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 155.71, "app_cpu": 0.35, "app_wakes": 21}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 11.3, "app_cpu": 93.3, "i": 0}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 7.8, "app_cpu": 50.3, "i": 1}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 11.9, "app_cpu": 47.8, "i": 2}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 6.3, "app_cpu": 46.9, "i": 3}
+{"label": "hw-gl", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[88784]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

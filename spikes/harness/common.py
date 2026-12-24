@@ -3,7 +3,7 @@ import subprocess as sp,sys,os,time,re,threading
 from gi.repository import Gio,GLib
 S,R=sys.argv[1:3]; T0=time.time()
 log=open(R+'/shell.log','w+')
-sh=sp.Popen(['gnome-shell','--headless','--wayland','--virtual-monitor','800x600' if sys.argv[3:]==['small'] else '1280x800','--wayland-display','wl-probe'],stdout=log,stderr=log)
+sh=sp.Popen(['gnome-shell','--headless','--wayland','--virtual-monitor',os.environ.get('MONITOR') or ('800x600' if sys.argv[3:]==['small'] else '1280x800'),'--wayland-display','wl-probe'],stdout=log,stderr=log)
 procs=[sh]
 def fin(m,rc=0):
   print(m); [p.terminate() for p in reversed(procs) if p.poll() is None]

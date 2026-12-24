@@ -36,6 +36,11 @@ pub async fn authorize() -> Result<(), PortalError> {
     Ok(())
 }
 
+/// Without it, pasting would make GNOME ask.
+pub fn has_permission() -> bool {
+    token_path().exists()
+}
+
 pub fn forget_permission() {
     let _ = fs::remove_file(token_path());
 }

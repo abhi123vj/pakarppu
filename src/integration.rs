@@ -21,6 +21,7 @@ use tracing::{info, warn};
 
 use crate::{
     autostart,
+    companion::{Companion, Outcome},
     config::{Settings, Theme},
     paste,
     portal::{PortalError, portal_vanished},
@@ -45,6 +46,7 @@ pub struct Integration {
     app: adw::Application,
     popup: Rc<Popup>,
     engine: Arc<Engine>,
+    companion: Companion,
     settings: RefCell<Settings>,
     active: RefCell<Option<Active>>,
     /// Prevents a restarting portal from causing two requests.
@@ -67,6 +69,7 @@ impl Integration {
         let this = Rc::new(Self {
             app: app.clone(),
             engine,
+            companion: Companion::new(app),
             pause: gio::SimpleAction::new_stateful("pause", None, &settings.paused.to_variant()),
             preferences: RefCell::default(),
             tray: RefCell::default(),
@@ -427,8 +430,13 @@ impl Integration {
         if self.settings.borrow().paused {
             return self.popup.set_banner(Some(&Banner {
                 text: "Recording is paused".into(),
-                button: "Resume",
-                action: "app.pause",
+                button: Some(("Resume", "app.pause")),
+            }));
+        }
+        if !self.engine.is_connected() {
+            return self.popup.set_banner(Some(&Banner {
+                text: "Copies are not recorded: no connection to the clipboard".into(),
+                button: None,
             }));
         }
         let default = shortcut::label(DEFAULT_ACCELERATOR);
@@ -451,8 +459,7 @@ impl Integration {
         };
         let banner = banner.map(|(text, button)| Banner {
             text,
-            button,
-            action: "app.shortcut",
+            button: Some((button, "app.shortcut")),
         });
         self.popup.set_banner(banner.as_ref());
     }
@@ -574,6 +581,11 @@ impl Integration {
             self.set_auto_paste(false);
             return;
         }
+        if self.companion.is_available().await {
+            self.set_auto_paste(true);
+            self.tell("Automatic paste is on");
+            return;
+        }
         let keys = self.settings.borrow().paste_keys.label();
         let dialog = adw::AlertDialog::new(
             Some("Paste Automatically?"),
@@ -611,6 +623,20 @@ impl Integration {
     /// user can still paste it by hand.
     async fn paste(self: &Rc<Self>) {
         let keys = self.settings.borrow().paste_keys;
+        match self.companion.paste(keys).await {
+            Outcome::Pasted => return,
+            Outcome::NotPasted => {
+                info!("nothing was pasted, because the focus did not return");
+                return;
+            }
+            Outcome::Unavailable => {}
+        }
+        if !paste::has_permission() {
+            // Turned on with the extension, which is gone now.
+            self.popup
+                .notify("To paste automatically, turn it off and on again");
+            return;
+        }
         match paste::paste(keys).await {
             Ok(()) => {}
             Err(PortalError::Declined) => {

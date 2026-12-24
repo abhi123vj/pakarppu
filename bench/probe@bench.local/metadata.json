@@ -1,0 +1,1 @@
+{"uuid":"probe@bench.local","name":"Benchmark probe","description":"Times painted frames inside the benchmark sandbox. Never install it on a real desktop: it runs any script sent to it.","shell-version":["50"]}

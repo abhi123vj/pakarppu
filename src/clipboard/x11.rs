@@ -9,9 +9,10 @@ use std::{
     collections::HashMap,
     io::{PipeReader, PipeWriter, Read, Write},
     os::fd::AsFd,
+    panic::{AssertUnwindSafe, catch_unwind},
     rc::Rc,
     sync::{
-        Mutex, MutexGuard, PoisonError,
+        Arc, Mutex, MutexGuard, PoisonError,
         mpsc::{self, Receiver, Sender, TryRecvError},
     },
     thread,
@@ -19,7 +20,7 @@ use std::{
 };
 
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
-use tracing::{debug, info, warn};
+use tracing::{debug, error, info, warn};
 use x11rb::{
     CURRENT_TIME, atom_manager,
     connection::Connection,
@@ -49,6 +50,8 @@ const TRANSFER_TIMEOUT: Duration = Duration::from_secs(3);
 const CHUNK: usize = 256 * 1024;
 const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
 const MAX_RECONNECT_DELAY: Duration = Duration::from_secs(30);
+/// Xwayland needs a moment to start, and a few seconds to restart.
+const SHORT_INTERRUPTION: Duration = Duration::from_secs(10);
 
 /// Password managers whose copies are never read. Most also mark them, which
 /// works for Wayland programs too.
@@ -81,7 +84,18 @@ enum Command {
 /// Handle to the backend thread, which stops when this is dropped.
 pub struct X11Backend {
     link: Mutex<Option<Link>>,
+    outage: Outage,
     thread: Option<thread::JoinHandle<()>>,
+}
+
+/// When the connection was lost, or `None` while there is one.
+#[derive(Clone)]
+struct Outage(Arc<Mutex<Option<Instant>>>);
+
+impl Outage {
+    fn lock(&self) -> MutexGuard<'_, Option<Instant>> {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+    }
 }
 
 struct Link {
@@ -98,7 +112,9 @@ impl X11Backend {
     ) -> Result<Self, ClipboardError> {
         let (commands, receiver) = mpsc::channel();
         let (wake_reader, wake) = std::io::pipe()?;
+        let outage = Outage(Arc::new(Mutex::new(Some(Instant::now()))));
         let worker = Worker {
+            outage: outage.clone(),
             captures,
             commands: receiver,
             wake: wake_reader,
@@ -111,6 +127,7 @@ impl X11Backend {
             .spawn(move || worker.run())?;
         Ok(Self {
             link: Mutex::new(Some(Link { commands, wake })),
+            outage,
             thread: Some(thread),
         })
     }
@@ -142,6 +159,12 @@ impl ClipboardBackend for X11Backend {
 
     fn set_rules(&self, rules: Rules) -> Result<(), ClipboardError> {
         self.send(Command::Rules(rules))
+    }
+
+    fn is_connected(&self) -> bool {
+        self.outage
+            .lock()
+            .is_none_or(|since| since.elapsed() < SHORT_INTERRUPTION)
     }
 }
 
@@ -194,6 +217,7 @@ enum Wake {
 }
 
 struct Worker {
+    outage: Outage,
     captures: Sender<Capture>,
     commands: Receiver<Command>,
     wake: PipeReader,
@@ -212,15 +236,23 @@ fn lowercase(mut rules: Rules) -> Rules {
 }
 
 impl Worker {
-    /// Keeps a session running, reconnecting when Xwayland restarts.
     fn run(mut self) {
+        self.keep_running(|worker| Session::open(worker)?.run());
+    }
+
+    /// Repeats `session` until it ends without an error. That reconnects when
+    /// Xwayland restarts. A session handles data from other programs, so a
+    /// panic in one must not end the recording either.
+    fn keep_running(&mut self, session: impl Fn(&mut Self) -> Result<(), X11Error>) {
         let mut delay = Duration::from_secs(1);
         loop {
             let started = Instant::now();
-            match Session::open(&mut self).and_then(|mut session| session.run()) {
-                Ok(()) => return,
-                Err(error) => warn!(%error, "clipboard connection lost"),
+            match catch_unwind(AssertUnwindSafe(|| session(self))) {
+                Ok(Ok(())) => return,
+                Ok(Err(error)) => warn!(%error, "clipboard connection lost"),
+                Err(_) => error!("reading the clipboard panicked, connecting again"),
             }
+            self.outage.lock().get_or_insert_with(Instant::now);
             if started.elapsed() > MAX_RECONNECT_DELAY {
                 delay = Duration::from_secs(1);
             }
@@ -317,6 +349,7 @@ impl<'a> Session<'a> {
             SelectionEventMask::SET_SELECTION_OWNER,
         )?
         .check()?;
+        *worker.outage.lock() = None;
         info!("watching the clipboard");
         Ok(Self {
             worker,
@@ -858,4 +891,36 @@ fn create_hidden_window(
     )?
     .check()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use std::{cell::Cell, error::Error};
+
+    use super::*;
+
+    #[test]
+    fn a_panic_does_not_end_the_recording() -> Result<(), Box<dyn Error>> {
+        let (captures, _) = mpsc::channel();
+        let (_commands, receiver) = mpsc::channel();
+        let (wake, _) = std::io::pipe()?;
+        let mut worker = Worker {
+            outage: Outage(Arc::default()),
+            captures,
+            commands: receiver,
+            wake,
+            limits: SizeLimits::default(),
+            rules: Rules::default(),
+            postponed: None,
+        };
+        let sessions = Cell::new(0);
+        worker.keep_running(|worker| {
+            sessions.set(sessions.get() + 1);
+            assert!(sessions.get() > 1, "the first session panics");
+            assert!(worker.outage.lock().is_some());
+            Ok(())
+        });
+        assert_eq!(sessions.get(), 2);
+        Ok(())
+    }
 }

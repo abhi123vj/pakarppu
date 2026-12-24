@@ -8,10 +8,12 @@ and login was not tested. See the README for installing, updating and uninstalli
 
 `scripts/build-deb.sh` builds `target/deb/pakarppu_<version>_<architecture>.deb` with `dpkg-deb`. Library
 dependencies come from `dpkg-shlibdeps`. It contains the program, the desktop entry, a full-colour and a symbolic
-icon, the README and the licences of the bundled Rust libraries. There are no maintainer scripts.
+icon, the optional GNOME Shell extension, the README and the licences of the bundled Rust libraries. There are no
+maintainer scripts.
 
 - **Start at login is not installed for everyone.** A clipboard recorder should be turned on by each user, in
   Preferences. The entry has `TryExec`, so the desktop skips it once the program is gone.
+- **The extension is off until a user turns it on.** See [phase 8](phase8-companion.md).
 - **A running copy is not restarted by an update.** The README has the commands.
 - **A copy from `scripts/install-user.sh` hides the package**, so remove it first. That also turns off start at login.
 
@@ -49,8 +51,8 @@ Trademark registers were not checked for the name and logo. Only package registr
 
     cargo fmt --check && cargo clippy --all-targets && cargo test
     scripts/build-deb.sh
-    apt-get install --simulate ./target/deb/pakarppu_0.1.0_amd64.deb
-    dpkg-deb -x target/deb/pakarppu_0.1.0_amd64.deb /tmp/debroot
+    apt-get install --simulate ./target/deb/pakarppu_0.2.0_amd64.deb
+    dpkg-deb -x target/deb/pakarppu_0.2.0_amd64.deb /tmp/debroot
     DEB_ROOT=/tmp/debroot spikes/harness/run.sh settings.py window
 
 With `DEB_ROOT` set, `settings.py tray`, `ui.py` and `portal.py shortcut|paste|keys` test the package too. `PROBE`

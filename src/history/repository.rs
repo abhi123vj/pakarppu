@@ -5,6 +5,7 @@ use std::{
 };
 
 use rusqlite::{Connection, OptionalExtension, Row, params, types::Type};
+use tracing::warn;
 
 use super::{
     Entry, EntryKind, Filter, HistoryError, ImageInfo, Query,
@@ -90,7 +91,7 @@ impl Repository {
             images: ImageStore::open(path.with_file_name("images"))?,
             last_trash: 0,
         };
-        repository.remove_unused_images()?;
+        repository.tidy_images()?;
         Ok(repository)
     }
 
@@ -375,9 +376,22 @@ impl Repository {
             params![oldest, retention.max_entries],
         )?;
         if removed > 0 {
-            self.remove_unused_images()?;
+            self.tidy_images()?;
         }
         Ok(removed)
+    }
+
+    /// Like `remove_unused_images`, but only logs files that cannot be deleted.
+    /// They must not prevent the start or the recording. When the user deletes
+    /// something, that has to be reported instead.
+    fn tidy_images(&self) -> Result<(), HistoryError> {
+        match self.remove_unused_images() {
+            Err(HistoryError::File(error)) => {
+                warn!(%error, "unused images remain");
+                Ok(())
+            }
+            result => result,
+        }
     }
 
     fn remove_unused_images(&self) -> Result<(), HistoryError> {
@@ -457,7 +471,7 @@ fn next_timestamp(conn: &Connection) -> Result<i64, HistoryError> {
 
 #[cfg(test)]
 mod tests {
-    use std::{error::Error, os::unix::fs::PermissionsExt};
+    use std::{error::Error, fs::Permissions, os::unix::fs::PermissionsExt};
 
     use super::*;
     use crate::{clipboard::HTML, history::images::sample_png};
@@ -809,6 +823,36 @@ mod tests {
         drop(repo);
         std::fs::write(images.join("left-by-a-crash"), "x")?;
         Repository::open(&path)?;
+        assert_eq!(files(&images)?, 0);
+        Ok(())
+    }
+
+    #[test]
+    fn an_image_file_that_cannot_be_deleted_is_only_reported_to_the_user() -> TestResult {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("history.db");
+        let images = dir.path().join("images");
+        let mut repo = Repository::open(&path)?;
+        repo.add(picture(sample_png(10, 10)))?;
+        std::fs::write(images.join("left-by-a-crash"), "x")?;
+        let mode = |mode| std::fs::set_permissions(&images, Permissions::from_mode(mode));
+        mode(0o500)?;
+        if std::fs::remove_file(images.join("left-by-a-crash")).is_ok() {
+            // Permissions do not apply to root.
+            return Ok(());
+        }
+        drop(repo);
+        let mut repo = Repository::open(&path)?;
+        add(&mut repo, "newer")?;
+        let removed = repo.prune(Retention {
+            max_entries: 1,
+            max_age: None,
+        })?;
+        assert_eq!(removed, 1);
+        let cleared = repo.clear(false);
+        mode(0o700)?;
+        assert!(matches!(cleared, Err(HistoryError::File(_))));
+        repo.clear(false)?;
         assert_eq!(files(&images)?, 0);
         Ok(())
     }

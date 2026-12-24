@@ -1,0 +1,18 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "start", "ms": 101.0, "cpu": 99.4}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 263.0, "pss": 116.0, "uss": 107.3, "anon": 103.9}, "app": {"rss": 48.6, "pss": 11.9, "uss": 9.1, "anon": 9.0}, "hwm": 48.6, "threads": 9}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "open", "shell_cpu": 28.3, "app_cpu": 175.6, "ms": 224.9, "shell_stall": 2.7, "i": 0}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "open", "shell_cpu": 22.2, "app_cpu": 38.7, "ms": 64.0, "shell_stall": 2.1, "i": 1}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "open", "shell_cpu": 24.7, "app_cpu": 42.7, "ms": 66.1, "shell_stall": 2.6, "i": 2}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "open", "shell_cpu": 20.3, "app_cpu": 24.4, "ms": 48.8, "shell_stall": 2.0, "i": 3}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "open", "shell_cpu": 21.6, "app_cpu": 24.0, "ms": 48.5, "shell_stall": 1.3, "i": 4}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "open", "shell_cpu": 21.5, "app_cpu": 23.7, "ms": 50.1, "shell_stall": 2.0, "i": 5}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 259.8, "pss": 112.7, "uss": 104.1, "anon": 100.7}, "app": {"rss": 164.5, "pss": 40.5, "uss": 32.0, "anon": 31.8}, "hwm": 171.3, "threads": 17}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 149.59, "app_cpu": 0.71, "app_wakes": 2}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 9.5, "app_cpu": 28.5, "i": 0}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 6.3, "app_cpu": 23.8, "i": 1}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 9.1, "app_cpu": 27.2, "i": 2}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 5.8, "app_cpu": 23.6, "i": 3}
+{"label": "hw-best-vulkan", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[95557]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

@@ -1,0 +1,18 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "start", "ms": 251.3, "shell_stall": 178.9}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 304.5, "pss": 161.0, "uss": 148.9, "anon": 145.0}}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "open", "shell_cpu": 426.3, "app_cpu": 0, "ms": 144.1, "shell_stall": 130.4, "i": 0}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "open", "shell_cpu": 164.7, "app_cpu": 0, "ms": 45.3, "shell_stall": 73.4, "i": 1}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "open", "shell_cpu": 115.8, "app_cpu": 0, "ms": 43.2, "shell_stall": 39.5, "i": 2}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "open", "shell_cpu": 115.0, "app_cpu": 0, "ms": 43.3, "shell_stall": 39.9, "i": 3}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "open", "shell_cpu": 121.3, "app_cpu": 0, "ms": 47.1, "shell_stall": 43.3, "i": 4}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "open", "shell_cpu": 117.1, "app_cpu": 0, "ms": 43.0, "shell_stall": 39.7, "i": 5}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 328.3, "pss": 184.7, "uss": 172.5, "anon": 168.7}}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 209.22, "app_cpu": 0, "app_wakes": 0}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 53.5, "app_cpu": 0, "i": 0}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 16.4, "app_cpu": 0, "i": 1}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 16.3, "app_cpu": 0, "i": 2}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "keystroke", "shell_cpu": 15.0, "app_cpu": 0, "i": 3}
+{"label": "hw-copyous", "n": 200, "task": "start", "metric": "js-errors", "lines": ["(gnome-shell:112661): Gjs-WARNING **: 19:33:59.759: JS ERROR: ImportError: Unable to load file async from: file://RUN/bench.8OzE7K/home/.local/share/copyous@boerdereinar.dev/highlight.min.js (Error opening file RUN/bench.8OzE7K/home/.local/share/copyous@boerdereinar.dev/highlight.min.js: No such file or directory)"]}
+
+gnome-shell-calendar-server[112745]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

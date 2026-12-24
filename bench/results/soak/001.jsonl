@@ -1,0 +1,10 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "none", "n": 0, "task": "soak", "metric": "memory", "at": "0", "shell": {"rss": 255.4, "pss": 114.8, "uss": 101.9, "anon": 98.5}}
+{"label": "none", "n": 0, "task": "soak", "metric": "memory", "at": "300 copies, 10 openings", "shell": {"rss": 255.7, "pss": 114.6, "uss": 101.4, "anon": 98.0}}
+{"label": "none", "n": 0, "task": "soak", "metric": "memory", "at": "600 copies, 20 openings", "shell": {"rss": 255.1, "pss": 113.7, "uss": 100.8, "anon": 97.5}}
+{"label": "none", "n": 0, "task": "soak", "metric": "memory", "at": "900 copies, 30 openings", "shell": {"rss": 255.2, "pss": 113.7, "uss": 100.8, "anon": 97.5}}
+{"label": "none", "n": 0, "task": "soak", "metric": "memory", "at": "1200 copies, 40 openings", "shell": {"rss": 255.1, "pss": 113.7, "uss": 100.8, "anon": 97.5}}
+{"label": "none", "n": 0, "task": "soak", "metric": "memory", "at": "1500 copies, 50 openings", "shell": {"rss": 255.2, "pss": 113.5, "uss": 100.9, "anon": 97.5}}
+{"label": "none", "n": 0, "task": "soak", "metric": "memory", "at": "1800 copies, 60 openings", "shell": {"rss": 255.2, "pss": 113.6, "uss": 100.9, "anon": 97.5}}
+
+gnome-shell-calendar-server[83440]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

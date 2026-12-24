@@ -1,0 +1,32 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "start", "ms": 101.4, "cpu": 91.8}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "memory", "at": "idle, never opened", "shell": {"rss": 255.8, "pss": 114.9, "uss": 103.4, "anon": 100.0}, "app": {"rss": 47.9, "pss": 13.8, "uss": 12.7, "anon": 9.0}, "hwm": 47.9, "threads": 9}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "idle", "seconds": 10, "shell_cpu": 38.72, "app_cpu": 0.0, "app_wakes": 0}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 26.0, "app_cpu": 42.1, "ms": 56.4, "shell_stall": 2.8, "i": 0}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "memory", "at": "open", "shell": {"rss": 258.2, "pss": 115.8, "uss": 103.6, "anon": 100.3}, "app": {"rss": 61.8, "pss": 22.3, "uss": 20.2, "anon": 16.3}, "hwm": 61.8, "threads": 14}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 28.9, "app_cpu": 89.8, "ms": 63.8, "shell_stall": 1.8, "i": 1}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 26.6, "app_cpu": 87.3, "ms": 48.9, "shell_stall": 3.3, "i": 2}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 29.3, "app_cpu": 91.2, "ms": 65.0, "shell_stall": 2.3, "i": 3}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 28.0, "app_cpu": 83.6, "ms": 48.8, "shell_stall": 2.0, "i": 4}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 27.2, "app_cpu": 80.1, "ms": 48.4, "shell_stall": 4.1, "i": 5}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 26.2, "app_cpu": 86.4, "ms": 65.0, "shell_stall": 4.1, "i": 6}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 26.7, "app_cpu": 84.2, "ms": 47.4, "shell_stall": 3.9, "i": 7}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "memory", "at": "hidden after 8 openings", "shell": {"rss": 258.0, "pss": 115.6, "uss": 103.5, "anon": 100.1}, "app": {"rss": 62.4, "pss": 22.9, "uss": 20.7, "anon": 16.9}, "hwm": 71.7, "threads": 14}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "idle-after", "seconds": 10, "shell_cpu": 192.23, "app_cpu": 0.0, "app_wakes": 0}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 13.3, "app_cpu": 92.1, "i": 0}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 7.6, "app_cpu": -14.7, "i": 1}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 12.6, "app_cpu": -28.0, "i": 2}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 10.3, "app_cpu": 4.5, "i": 3}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 12.8, "app_cpu": 7.6, "i": 4}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 14.0, "app_cpu": 9.7, "i": 5}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "paste", "ms": null}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "100 copies", "shell_cpu": 211.4, "app_cpu": 87.5}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "memory", "at": "after 100 copies", "shell": {"rss": 257.8, "pss": 115.4, "uss": 103.2, "anon": 99.8}, "app": {"rss": 64.9, "pss": 25.5, "uss": 23.1, "anon": 19.3}, "hwm": 73.9, "threads": 14}
+{"label": "img-best-cairo", "n": 100, "task": "mainimg", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[135024]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

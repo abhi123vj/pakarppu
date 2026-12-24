@@ -1,0 +1,17 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "new", "n": 200, "task": "scroll", "metric": "start", "ms": 100.8, "cpu": 90.4}
+{"label": "new", "n": 200, "task": "scroll", "metric": "display", "mode": "2560x1600@165.000", "scale": 1.667}
+{"label": "new", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 57.9, "app_cpu": 134.8, "ms": 164.6, "shell_stall": 2.5, "i": 0}
+{"label": "new", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 56.0, "app_cpu": 79.0, "ms": 56.5, "shell_stall": 2.2, "i": 1}
+{"label": "new", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 52.8, "app_cpu": 94.5, "ms": 79.7, "shell_stall": 2.1, "i": 2}
+{"label": "new", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 45.4, "app_cpu": 74.4, "ms": 52.8, "shell_stall": 1.9, "i": 3}
+{"label": "new", "n": 200, "task": "scroll", "metric": "open", "shell_cpu": 48.7, "app_cpu": 65.0, "ms": 44.3, "shell_stall": 1.9, "i": 4}
+{"label": "new", "n": 200, "task": "scroll", "metric": "memory", "at": "idle", "shell": {"rss": 264.9, "pss": 130.4, "uss": 110.4, "anon": 105.4}, "app": {"rss": 129.4, "pss": 42.8, "uss": 31.8, "anon": 24.4}, "hwm": 134.8, "threads": 21}
+{"label": "new", "n": 200, "task": "scroll", "metric": "scroll down", "frames_per_s": 159, "interval_median": 6.1, "interval_p95": 7.0, "interval_max": 30.7, "late_percent": 4.7, "work_median": 0.6, "work_p95": 0.9, "app_cpu_percent": 38, "shell_cpu_percent": 9}
+{"label": "new", "n": 200, "task": "scroll", "metric": "scroll fast", "frames_per_s": 166, "interval_median": 6.1, "interval_p95": 6.3, "interval_max": 12.6, "late_percent": 1.8, "work_median": 0.7, "work_p95": 0.9, "app_cpu_percent": 61, "shell_cpu_percent": 9}
+{"label": "new", "n": 200, "task": "scroll", "metric": "NVIDIA", "libraries": 0, "open_devices": 0}
+{"label": "new", "n": 200, "task": "scroll", "metric": "memory", "at": "open", "shell": {"rss": 279.6, "pss": 144.8, "uss": 124.5, "anon": 119.4}, "app": {"rss": 143.2, "pss": 56.6, "uss": 45.6, "anon": 38.2}, "hwm": 143.2, "threads": 21}
+{"label": "new", "n": 200, "task": "scroll", "metric": "memory", "at": "hidden", "shell": {"rss": 278.9, "pss": 144.1, "uss": 123.8, "anon": 118.8}, "app": {"rss": 132.0, "pss": 45.4, "uss": 34.4, "anon": 26.9}, "hwm": 139.9, "threads": 19}
+{"label": "new", "n": 200, "task": "scroll", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[374991]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

@@ -1,0 +1,8 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "start", "ms": 202.0, "cpu": 196.8}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "memory", "at": "idle", "shell": {"rss": 258.4, "pss": 114.3, "uss": 102.6, "anon": 99.3}, "app": {"rss": 53.1, "pss": 15.0, "uss": 10.3, "anon": 10.2}, "hwm": 53.1, "threads": 13}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "memory", "at": "hidden", "shell": {"rss": 257.7, "pss": 113.2, "uss": 101.9, "anon": 98.6}, "app": {"rss": 172.0, "pss": 47.1, "uss": 35.9, "anon": 35.9}, "hwm": 188.5, "threads": 21}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "idle", "seconds": 10, "shell_cpu": 288.45, "app_cpu": 1.35, "app_wakes": 21}
+{"label": "hw-trim", "n": 200, "task": "start", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[65634]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

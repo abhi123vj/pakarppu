@@ -90,7 +90,7 @@ def paste_check(n):
 def gnome_shortcut_dialog(accept): click(848 if accept else 431,333)
 def menu(item): click(863,145); time.sleep(.6); click(855,200+32*item); time.sleep(.8)  # real clicks: opening the menu moves the focus
 def allow_paste():
-  menu(0); shot('ask-paste'); click(711,522); time.sleep(1.8); shot('gnome-paste')
+  menu(0); shot('ask-paste'); click(711,522); time.sleep(4); shot('gnome-paste')
   click(885,323); time.sleep(.4); click(926,190); ok=wait(lambda:'auto-paste = true' in conf(),4); check('automatic paste is authorised',ok,conf()); time.sleep(.6); shot('paste-on'); key(ESC); closed()
 def restart_portal():
   pids=sp.run(['pgrep','-f','libexec/xdg-desktop-portal(-gnome)?$'],capture_output=True,text=True).stdout.split()

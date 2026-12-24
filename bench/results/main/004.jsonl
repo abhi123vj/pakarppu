@@ -1,0 +1,32 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "start", "ms": 101.0, "cpu": 84.2}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "memory", "at": "idle, never opened", "shell": {"rss": 258.5, "pss": 115.0, "uss": 102.6, "anon": 99.2}, "app": {"rss": 52.9, "pss": 14.6, "uss": 9.3, "anon": 9.1}, "hwm": 52.9, "threads": 13}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "idle", "seconds": 10, "shell_cpu": 62.72, "app_cpu": 0.38, "app_wakes": 20}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 122.2, "app_cpu": 2266.9, "ms": 2943.6, "shell_stall": 2.2, "i": 0}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "memory", "at": "open", "shell": {"rss": 258.5, "pss": 114.3, "uss": 101.9, "anon": 98.5}, "app": {"rss": 190.1, "pss": 66.1, "uss": 53.3, "anon": 53.1}, "hwm": 190.6, "threads": 21}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 31.4, "app_cpu": 102.5, "ms": 109.3, "shell_stall": 2.3, "i": 1}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 31.6, "app_cpu": 101.6, "ms": 115.2, "shell_stall": 1.5, "i": 2}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 32.2, "app_cpu": 92.3, "ms": 115.6, "shell_stall": 1.9, "i": 3}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 29.3, "app_cpu": 90.3, "ms": 99.6, "shell_stall": 2.3, "i": 4}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 30.6, "app_cpu": 92.4, "ms": 115.2, "shell_stall": 2.0, "i": 5}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 42.5, "app_cpu": 91.0, "ms": 97.7, "shell_stall": 7.9, "i": 6}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "open", "shell_cpu": 38.5, "app_cpu": 94.0, "ms": 106.2, "shell_stall": 2.2, "i": 7}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "memory", "at": "hidden after 8 openings", "shell": {"rss": 258.6, "pss": 115.8, "uss": 101.9, "anon": 98.6}, "app": {"rss": 192.4, "pss": 69.5, "uss": 55.5, "anon": 55.2}, "hwm": 192.9, "threads": 21}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "idle-after", "seconds": 10, "shell_cpu": 148.2, "app_cpu": 2.78, "app_wakes": 35}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 13.6, "app_cpu": 132.4, "i": 0}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 9.5, "app_cpu": 106.0, "i": 1}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 17.5, "app_cpu": 100.4, "i": 2}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 9.3, "app_cpu": 103.8, "i": 3}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 9.8, "app_cpu": 108.9, "i": 4}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "keystroke", "shell_cpu": 13.6, "app_cpu": 103.7, "i": 5}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 53.2}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 52.1}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 52.4}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 51.4}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 52.8}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "paste", "ms": 46.1}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "100 copies", "shell_cpu": 190.7, "app_cpu": 72.1}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "memory", "at": "after 100 copies", "shell": {"rss": 258.7, "pss": 114.5, "uss": 102.1, "anon": 98.7}, "app": {"rss": 197.2, "pss": 72.8, "uss": 59.8, "anon": 59.7}, "hwm": 197.2, "threads": 19}
+{"label": "pakarppu", "n": 500, "task": "main", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[42795]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting
