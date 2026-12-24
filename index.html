@@ -95,7 +95,7 @@ nav .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:75
 .steps p{color:var(--soft);margin-top:4px}
 .steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 56px;align-items:center}
 .cmd{background:#0c332d;color:#e9f1ef;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px}
-.cmd code{flex:1;overflow-x:auto;white-space:pre;font:14.5px/1.7 ui-monospace,monospace;padding:6px 0}
+.cmd code{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.7 ui-monospace,monospace;padding:6px 0}
 .cmd button{border:0;border-radius:9px;min-height:44px;padding:3px 14px 0;background:#ffffff1f;color:#fff;font:600 15px Anek,system-ui,sans-serif;cursor:pointer}.cmd button:hover{background:#ffffff38}
 .get .btn{background:var(--teal);color:#fff}.get .btn:hover{background:var(--deep)}
 
@@ -124,7 +124,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:6px 28px;padding:0;margin:32px 0 0;lis
 <div>
 <h1>Get back anything you copied</h1>
 <p>Pakarppu is a clipboard history for GNOME. Press <kbd>Super</kbd> <kbd>V</kbd>, pick the text, picture or file you copied earlier, and carry on.</p>
-<div class="acts"><a class="btn" href="https://github.com/abhi123vj/pakarppu/releases/download/v0.1.0/pakarppu_0.1.0_amd64.deb">Download .deb (4 MB)</a><a class="btn alt" href="https://github.com/abhi123vj/pakarppu">View source</a></div>
+<div class="acts"><a class="btn" href="#install">Install with apt</a><a class="btn alt" href="https://github.com/abhi123vj/pakarppu">View source</a></div>
 <p class="fine">Free and open source. Version 0.1.0 for 64-bit Intel and AMD, tested on Ubuntu 26.04.</p>
 </div>
 <div>
@@ -182,10 +182,11 @@ footer ul{display:flex;flex-wrap:wrap;gap:6px 28px;padding:0;margin:32px 0 0;lis
 <section class="band get" id="install"><div class="in">
 <h2>Install it in three steps</h2>
 <ol class="steps">
-<li><div><h3>Download the package</h3><p>For 64-bit Intel and AMD computers.</p></div><div><a class="btn" href="https://github.com/abhi123vj/pakarppu/releases/download/v0.1.0/pakarppu_0.1.0_amd64.deb">Download .deb (4 MB)</a></div></li>
-<li><div><h3>Install it</h3><p>Run this in a terminal. If you saved the file somewhere else, change the folder.</p></div><div class="cmd"><code id="c1">sudo apt install ~/Downloads/pakarppu_0.1.0_amd64.deb</code><button type="button" data-copy="c1">Copy</button></div></li>
+<li><div><h3>Add the repository</h3><p>You do this once. New versions then arrive with your other system updates.</p></div><div class="cmd"><code id="c0">sudo wget -O /etc/apt/sources.list.d/pakarppu.sources https://abhi123vj.github.io/pakarppu/apt/pakarppu.sources</code><button type="button" data-copy="c0">Copy</button></div></li>
+<li><div><h3>Install Pakarppu</h3><p>For 64-bit Intel and AMD computers.</p></div><div class="cmd"><code id="c1">sudo apt update &amp;&amp; sudo apt install pakarppu</code><button type="button" data-copy="c1">Copy</button></div></li>
 <li><div><h3>Choose your shortcut</h3><p>Open Pakarppu and press Set Up…, then confirm in GNOME's dialog. To have it ready after every login, turn on Start at Login in Preferences.</p></div><div class="cmd"><code id="c2">pakarppu</code><button type="button" data-copy="c2">Copy</button></div></li>
 </ol>
+<p class="lead" style="margin-top:36px">Prefer a single file? <a href="https://github.com/abhi123vj/pakarppu/releases/download/v0.1.0/pakarppu_0.1.0_amd64.deb">Download the .deb</a> (4 MB) and install it with apt.</p>
 </div></section>
 
 <section class="band"><div class="in faq">
@@ -193,7 +194,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:6px 28px;padding:0;margin:32px 0 0;lis
 <div>
 <details open><summary>Which systems does it run on?</summary><p>It is developed and tested on Ubuntu 26.04 with GNOME 50 on Wayland. Other systems are untested. The package needs GTK 4 and libadwaita 1.7 or newer.</p></details>
 <details><summary>How do I turn on automatic pasting?</summary><p>Turn on Paste Automatically in Preferences. GNOME then shows a “Remote Desktop” dialog: turn on Allow Remote Interaction and choose Share. Terminals usually need Ctrl+Shift+V, which you set under Paste With.</p></details>
-<details><summary>Does it update itself?</summary><p>No. Download the new package from <a href="https://github.com/abhi123vj/pakarppu/releases">the releases page</a>, install it the same way, then restart the application.</p></details>
+<details><summary>Does it update itself?</summary><p>If you added the repository, new versions arrive with your other system updates. Restart Pakarppu afterwards, because the old version keeps running. If you installed the single .deb, add the repository to get updates.</p></details>
 <details><summary>Can I build it myself?</summary><p>Yes, with Rust 1.92 or newer. <a href="https://github.com/abhi123vj/pakarppu#install">The README</a> has the commands.</p></details>
 <details><summary>How do I remove it?</summary><p>Quit it, then run <code>sudo apt remove pakarppu</code>. Your history and settings stay until you delete them. <a href="https://github.com/abhi123vj/pakarppu#uninstall">The README</a> lists the folders.</p></details>
 </div>
