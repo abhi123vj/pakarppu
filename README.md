@@ -27,7 +27,7 @@ New versions then arrive with the other updates of the system. The package is al
 
     sudo apt install libgtk-4-dev libadwaita-1-dev dpkg-dev    # needed for building only
     scripts/build-deb.sh
-    sudo apt install ./target/deb/pakarppu_0.2.0_amd64.deb
+    sudo apt install ./target/deb/pakarppu_0.2.1_amd64.deb
 
 Rust 1.92 or newer is required to build.
 
