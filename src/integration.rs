@@ -430,8 +430,13 @@ impl Integration {
         if self.settings.borrow().paused {
             return self.popup.set_banner(Some(&Banner {
                 text: "Recording is paused".into(),
-                button: "Resume",
-                action: "app.pause",
+                button: Some(("Resume", "app.pause")),
+            }));
+        }
+        if !self.engine.is_connected() {
+            return self.popup.set_banner(Some(&Banner {
+                text: "Copies are not recorded: no connection to the clipboard".into(),
+                button: None,
             }));
         }
         let default = shortcut::label(DEFAULT_ACCELERATOR);
@@ -454,8 +459,7 @@ impl Integration {
         };
         let banner = banner.map(|(text, button)| Banner {
             text,
-            button,
-            action: "app.shortcut",
+            button: Some((button, "app.shortcut")),
         });
         self.popup.set_banner(banner.as_ref());
     }

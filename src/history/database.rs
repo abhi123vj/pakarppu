@@ -79,8 +79,20 @@ pub(super) fn prepare(mut conn: Connection) -> Result<Connection, HistoryError> 
             Ok(contains_words(&String::from_utf8_lossy(data), words))
         },
     )?;
+    check(&conn)?;
     migrate(&mut conn)?;
     Ok(conn)
+}
+
+/// Finds damage that would otherwise show only when a certain entry is read or
+/// written. Takes a few milliseconds for a normal history.
+fn check(conn: &Connection) -> Result<(), HistoryError> {
+    let result: String = conn.query_row("PRAGMA quick_check(1)", [], |r| r.get(0))?;
+    if result == "ok" {
+        Ok(())
+    } else {
+        Err(HistoryError::Damaged(result))
+    }
 }
 
 fn migrate(conn: &mut Connection) -> Result<(), HistoryError> {

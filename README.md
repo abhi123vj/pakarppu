@@ -107,6 +107,12 @@ This keeps your history and settings. To delete them too, along with the autosta
     rm -r ~/.local/share/pakarppu ~/.config/pakarppu
     rm -f ~/.config/autostart/io.github.abhi123vj.Pakarppu.desktop
 
+## Graphics cards
+
+On computers with an Intel or AMD card as the primary one and an additional NVIDIA card, Pakarppu does not load the
+NVIDIA driver. That saves memory and opens the popup faster. To load all drivers anyway, start it with
+`VK_LOADER_DRIVERS_DISABLE=none`.
+
 ## Privacy
 
 - Everything stays on this computer. Nothing is sent over the network.
@@ -115,6 +121,8 @@ This keeps your history and settings. To delete them too, along with the autosta
 - Known password managers are always skipped, but only if they use X11 or mark their copies.
 - Links are shown without a preview of the page, because loading one would tell the website about the copy.
 - If a setting for what is recorded cannot be read, recording starts paused.
+- A damaged history is replaced by an empty one. The old files stay in `~/.local/share/pakarppu`, with `.damaged-1` or
+  a higher number in their names. **Delete All** does not remove them, so delete them yourself.
 - Single programs can be ignored only if they use X11. Wayland does not reveal where a copy came from.
 
 The documents in `docs` describe the design, the limits and the tests in more detail.

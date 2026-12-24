@@ -70,4 +70,8 @@ pub trait ClipboardBackend: Send + Sync {
 
     /// Replaces all rules at once. Does not block.
     fn set_rules(&self, rules: Rules) -> Result<(), ClipboardError>;
+
+    /// False when the clipboard cannot be read. Short interruptions, such as
+    /// at the start, do not count. Does not block.
+    fn is_connected(&self) -> bool;
 }

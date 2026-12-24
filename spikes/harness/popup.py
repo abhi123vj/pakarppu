@@ -121,6 +121,33 @@ def menu():
   for _ in range(20): call(sess,B+'.Session','NotifyPointerAxisDiscrete',GLib.Variant('(ui)',(0,1))); time.sleep(.03)
   time.sleep(.5); shot('prefs-end'); key(ESC); time.sleep(.6)
   sp.run(['gapplication','action','io.github.abhi123vj.Pakarppu','pause'],env=dict(os.environ,**env),timeout=5); time.sleep(.3); show(); shot('paused')
+def many():
+  # 500 entries, more than the list holds at first
+  c=sqlite3.connect(DB); now=int(time.time()*1000); T='text/plain;charset=utf-8'
+  def fill():
+    c.execute('delete from entries')
+    for i in range(500):
+      t='item %03d'%i; n=c.execute('insert into entries(hash,kind,preview,created_at,last_used_at,chars) values(?,?,?,?,?,?)',(b'%032d'%i,'text',t,1,now-i*1000,8)).lastrowid; c.execute('insert into entry_formats(entry_id,mime,data) values(?,?,?)',(n,T,t.encode()))
+    c.commit()
+  def picked(n,i): check(n,closed() and "b'item %03d'"%i in clip(),clip())
+  return c,fill,picked
+def long():
+  c,fill,picked=many()
+  fill(); show(); shot('long'); key(END); time.sleep(.4); shot('long-end'); key(ENTER); picked('End goes to the last of 500 entries',499)
+  fill(); show(); key(END); time.sleep(.5); click(X+100,Y+529); picked('and shows it',499)
+  fill(); show(); [key(DOWN) for _ in range(120)]; time.sleep(.3); key(ENTER); picked('Down goes past the first rows, one at a time',120)
+  fill(); show(); [(key(109),time.sleep(.05)) for _ in range(120)]; time.sleep(.3); key(ENTER); picked('Page Down reaches the last entry',499)
+  fill(); show(); move(X+100,Y+250)
+  for _ in range(700): call(sess,B+'.Session','NotifyPointerAxisDiscrete',GLib.Variant('(ui)',(0,1))); time.sleep(.004)
+  time.sleep(1); shot('long-wheel'); click(X+100,Y+440); check('the wheel reaches the end',closed() and re.search("b'item 49",clip()),clip())
+  c.close()
+def longselect():
+  c,fill,picked=many(); w=names
+  fill(); show(); [key(DOWN) for _ in range(60)]; key(SHIFT,DOWN); time.sleep(.2); key(CTRL,P_); check('several entries far down are pinned',wait(lambda:{n for n,p in rows() if p}=={'item 060','item 061'},3)); time.sleep(.4); shot('long-pinned')
+  key(CTRL,P_); check('they stay selected and are unpinned again',wait(lambda:not any(p for n,p in rows()),3)); time.sleep(.5); shot('long-unpinned'); key(DEL); check('and are deleted, nothing else',wait(lambda:len(w())==498 and not {'item 060','item 061'}&set(w()),3)); key(CTRL,Z_); wait(lambda:len(w())==500,3); time.sleep(.4)
+  key(ESC); closed(); show(); [key(k) for k in (23,20,18,50)]; time.sleep(.5); key(CTRL,A_) ; key(DOWN); key(END); time.sleep(.4); key(ENTER); picked('End works in search results',499)
+  fill(); show(); key(CTRL,A_); time.sleep(.5); shot('long-all'); key(DEL); check('Ctrl+A covers all 500 entries',wait(lambda:w()==[],4),len(w())); key(CTRL,Z_); check('and undo restores them',wait(lambda:len(w())==500,4),len(w()))
+  c.execute('update entries set pinned=1 where last_used_at<=(select max(last_used_at) from entries)-400000'); c.commit(); time.sleep(.4); key(ESC); closed(); show(); shot('long-many-pinned'); key(ENTER); picked('the newest is selected below 100 pinned entries',0); c.close()
 def small(): seed(); show(); shot('small'); key(TAB); key(SHIFT,TAB); key(CTRL,E_); time.sleep(.6); shot('small-edit'); key(ESC); time.sleep(.4); key(ESC); check('works on a small screen',closed())
 def damaged():
   global u
@@ -146,7 +173,7 @@ def load():
   c0=cpu(); do_=time.time(); key(CTRL,P_); wait(lambda:rows()[0][1],3); time.sleep(1); print('pin: app CPU %d ms'%(cpu()-c0))
   key(END); time.sleep(.8); shot('pictures-end'); print('at the end: %d MB'%mem()); key(ESC); closed(); time.sleep(1); print('hidden after: %d MB'%mem())
   c0=cpu(); time.sleep(4); check('no CPU while hidden',cpu()==c0,cpu()-c0)
-{'look':look,'pick':pick,'delete':delete,'select':select,'filters':filters,'image':image,'edit':edit,'load':load,'menu':menu,'small':small,'damaged':damaged}[PART]()
+{'look':look,'pick':pick,'delete':delete,'select':select,'filters':filters,'image':image,'edit':edit,'load':load,'menu':menu,'small':small,'long':long,'longselect':longselect,'damaged':damaged}[PART]()
 check('still running',PART=='delete' or u.p.poll() is None)
 log=''.join(l for l in open(R+'/err.log') if 'file monitor' not in l and 'Failed to parse `NameLost` signal' not in l and 'ignoring invalid settings' not in l); check('no warnings in the log',not re.search('CRITICAL|WARN|panicked',log),log[-1500:])
 print('elapsed %.0fs'%(time.time()-T0)); fin('%d failed'%len(bad),1 if bad else 0)

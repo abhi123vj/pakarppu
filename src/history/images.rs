@@ -10,6 +10,7 @@ use std::{
 };
 
 use image::{ImageFormat, ImageReader};
+use tracing::warn;
 
 use super::HistoryError;
 
@@ -129,8 +130,10 @@ impl ImageStore {
     }
 
     /// Deletes files that belong to none of the images in `used`. This also
-    /// cleans up after a crash between writing files and the database.
+    /// cleans up after a crash between writing files and the database. A file
+    /// that cannot be deleted does not keep the others, and is reported last.
     pub fn retain(&self, used: &HashSet<String>) -> Result<(), HistoryError> {
+        let mut result = Ok(());
         for file in fs::read_dir(&self.directory)? {
             let file = file?;
             // Only files are ours. A folder here must not stop the start.
@@ -140,11 +143,14 @@ impl ImageStore {
             let path = file.path();
             let name = path.file_name().and_then(OsStr::to_str).unwrap_or_default();
             let image = name.strip_suffix(THUMBNAIL_SUFFIX).unwrap_or(name);
-            if !used.contains(image) {
-                fs::remove_file(path)?;
+            if !used.contains(image)
+                && let Err(error) = fs::remove_file(&path)
+            {
+                warn!(%error, path = %path.display(), "could not delete an unused image");
+                result = Err(error.into());
             }
         }
-        Ok(())
+        result
     }
 }
 
