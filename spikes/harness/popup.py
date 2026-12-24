@@ -141,6 +141,20 @@ def long():
   for _ in range(700): call(sess,B+'.Session','NotifyPointerAxisDiscrete',GLib.Variant('(ui)',(0,1))); time.sleep(.004)
   time.sleep(1); shot('long-wheel'); click(X+100,Y+440); check('the wheel reaches the end',closed() and re.search("b'item 49",clip()),clip())
   c.close()
+def reopen():
+  # However the list was left, it must open at the top, with its heading
+  c,fill,picked=many(); fill(); from gi.repository import GdkPixbuf
+  def top(n):
+    show(); move(20,20); time.sleep(.3); shot(n); p=GdkPixbuf.Pixbuf.new_from_file(R+'/'+n+'.png').new_subpixbuf(X,Y-20,490,480); b=p.get_pixels(); s,k=p.get_rowstride(),p.get_n_channels()
+    return [b[y*s+x*k:y*s+x*k+3] for y in range(0,480,3) for x in range(0,440,3)]
+  def same(n,m): q=top(n); d=sum(max(abs(i-j) for i,j in zip(u_,v_))>60 for u_,v_ in zip(first,q)); check(m,d<150,d); key(ESC); closed(); time.sleep(.4)
+  first=top('reopen-first'); key(ESC); closed(); time.sleep(.4)
+  same('reopen-again','opens the same way a second time')
+  show(); key(END); time.sleep(.5); key(ESC); closed(); time.sleep(.4); same('reopen-end','opens at the top after End')
+  show(); move(X+100,Y+250)
+  for _ in range(60): call(sess,B+'.Session','NotifyPointerAxisDiscrete',GLib.Variant('(ui)',(0,1))); time.sleep(.01)
+  key(ESC); closed(); time.sleep(.4); same('reopen-wheel','opens at the top after scrolling')
+  show(); key(END); time.sleep(.5); key(ENTER); picked('picked the last entry',499); time.sleep(.4); show(); key(ENTER); picked('which is the newest at the next opening',499)
 def longselect():
   c,fill,picked=many(); w=names
   fill(); show(); [key(DOWN) for _ in range(60)]; key(SHIFT,DOWN); time.sleep(.2); key(CTRL,P_); check('several entries far down are pinned',wait(lambda:{n for n,p in rows() if p}=={'item 060','item 061'},3)); time.sleep(.4); shot('long-pinned')
@@ -173,7 +187,7 @@ def load():
   c0=cpu(); do_=time.time(); key(CTRL,P_); wait(lambda:rows()[0][1],3); time.sleep(1); print('pin: app CPU %d ms'%(cpu()-c0))
   key(END); time.sleep(.8); shot('pictures-end'); print('at the end: %d MB'%mem()); key(ESC); closed(); time.sleep(1); print('hidden after: %d MB'%mem())
   c0=cpu(); time.sleep(4); check('no CPU while hidden',cpu()==c0,cpu()-c0)
-{'look':look,'pick':pick,'delete':delete,'select':select,'filters':filters,'image':image,'edit':edit,'load':load,'menu':menu,'small':small,'long':long,'longselect':longselect,'damaged':damaged}[PART]()
+{'look':look,'pick':pick,'delete':delete,'select':select,'filters':filters,'image':image,'edit':edit,'load':load,'menu':menu,'small':small,'long':long,'reopen':reopen,'longselect':longselect,'damaged':damaged}[PART]()
 check('still running',PART=='delete' or u.p.poll() is None)
 log=''.join(l for l in open(R+'/err.log') if 'file monitor' not in l and 'Failed to parse `NameLost` signal' not in l and 'ignoring invalid settings' not in l); check('no warnings in the log',not re.search('CRITICAL|WARN|panicked',log),log[-1500:])
 print('elapsed %.0fs'%(time.time()-T0)); fin('%d failed'%len(bad),1 if bad else 0)
