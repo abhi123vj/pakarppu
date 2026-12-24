@@ -36,6 +36,15 @@ impl PasteKeys {
             Self::ShiftInsert => "Shift+Insert",
         }
     }
+
+    /// The name in the settings file, which the extension uses too.
+    pub fn id(self) -> &'static str {
+        match self {
+            Self::CtrlV => "ctrl-v",
+            Self::CtrlShiftV => "ctrl-shift-v",
+            Self::ShiftInsert => "shift-insert",
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]

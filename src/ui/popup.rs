@@ -18,6 +18,8 @@ use pakarppu::{
 };
 use tracing::error;
 
+use crate::companion::Companion;
+
 use super::{
     editor,
     item::{Group, Item, difference},
@@ -100,6 +102,7 @@ pub struct Popup {
     thumbnails: Rc<Thumbnails>,
     footer: Footer,
     engine: Arc<Engine>,
+    companion: Companion,
     /// Identifies the newest reload, so slower earlier ones are discarded.
     reload: Cell<u64>,
     /// The search and filter that the list currently shows.
@@ -241,6 +244,7 @@ impl Popup {
             thumbnails,
             footer,
             engine,
+            companion: Companion::new(app),
             reload: Cell::new(0),
             shown: RefCell::default(),
             deleted: Cell::default(),
@@ -352,6 +356,7 @@ impl Popup {
             // Another call is already opening the popup.
             return;
         }
+        self.companion.prepare().await;
         self.window.present();
         self.focus_list();
         if let Some(message) = self.message.take() {

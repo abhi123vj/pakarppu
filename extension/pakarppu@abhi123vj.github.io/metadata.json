@@ -1,0 +1,7 @@
+{
+  "uuid": "pakarppu@abhi123vj.github.io",
+  "name": "Pakarppu Companion",
+  "description": "Lets the Pakarppu clipboard history open at the mouse and paste without the Remote Desktop permission. Needs the Pakarppu application.",
+  "url": "https://github.com/abhi123vj/pakarppu",
+  "shell-version": ["50"]
+}

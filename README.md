@@ -60,6 +60,23 @@ the package:
 | F10 | Menu |
 | Escape | Close |
 
+## GNOME Shell extension (experimental)
+
+An optional extension in `extension/` does what GNOME does not let an application do itself:
+
+- The popup opens at the mouse.
+- **Paste Automatically** works without the "Remote Desktop" permission.
+- Terminals get Ctrl+Shift+V by themselves. Other applications get the keys chosen under **Paste With**.
+
+It is not part of the package yet, needs a build of the application from this source, and is made for GNOME 50.
+
+    scripts/install-extension.sh
+    # Log out and in again, then:
+    gnome-extensions enable pakarppu@abhi123vj.github.io
+
+`scripts/install-extension.sh --uninstall` removes it. Pakarppu works without it as before.
+[More about it](docs/phase8-companion.md)
+
 ## Update
 
 Install the new version, then restart the application, because the old one keeps running:

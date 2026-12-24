@@ -1,5 +1,6 @@
 mod app;
 mod autostart;
+mod companion;
 mod config;
 mod integration;
 mod migration;
