@@ -1,14 +1,18 @@
 //! Editing of a copied text. Nothing changes until the user saves.
 
+use std::{cell::Cell, rc::Rc};
+
 use adw::prelude::*;
 use gtk::{gdk, glib};
 
-/// Opens the editor. `save` gets the new text. `closed` runs in any case.
-pub fn open(
+/// Opens the editor. `save` gets the new text and returns whether that worked;
+/// otherwise the editor stays open. `closed` runs in any case and is told
+/// whether the text was saved.
+pub fn open<F: Future<Output = bool> + 'static>(
     parent: &impl IsA<gtk::Widget>,
     text: &str,
-    save: impl Fn(String) + 'static,
-    closed: impl Fn() + 'static,
+    save: impl Fn(String) -> F + 'static,
+    closed: impl Fn(bool) + 'static,
 ) {
     let view = gtk::TextView::builder()
         .wrap_mode(gtk::WrapMode::WordChar)
@@ -43,7 +47,9 @@ pub fn open(
     header.pack_start(&cancel);
     header.pack_end(&save_button);
     let content = adw::ToolbarView::new();
+    let failed = adw::Banner::new("Not saved and copied. Please try again.");
     content.add_top_bar(&header);
+    content.add_top_bar(&failed);
     content.set_content(Some(&scroller));
     let dialog = adw::Dialog::builder()
         .title("Edit Text")
@@ -74,15 +80,42 @@ pub fn open(
             dialog.close();
         }
     ));
+    let saving = Rc::new(Cell::new(false));
+    let saved = Rc::new(Cell::new(false));
     save_button.connect_clicked(glib::clone!(
         #[weak]
         dialog,
         #[weak]
-        buffer,
+        view,
+        #[strong]
+        saved,
         move |_| {
+            // Ctrl+Enter can be pressed again meanwhile.
+            if saving.replace(true) {
+                return;
+            }
+            view.set_editable(false);
+            let buffer = view.buffer();
             let (start, end) = buffer.bounds();
-            save(buffer.text(&start, &end, true).into());
-            dialog.force_close();
+            let result = save(buffer.text(&start, &end, true).into());
+            glib::spawn_future_local(glib::clone!(
+                #[weak]
+                failed,
+                #[strong]
+                saving,
+                #[strong]
+                saved,
+                async move {
+                    if result.await {
+                        saved.set(true);
+                        dialog.force_close();
+                    } else {
+                        failed.set_revealed(true);
+                        view.set_editable(true);
+                        saving.set(false);
+                    }
+                }
+            ));
         }
     ));
     let keys = gtk::EventControllerKey::new();
@@ -96,7 +129,7 @@ pub fn open(
         glib::Propagation::Proceed
     });
     view.add_controller(keys);
-    dialog.connect_closed(move |_| closed());
+    dialog.connect_closed(move |_| closed(saved.get()));
     dialog.present(Some(parent));
 }
 

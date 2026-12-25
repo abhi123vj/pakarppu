@@ -359,11 +359,14 @@ fn shown_size(width: u32, height: u32) -> (i32, i32) {
 fn excerpt(preview: &str, query: &Query) -> String {
     let first = query.highlights(preview).first().map_or(0, |r| r.start);
     let before = &preview[..first];
-    let lines_before = before.lines().filter(|l| !l.trim().is_empty()).count();
-    if first <= VISIBLE_START && lines_before <= PREVIEW_LINES {
+    let line = before.rfind('\n').map_or(0, |i| i + 1);
+    let lines_before = before[..line]
+        .lines()
+        .filter(|l| !l.trim().is_empty())
+        .count();
+    if first <= VISIBLE_START && lines_before < PREVIEW_LINES {
         return compact(preview);
     }
-    let line = before.rfind('\n').map_or(0, |i| i + 1);
     let start = if first - line <= VISIBLE_START {
         line
     } else {
@@ -419,6 +422,8 @@ mod tests {
         let lines = "1\n2\n3\n4\n5 needle\n6";
         assert_eq!(excerpt(lines, &query), "… 5 needle\n6");
         assert_eq!(excerpt(lines, &Query::default()), "1\n2\n3");
+        assert_eq!(excerpt("1\n2\n3\nneedle", &query), "… needle");
+        assert_eq!(excerpt("1\n\n2\nneedle\n4", &query), "1\n2\nneedle");
         let long = format!("{}needle", "é word ".repeat(40));
         let shown = excerpt(&long, &query);
         assert!(shown.starts_with("… ") && shown.ends_with("needle") && shown.len() < 80);

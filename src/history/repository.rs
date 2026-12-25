@@ -15,7 +15,7 @@ use super::{
     models::{PREVIEW_CHARS, Summary, describe_image, image_size, summarize},
     search::Rank,
 };
-use crate::clipboard::{Capture, Format, TEXT, is_image};
+use crate::clipboard::{Capture, Format, HTML, TEXT, is_image};
 
 const COLUMNS: &str = "id, kind, preview, created_at, last_used_at, pinned, source_app,
     (SELECT file FROM entry_formats WHERE entry_id = entries.id AND file IS NOT NULL),
@@ -110,8 +110,8 @@ impl Repository {
         self.insert(&entry).map(Some)
     }
 
-    /// Moves the entry with the same content to the top, adds any formats it
-    /// did not have, and returns its id. Returns `None` if there is none.
+    /// Moves the entry with the same content to the top and returns its id, or
+    /// `None` if there is none. A copy with formatting replaces the old one.
     pub fn refresh(&mut self, entry: &NewEntry) -> Result<Option<i64>, HistoryError> {
         // An image whose files were lost has to be stored again.
         let name = ImageStore::name(&entry.summary.hash);
@@ -130,9 +130,7 @@ impl Repository {
             )
             .optional()?;
         if let Some(id) = id {
-            for format in entry.capture.formats.iter().filter(|f| !is_image(&f.mime)) {
-                insert_format(&tx, id, format)?;
-            }
+            insert_formats(&tx, id, &entry.capture.formats)?;
         }
         tx.commit()?;
         Ok(id)
@@ -168,9 +166,7 @@ impl Repository {
             ],
             |r| r.get(0),
         )?;
-        for format in capture.formats.iter().filter(|f| !is_image(&f.mime)) {
-            insert_format(&tx, id, format)?;
-        }
+        insert_formats(&tx, id, &capture.formats)?;
         if let Some((format, file)) = image {
             tx.execute(
                 "INSERT OR REPLACE INTO entry_formats (entry_id, mime, data, file)
@@ -191,15 +187,22 @@ impl Repository {
         limit: usize,
     ) -> Result<Vec<Entry>, HistoryError> {
         let query = Query::new(search);
-        // Shorter texts are in the preview as a whole.
+        // Shorter texts are in the preview as a whole. The length of HTML without
+        // text is unknown for older entries. HTML is only searched when there is
+        // no text, which has the greater name of the two.
         let mut statement = self.conn.prepare_cached(&format!(
-            "SELECT {COLUMNS}, ?1 <> '' AND chars > ?3 AND EXISTS (
+            "SELECT {COLUMNS}, ?1 <> '' AND kind <> 'image'
+                 AND coalesce(chars > ?3, TRUE) AND EXISTS (
                  SELECT 1 FROM entry_formats
-                 WHERE entry_id = entries.id AND mime = ?2 AND contains_words(data, ?1))
+                 WHERE entry_id = entries.id AND mime = (
+                     SELECT max(mime) FROM entry_formats
+                     WHERE entry_id = entries.id AND mime IN (?2, ?4))
+                 AND contains_words(data, mime, ?1))
              FROM entries WHERE trash IS NULL
              ORDER BY pinned DESC, last_used_at DESC"
         ))?;
-        let mut rows = statement.query(params![query.phrase(), TEXT, PREVIEW_CHARS as i64])?;
+        let mut rows =
+            statement.query(params![query.phrase(), TEXT, PREVIEW_CHARS as i64, HTML])?;
         let mut found = Vec::new();
         while let Some(row) = rows.next()? {
             let entry = self.entry_from_row(row)?;
@@ -270,18 +273,20 @@ impl Repository {
     }
 
     /// Hides entries. The returned number is for `undo_trash` and
-    /// `empty_trash`. What is left after a restart is deleted.
-    pub fn trash(&mut self, ids: &[i64]) -> Result<i64, HistoryError> {
+    /// `empty_trash`. It is `None` when all of them were hidden already. What
+    /// is left after a restart is deleted.
+    pub fn trash(&mut self, ids: &[i64]) -> Result<Option<i64>, HistoryError> {
         self.last_trash += 1;
         let tx = self.conn.transaction()?;
+        let mut hidden = 0;
         for id in ids {
-            tx.execute(
+            hidden += tx.execute(
                 "UPDATE entries SET trash = ?2 WHERE id = ?1 AND trash IS NULL",
                 [*id, self.last_trash],
             )?;
         }
         tx.commit()?;
-        Ok(self.last_trash)
+        Ok((hidden > 0).then_some(self.last_trash))
     }
 
     pub fn undo_trash(&mut self, trash: i64) -> Result<(), HistoryError> {
@@ -303,22 +308,28 @@ impl Repository {
     }
 
     /// Replaces the content of an entry with plain text and moves it to the
-    /// top. An entry that already has this text takes its place.
-    pub fn replace_text(&mut self, id: i64, text: &str) -> Result<(), HistoryError> {
+    /// top. An entry that already has this text takes its place. If the entry
+    /// was removed meanwhile, the text becomes a new one. Returns its id.
+    pub fn replace_text(&mut self, id: i64, text: &str) -> Result<i64, HistoryError> {
         let format = Format::new(TEXT, text);
         let entry = NewEntry::new(Capture {
             formats: vec![format.clone()],
             source_app: None,
         });
-        let summary = entry.ok_or(HistoryError::NoText)?.summary;
+        let NewEntry {
+            capture, summary, ..
+        } = entry.ok_or(HistoryError::NoText)?;
         let tx = self.conn.transaction()?;
         let now = next_timestamp(&tx)?;
-        let pinned: bool = tx
+        let pinned: Option<bool> = tx
             .query_row("SELECT pinned FROM entries WHERE id = ?1", [id], |r| {
                 r.get(0)
             })
-            .optional()?
-            .ok_or(HistoryError::NotFound(id))?;
+            .optional()?;
+        let Some(pinned) = pinned else {
+            drop(tx);
+            return self.add(capture)?.ok_or(HistoryError::NoText);
+        };
         let same = tx.query_row(
             "DELETE FROM entries WHERE hash = ?1 AND id <> ?2 RETURNING pinned AND trash IS NULL",
             params![summary.hash, id],
@@ -340,9 +351,9 @@ impl Repository {
             ],
         )?;
         tx.execute("DELETE FROM entry_formats WHERE entry_id = ?1", [id])?;
-        insert_format(&tx, id, &format)?;
+        insert_formats(&tx, id, &[format])?;
         tx.commit()?;
-        Ok(())
+        Ok(id)
     }
 
     pub fn delete(&mut self, id: i64) -> Result<(), HistoryError> {
@@ -434,11 +445,22 @@ impl Repository {
     }
 }
 
-fn insert_format(conn: &Connection, id: i64, format: &Format) -> Result<(), HistoryError> {
-    conn.execute(
-        "INSERT OR REPLACE INTO entry_formats (entry_id, mime, data) VALUES (?1, ?2, ?3)",
-        params![id, format.mime, format.data],
-    )?;
+/// Stores all formats but images. Formatting of an earlier copy is only kept
+/// when there is no new one, since the two could contradict each other.
+fn insert_formats(conn: &Connection, id: i64, formats: &[Format]) -> Result<(), HistoryError> {
+    let formats = formats.iter().filter(|f| !is_image(&f.mime));
+    if formats.clone().any(|f| f.mime != TEXT) {
+        conn.execute(
+            "DELETE FROM entry_formats WHERE entry_id = ?1 AND file IS NULL",
+            [id],
+        )?;
+    }
+    for format in formats {
+        conn.execute(
+            "INSERT OR REPLACE INTO entry_formats (entry_id, mime, data) VALUES (?1, ?2, ?3)",
+            params![id, format.mime, format.data],
+        )?;
+    }
     Ok(())
 }
 
@@ -556,6 +578,25 @@ mod tests {
     }
 
     #[test]
+    fn new_formatting_replaces_all_of_the_old() -> TestResult {
+        let mut repo = memory()?;
+        let rich = |formats: &[(&str, &str)]| Capture {
+            formats: [(TEXT, "x")]
+                .iter()
+                .chain(formats)
+                .map(|(mime, data)| Format::new(*mime, *data))
+                .collect(),
+            source_app: None,
+        };
+        let id = repo.add(rich(&[(HTML, "<b>x</b>"), ("text/rtf", "{\\b x}")]))?;
+        assert_eq!(repo.add(rich(&[(HTML, "<i>x</i>")]))?, id);
+        let formats = repo.formats(id.ok_or("not stored")?)?;
+        assert_eq!(formats.len(), 2);
+        assert!(formats.contains(&Format::new(HTML, "<i>x</i>")));
+        Ok(())
+    }
+
+    #[test]
     fn content_is_returned_unchanged() -> TestResult {
         let mut repo = memory()?;
         let value = format!("  tab\t\r\n{}\u{1F600}  ", "long ".repeat(500));
@@ -626,6 +667,28 @@ mod tests {
         assert_eq!(previews(&repo, "100%")?.len(), 1);
         assert_eq!(previews(&repo, "%")?.len(), 1);
         assert_eq!(previews(&repo, "missing")?.len(), 0);
+        Ok(())
+    }
+
+    #[test]
+    fn search_covers_html_without_text() -> TestResult {
+        let mut repo = memory()?;
+        let html = |body: String| Capture {
+            formats: vec![Format::new(HTML, body)],
+            source_app: None,
+        };
+        let long = format!("<p class=hidden>{} needle</p>", "word ".repeat(100));
+        repo.add(html(long.clone()))?;
+        assert_eq!(previews(&repo, "needle")?.len(), 1);
+        assert_eq!(previews(&repo, "hidden")?.len(), 0);
+        // Older versions did not store the length.
+        repo.conn.execute("UPDATE entries SET chars = NULL", [])?;
+        assert_eq!(previews(&repo, "needle")?.len(), 1);
+        // With text, that is what counts.
+        let mut both = html(long);
+        both.formats.push(Format::new(TEXT, "x".repeat(400)));
+        repo.add(both)?;
+        assert_eq!(previews(&repo, "needle")?.len(), 1);
         Ok(())
     }
 
@@ -725,15 +788,17 @@ mod tests {
         let a = add(&mut repo, "a")?;
         let b = add(&mut repo, "b")?;
         add(&mut repo, "c")?;
-        let first = repo.trash(&[a, b])?;
+        let first = repo.trash(&[a, b])?.ok_or("nothing hidden")?;
+        // A second Delete before the list is updated must not end the undo.
+        assert_eq!(repo.trash(&[a])?, None);
         assert_eq!(previews(&repo, "")?, ["c"]);
         repo.undo_trash(first)?;
         assert_eq!(previews(&repo, "")?, ["c", "b", "a"]);
 
         let second = repo.trash(&[a])?;
         repo.trash(&[b])?;
-        repo.empty_trash(Some(second))?;
-        repo.undo_trash(second)?;
+        repo.empty_trash(second)?;
+        repo.undo_trash(second.ok_or("nothing hidden")?)?;
         assert!(repo.formats(a).is_err());
         // Copying a deleted item again brings it back.
         assert_eq!(add(&mut repo, "b")?, b);
@@ -779,6 +844,17 @@ mod tests {
         let entries = repo.list("", Filter::All, 10)?;
         assert_eq!(entries.len(), 1);
         assert!(entries[0].pinned);
+        Ok(())
+    }
+
+    #[test]
+    fn edited_text_of_a_removed_entry_becomes_a_new_one() -> TestResult {
+        let mut repo = memory()?;
+        let id = add(&mut repo, "x")?;
+        repo.delete(id)?;
+        let new = repo.replace_text(id, "edited")?;
+        assert_eq!(repo.formats(new)?, [Format::new(TEXT, "edited")]);
+        assert_eq!(previews(&repo, "")?, ["edited"]);
         Ok(())
     }
 

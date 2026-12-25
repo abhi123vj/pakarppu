@@ -103,7 +103,12 @@ pub(super) fn summarize(capture: &Capture) -> Option<Summary> {
     };
     // Text identifies an item, so the same words copied with and without
     // formatting are one entry.
+    // Copied files can come with a picture of them, which is not the content.
     let main = find(TEXT)
+        .or_else(|| {
+            let lists = ["text/uri-list", "x-special/gnome-copied-files"];
+            lists.into_iter().filter(|_| is_files).find_map(find)
+        })
         .or_else(|| capture.formats.iter().find(|f| is_image(&f.mime)))
         .or_else(|| capture.formats.first())?;
     let mut hasher = Sha256::new();
@@ -123,12 +128,12 @@ pub(super) fn summarize(capture: &Capture) -> Option<Summary> {
         });
     }
     let content = String::from_utf8_lossy(&main.data);
-    let chars = (main.mime == TEXT).then(|| content.chars().count() as i64);
     let visible = if main.mime == HTML {
         strip_tags(&content)
     } else {
         content.into_owned()
     };
+    let chars = Some(visible.chars().count() as i64);
     let preview = preview(&visible);
     if preview.is_empty() {
         return None;
@@ -150,8 +155,8 @@ fn preview(text: &str) -> String {
         .collect()
 }
 
-/// Rough text of an HTML fragment, used only for previews.
-fn strip_tags(html: &str) -> String {
+/// Rough text of an HTML fragment, used only for previews and the search.
+pub(super) fn strip_tags(html: &str) -> String {
     let mut out = String::new();
     let mut in_tag = false;
     for c in html.chars() {
@@ -196,6 +201,22 @@ mod tests {
     fn html_only_items_get_a_readable_preview() {
         let got = summary(vec![Format::new(HTML, "<p>Hello <b>world</b></p>")]);
         assert_eq!(got.map(|s| s.preview), Some("Hello world".into()));
+    }
+
+    #[test]
+    fn a_file_with_a_picture_is_described_by_its_path() {
+        for list in ["text/uri-list", "x-special/gnome-copied-files"] {
+            let got = summary(vec![
+                Format::new("image/png", b"\x89PNG".to_vec()),
+                Format::new(list, "file:///home/me/cat.png"),
+                Format::new("text/uri-list", "file:///home/me/cat.png"),
+            ]);
+            assert_eq!(got.as_ref().map(|s| s.kind), Some(EntryKind::Files));
+            assert_eq!(
+                got.map(|s| s.preview),
+                Some("file:///home/me/cat.png".into())
+            );
+        }
     }
 
     #[test]

@@ -109,6 +109,8 @@ start(); do('copy first','first'); do('copy second','second'); a('clear')
 if PART=='shortcut':
   show=lambda:(key(SUPER,V),opened())
   run('--toggle'); opened(); shot('banner'); click(837,224); time.sleep(.6); shot('conflict')
+  key(56,TAB); closed(); time.sleep(.5); check('leaving the question open declines nothing','shortcut-declined = true' not in conf(),conf())
+  run('--toggle'); opened(); click(837,224); time.sleep(.6)
   key(ESC); time.sleep(.5); check('declining changes nothing',"<Super>v" in tray() and 'shortcut = true' not in conf() and 'shortcut-declined = true' in conf(),(tray(),conf()))
   act('shortcut'); time.sleep(.6); key(ENTER); time.sleep(2); shot('gnome-shortcut'); check('keys are released for the portal',"<Super>v" not in tray() and custom()=="''",(tray(),custom()))
   gnome_shortcut_dialog(False); time.sleep(.9); check('cancelling in GNOME restores the old shortcuts',"<Super>v" in tray() and custom()=="'<Super>v'" and 'shortcut = true' not in conf(),(tray(),conf())); shot('cancelled')

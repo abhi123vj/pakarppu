@@ -17,6 +17,8 @@ def cmd(l):
   if k=='copy': say('copied',c.set_content(cp([('text/plain;charset=utf-8',a.replace('\\n','\n').encode())])))
   elif k=='secret': say('copied',c.set_content(cp([('text/plain;charset=utf-8',a.encode()),('x-kde-passwordManagerHint',b'secret')])))
   elif k=='html': say('copied',c.set_content(cp([('text/html',b'<b>x</b>'),('text/plain;charset=utf-8',b'x')])))
+  elif k=='file': say('copied',c.set_content(cp([('image/png',png(60,40)),('text/uri-list',b'file:///home/me/cat.png\r\n')])))
+  elif k=='nul': say('copied',c.set_content(cp([('text/plain;charset=utf-8',b'before\0after')])))
   elif k=='img': say('copied',c.set_content(cp([('image/png',os.urandom(int(a)))])))
   elif k=='png':
     b=png(*map(int,a.split())); say('copied',c.set_content(cp([('image/png',b),('text/html',b'<img src="x">')])),hashlib.sha256(b).hexdigest()[:12])

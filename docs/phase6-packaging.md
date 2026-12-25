@@ -51,8 +51,8 @@ Trademark registers were not checked for the name and logo. Only package registr
 
     cargo fmt --check && cargo clippy --all-targets && cargo test
     scripts/build-deb.sh
-    apt-get install --simulate ./target/deb/pakarppu_0.2.1_amd64.deb
-    dpkg-deb -x target/deb/pakarppu_0.2.1_amd64.deb /tmp/debroot
+    apt-get install --simulate ./target/deb/pakarppu_0.2.2_amd64.deb
+    dpkg-deb -x target/deb/pakarppu_0.2.2_amd64.deb /tmp/debroot
     DEB_ROOT=/tmp/debroot spikes/harness/run.sh settings.py window
 
 With `DEB_ROOT` set, `settings.py tray`, `ui.py` and `portal.py shortcut|paste|keys` test the package too. `PROBE`

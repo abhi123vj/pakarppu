@@ -34,7 +34,7 @@ if not active(): key(1); wait(active,3)
 ENTER,ESC,DOWN,UP,DEL,CTRL=28,1,108,103,111,29
 
 PART=sys.argv[3]
-CONF=os.environ['HOME']+'/.config/pakarppu'; os.makedirs(CONF,exist_ok=True); open(CONF+'/config.toml','w').write('shortcut-declined = true\n')
+CONF=os.environ['HOME']+'/.config/pakarppu'; os.makedirs(CONF,exist_ok=True); open(CONF+'/config.toml','w').write('shortcut-declined = true\n'+'max-entries = 10\n'*(PART=='meanwhile'))
 u=P([APP,'--background'],**env); time.sleep(1.5)
 import datetime
 def seed():
@@ -169,6 +169,33 @@ def damaged():
   u=P([APP,'--background'],**env); time.sleep(1.5); key(30); a('copy unwanted',.8); check('nothing is recorded while the exclusions are unreadable',names()==['kept'],names())
   show(); shot('damaged'); key(ESC); closed(); check('a copy of the damaged file is kept',open(CONF+'/config.toml.invalid').read()==bad_)
   sp.run(['gapplication','action','io.github.abhi123vj.Pakarppu','pause'],env=dict(os.environ,**env),timeout=5); time.sleep(.4); t=open(CONF+'/config.toml').read(); check('the valid settings survive the next save','max-entries = 1000' in t and 'theme = "dark"' in t and 'paused = false' in t,t); check('recording can be resumed',do('copy wanted','wanted'),names())
+def fast(*ks):
+  for d,o in((True,ks),(False,ks[::-1])):
+    for k in o: call(sess,B+'.Session','NotifyKeyboardKeycode',GLib.Variant('(ub)',(k,d)))
+def quick():
+  # keys that arrive before the list has caught up with the one before
+  lost=[]
+  for i in range(4):
+    simple('one%d'%i,'two%d'%i,'three%d'%i); show(); n=names(); fast(DEL); fast(DEL); time.sleep(.8); gone=len(n)-len(names()); key(CTRL,Z_); time.sleep(.6); left=len(n)-len(names()); key(ESC); closed()
+    if left!=gone-1: lost.append((gone,left))  # the last deletion comes back
+  check('a double Delete can be undone',not lost,lost)
+  simple('three','two','one'); show()
+  for k in(20,35,19): fast(k)
+  fast(CTRL,2); check('Ctrl+1 right after typing takes the match',closed() and "b'three" in clip(),clip())
+  simple('https://example.org','plain'); show(); [(key(TAB),time.sleep(.3)) for _ in range(2)]; fast(TAB); fast(ENTER); check('Enter right after Tab takes the link',closed() and "b'https" in clip(),clip())
+  simple('old','new'); c=sqlite3.connect(DB); c.execute("update entries set pinned=1 where preview='old'"); c.commit(); c.close()
+  show(); fast(TAB); fast(ENTER); check('and never a pinned entry instead of the newest',closed() and "b'new'" in clip(),clip())
+def meanwhile():
+  # things that happen while a dialog is open
+  pr=P([os.environ['PROBE']],DISPLAY=disp,XAUTHORITY=env['XAUTHORITY']); wait(lambda:pr.o,5)
+  key(30); a('png 1600 700',.8); wait(lambda:names()==['Image 1600 × 700'],4); show(); key(SPACE); time.sleep(.9); pr('set arrived'); wait(lambda:names()[0]=='arrived',4); time.sleep(.5)
+  key(ENTER); check('Enter takes the previewed picture, not a newer copy',closed() and wait(lambda:names()[0]=='Image 1600 × 700',3),names())
+  simple('precious'); show(); key(CTRL,E_); time.sleep(.8); key(END); key(2); time.sleep(.3); key(56,TAB); time.sleep(1)
+  for i in range(11): do('copy filler%d'%i,'filler%d'%i)
+  gone='precious' not in names(); key(56,TAB); time.sleep(.8); key(CTRL,ENTER); check('an edited text is saved although its entry was removed',gone and wait(lambda:names()[0]=='precious1',3),(gone,names())); time.sleep(.6); shot('resaved'); key(ESC); closed(); check('and copied',"b'precious1'" in clip(),clip())
+  show(); key(CTRL,E_); time.sleep(.8); key(CTRL,30); key(14); key(CTRL,ENTER); time.sleep(.6); shot('not-saved'); check('a blank text is not saved and the editor stays',names()[0]=='precious1' and not active(),names()); key(3); key(CTRL,ENTER); check('and can be saved after a correction',wait(lambda:names()[0]=='2',3),names()); time.sleep(.6); shot('corrected'); key(ESC); closed()
+  key(30); a('file',1); check('a file with a picture is shown by its name','cat.png' in names()[0],repr(names()[0])[:200]); show(); shot('file'); key(ESC); closed()
+  key(30); a('nul',1); show(); key(CTRL,E_); time.sleep(.8); shot('nul'); run('--toggle'); check('text that cannot be edited leaves the popup working',closed())
 def load():
   import zlib,struct
   # 200 pictures of 1280x520, stored like the application does
@@ -187,7 +214,7 @@ def load():
   c0=cpu(); do_=time.time(); key(CTRL,P_); wait(lambda:rows()[0][1],3); time.sleep(1); print('pin: app CPU %d ms'%(cpu()-c0))
   key(END); time.sleep(.8); shot('pictures-end'); print('at the end: %d MB'%mem()); key(ESC); closed(); time.sleep(1); print('hidden after: %d MB'%mem())
   c0=cpu(); time.sleep(4); check('no CPU while hidden',cpu()==c0,cpu()-c0)
-{'look':look,'pick':pick,'delete':delete,'select':select,'filters':filters,'image':image,'edit':edit,'load':load,'menu':menu,'small':small,'long':long,'reopen':reopen,'longselect':longselect,'damaged':damaged}[PART]()
+{'look':look,'pick':pick,'delete':delete,'select':select,'filters':filters,'image':image,'edit':edit,'load':load,'menu':menu,'small':small,'long':long,'reopen':reopen,'longselect':longselect,'damaged':damaged,'quick':quick,'meanwhile':meanwhile}[PART]()
 check('still running',PART=='delete' or u.p.poll() is None)
 log=''.join(l for l in open(R+'/err.log') if 'file monitor' not in l and 'Failed to parse `NameLost` signal' not in l and 'ignoring invalid settings' not in l); check('no warnings in the log',not re.search('CRITICAL|WARN|panicked',log),log[-1500:])
 print('elapsed %.0fs'%(time.time()-T0)); fin('%d failed'%len(bad),1 if bad else 0)
