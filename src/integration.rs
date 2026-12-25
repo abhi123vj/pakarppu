@@ -296,7 +296,14 @@ impl Integration {
     // --- Preferences --------------------------------------------------------
 
     fn open_preferences(self: &Rc<Self>) {
-        if let Some(open) = &*self.preferences.borrow() {
+        let open = self.preferences.borrow().clone();
+        if let Some(open) = open {
+            // GNOME does not raise a window that is already open, so it would
+            // stay behind the popup. A window that appears gets the focus.
+            let window = open.dialog.root().and_downcast::<gtk::Window>();
+            if let Some(window) = window.filter(|w| !w.is_active()) {
+                window.set_visible(false);
+            }
             open.dialog.present(None::<&gtk::Widget>);
             return;
         }

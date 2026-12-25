@@ -1,7 +1,7 @@
 #!/bin/bash
 # popup.py look|pick|delete|select|filters|image|edit|menu|small|long|reopen|longselect|damaged|quick|meanwhile|load tests one part of the popup.
 # Run at most three tests at once: each one draws a whole desktop in software.
-# Usage: run.sh portal.py shortcut|paste|keys, run.sh settings.py window|tray, or run.sh ui.py|engine.py|clipboard.py|shortcut.py|remote_paste.py
+# Usage: run.sh portal.py shortcut|paste|keys, run.sh settings.py window|tray|again, or run.sh ui.py|engine.py|clipboard.py|shortcut.py|remote_paste.py
 # Runs a test in a headless GNOME Shell with private runtime dir, home, session
 # bus and system bus, so the real desktop and clipboard are not touched.
 # DEB_ROOT=<unpacked package> tests the package instead of a build from target/debug.
