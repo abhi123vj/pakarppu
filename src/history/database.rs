@@ -9,7 +9,8 @@ use std::{
 
 use rusqlite::{Connection, functions::FunctionFlags};
 
-use super::{HistoryError, search::contains_words};
+use super::{HistoryError, models::strip_tags, search::contains_words};
+use crate::clipboard::HTML;
 
 /// Each step upgrades the schema by one version. Released steps never change.
 const MIGRATIONS: [&str; 3] = [
@@ -71,12 +72,18 @@ pub(super) fn prepare(mut conn: Connection) -> Result<Connection, HistoryError> 
     // SQLite's own LIKE only ignores case for ASCII letters.
     conn.create_scalar_function(
         "contains_words",
-        2,
+        3,
         FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_DETERMINISTIC,
         |ctx| {
             let data = ctx.get_raw(0).as_bytes()?;
-            let words = ctx.get_raw(1).as_str()?;
-            Ok(contains_words(&String::from_utf8_lossy(data), words))
+            let mime = ctx.get_raw(1).as_str()?;
+            let words = ctx.get_raw(2).as_str()?;
+            let text = String::from_utf8_lossy(data);
+            Ok(if mime == HTML {
+                contains_words(&strip_tags(&text), words)
+            } else {
+                contains_words(&text, words)
+            })
         },
     )?;
     check(&conn)?;

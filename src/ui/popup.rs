@@ -290,6 +290,10 @@ impl Popup {
         }
     }
 
+    pub fn is_visible(&self) -> bool {
+        self.window.is_visible()
+    }
+
     /// Runs `callback` before the popup appears.
     pub fn connect_opening(&self, callback: impl Fn() + 'static) {
         self.opening.replace(Some(Box::new(callback)));
@@ -427,7 +431,7 @@ impl Popup {
         self.list.connect_activate(clone!(
             #[weak(rename_to = popup)]
             self,
-            move |_, position| popup.restore(position, Pick::Paste)
+            move |_, position| popup.restore_listed(Some(position), Pick::Paste)
         ));
 
         // Typing anywhere in the popup searches.
@@ -450,7 +454,7 @@ impl Popup {
         self.search.connect_activate(clone!(
             #[weak(rename_to = popup)]
             self,
-            move |_| popup.restore_result(Pick::Paste)
+            move |_| popup.restore_listed(None, Pick::Paste)
         ));
         let clear = gio::SimpleAction::new("clear", None);
         clear.connect_activate(clone!(
@@ -589,7 +593,7 @@ impl Popup {
                 self.focus_list();
                 self.selection.select_all();
             }
-            gdk::Key::c if ctrl && !searching => self.restore_selected(Pick::Copy),
+            gdk::Key::c if ctrl && !searching => self.restore_listed(None, Pick::Copy),
             gdk::Key::z if ctrl && self.deleted.get().is_some() => {
                 if let Some(trash) = self.deleted.take() {
                     self.undo_delete(trash);
@@ -631,17 +635,14 @@ impl Popup {
                     .set_active((self.filters.active() + step) % count);
             }
             gdk::Key::space if !searching => self.enlarge(&self.selected()),
-            gdk::Key::Return | gdk::Key::KP_Enter if shift && searching => {
-                self.restore_result(Pick::PastePlain);
-            }
             gdk::Key::Return | gdk::Key::KP_Enter if shift => {
-                self.restore_selected(Pick::PastePlain);
+                self.restore_listed(None, Pick::PastePlain);
             }
             _ => {
                 let Some(position) = digit(key, code).filter(|_| ctrl) else {
                     return glib::Propagation::Proceed;
                 };
-                self.restore(position, Pick::Paste);
+                self.restore_listed(Some(position), Pick::Paste);
             }
         }
         glib::Propagation::Stop
@@ -1032,32 +1033,41 @@ impl Popup {
     // --- Actions ------------------------------------------------------------
 
     fn restore(self: &Rc<Self>, position: u32, pick: Pick) {
-        let Some(entry) = self.entry(position) else {
-            return;
-        };
+        if let Some(entry) = self.entry(position) {
+            self.restore_entry(entry.id, pick);
+        }
+    }
+
+    fn restore_entry(self: &Rc<Self>, id: i64, pick: Pick) {
         self.run(
-            move |engine| engine.restore(entry.id, pick == Pick::PastePlain),
+            move |engine| engine.restore(id, pick == Pick::PastePlain),
             move |popup, ()| popup.finish_pick(pick),
         );
     }
 
-    fn restore_selected(self: &Rc<Self>, pick: Pick) {
-        if let [position] = self.selected()[..] {
-            self.restore(position, pick);
-        }
-    }
-
-    /// Enter in the search field can arrive before the results do. Then this
-    /// looks the entry up again instead of trusting the list.
-    fn restore_result(self: &Rc<Self>, pick: Pick) {
+    /// Picks an entry by its position, or the selected one. A key can arrive
+    /// before the results of a changed search or filter do. Then this looks the
+    /// entry up again instead of trusting the list.
+    fn restore_listed(self: &Rc<Self>, position: Option<u32>, pick: Pick) {
         let wanted = self.wanted();
         if self.shown.borrow().as_ref() == Some(&wanted) {
-            return self.restore_selected(pick);
+            match (position, &self.selected()[..]) {
+                (Some(position), _) | (None, &[position]) => self.restore(position, pick),
+                _ => {}
+            }
+            return;
         }
         let (search, filter) = wanted;
         self.run(
             move |engine| {
-                let Some(entry) = engine.list(&search, filter, 1)?.pop() else {
+                let mut entries = engine.list(&search, filter, MAX_SHOWN)?.into_iter();
+                let entry = match position {
+                    Some(position) => entries.nth(position as usize),
+                    // What `search_again` is about to select.
+                    None if search.is_empty() => entries.max_by_key(|e| e.last_used_at),
+                    None => entries.next(),
+                };
+                let Some(entry) = entry else {
                     return Ok(false);
                 };
                 let plain = pick == Pick::PastePlain;
@@ -1096,7 +1106,12 @@ impl Popup {
         };
         self.run(
             move |engine| engine.trash(&ids),
-            move |popup, trash| popup.offer_undo(&text, trash),
+            move |popup, trash| {
+                // Otherwise an earlier deletion hid them and can be undone.
+                if let Some(trash) = trash {
+                    popup.offer_undo(&text, trash);
+                }
+            },
         );
     }
 
@@ -1148,6 +1163,7 @@ impl Popup {
         let Some(entry) = self.entry(position).filter(|e| e.kind == EntryKind::Image) else {
             return;
         };
+        let id = entry.id;
         let details = details(&entry, glib::real_time() / 1000).join(" · ");
         let show = preview::open(
             &self.window,
@@ -1155,12 +1171,13 @@ impl Popup {
             clone!(
                 #[weak(rename_to = popup)]
                 self,
-                move || popup.restore(position, Pick::Paste)
+                // Its position changes when something else is copied meanwhile.
+                move || popup.restore_entry(id, Pick::Paste)
             ),
         );
         let popup = Rc::clone(self);
         glib::spawn_future_local(async move {
-            let load = move |engine: &Engine| engine.picture(entry.id, PREVIEW_PIXELS);
+            let load = move |engine: &Engine| engine.picture(id, PREVIEW_PIXELS);
             show(popup.in_background(load).await);
         });
     }
@@ -1188,25 +1205,35 @@ impl Popup {
         editor::open(
             &self.window,
             text,
+            {
+                let popup = Rc::downgrade(self);
+                move |text| {
+                    let popup = popup.clone();
+                    async move {
+                        let Some(popup) = popup.upgrade() else {
+                            return false;
+                        };
+                        let save = move |engine: &Engine| engine.replace_text(id, &text);
+                        popup.in_background(save).await.is_some()
+                    }
+                }
+            },
             clone!(
                 #[weak(rename_to = popup)]
                 self,
-                move |text| popup.run(
-                    move |engine| engine.replace_text(id, &text),
-                    |popup, ()| {
-                        popup.notify("Saved and copied");
-                        popup.start_refresh(Select::Recent);
-                    },
-                )
-            ),
-            clone!(
-                #[weak(rename_to = popup)]
-                self,
-                move || {
+                move |saved| {
                     popup.editing.set(false);
                     // The focus may have gone elsewhere during the editing.
                     if !popup.window.is_active() {
                         popup.focus_left();
+                    }
+                    if saved {
+                        // An earlier attempt may have failed.
+                        popup.toasts.dismiss_all();
+                        popup.notify("Saved and copied");
+                        if popup.window.is_visible() {
+                            popup.start_refresh(Select::Recent);
+                        }
                     }
                 }
             ),

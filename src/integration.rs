@@ -531,7 +531,9 @@ impl Integration {
                 "replace" => released = Some(shortcut::release(&conflicts)),
                 "other" => suggest_default = false,
                 _ => {
-                    if !is_set_up {
+                    // The dialog also closes when another window gets the
+                    // focus, which is no answer.
+                    if !is_set_up && self.popup.is_visible() {
                         self.change_settings(|s| s.shortcut_declined = true);
                         self.update_banner();
                     }

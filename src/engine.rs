@@ -120,12 +120,14 @@ impl Engine {
         let text = formats.into_iter().find(|f| f.mime == TEXT);
         Ok(text
             .filter(|f| f.data.len() <= MAX_EDITED)
-            .and_then(|f| String::from_utf8(f.data).ok()))
+            .and_then(|f| String::from_utf8(f.data).ok())
+            // GTK cannot show these.
+            .filter(|text| !text.contains('\0')))
     }
 
     /// Saves an edited text and puts it on the clipboard.
     pub fn replace_text(&self, id: i64, text: &str) -> Result<(), EngineError> {
-        lock(&self.repository).replace_text(id, text)?;
+        let id = lock(&self.repository).replace_text(id, text)?;
         self.restore(id, true)
     }
 
@@ -142,8 +144,8 @@ impl Engine {
     }
 
     /// Hides entries until `undo_trash` or `empty_trash` with the returned
-    /// number.
-    pub fn trash(&self, ids: &[i64]) -> Result<i64, EngineError> {
+    /// number, which is `None` when they were hidden already.
+    pub fn trash(&self, ids: &[i64]) -> Result<Option<i64>, EngineError> {
         Ok(lock(&self.repository).trash(ids)?)
     }
 
@@ -297,6 +299,30 @@ mod tests {
             max_age: None,
         })?;
         assert_eq!(engine.list("", Filter::All, 10)?.len(), 1);
+        Ok(())
+    }
+
+    #[test]
+    fn only_text_that_can_be_shown_is_edited() -> Result<(), Box<dyn Error>> {
+        let dir = tempfile::tempdir()?;
+        let mut repository = Repository::open(&dir.path().join("h.db"))?;
+        let mut add = |text: &str| {
+            repository.add(Capture {
+                formats: vec![Format::new(TEXT, text)],
+                source_app: None,
+            })
+        };
+        let plain = add("plain")?.ok_or("not stored")?;
+        let binary = add("before\0after")?.ok_or("not stored")?;
+        let engine = Engine::start(
+            repository,
+            Box::new(FakeClipboard::default()),
+            mpsc::channel().1,
+            Retention::default(),
+            |_| {},
+        )?;
+        assert_eq!(engine.text(plain)?.as_deref(), Some("plain"));
+        assert_eq!(engine.text(binary)?, None);
         Ok(())
     }
 
