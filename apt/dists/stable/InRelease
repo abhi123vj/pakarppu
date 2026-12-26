@@ -5,19 +5,19 @@ Origin: Pakarppu
 Label: Pakarppu
 Suite: stable
 Codename: stable
-Date: Fri, 25 Dec 2026 14:32:50 +0000
+Date: Sat, 26 Dec 2026 18:03:24 +0000
 Architectures: amd64
 Components: main
 Description: Pakarppu, a clipboard history for GNOME
 Acquire-By-Hash: yes
 SHA256:
- 150613a531870cde073a1b0a767dc3b837e46c96e8c51d634072c85698551fb5 4030 main/binary-amd64/Packages
- a9a438e23543897df6f6893a29ef9438a1c7957efe0331c7c3cffdeb586f3057 1038 main/binary-amd64/Packages.gz
+ db1cd6388aae07122341250a3d2d3197aa4ab0706fbe4254f8fb53ba94502779 5075 main/binary-amd64/Packages
+ 4cc2576f483465d1e95469f2b23b1a20aa12f83c0a8d6d703450fa6924714c48 1156 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iKIEARYKAEoWIQTUWc7JaxtMFWicK75PY+IR7Ng11gUCay5+kiwcNDUzOTIyOTgr
-YWJoaTEyM3ZqQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbQAKCRBPY+IR7Ng11tEw
-APwLyam4bELXtO9zQ7XZN2D8B66NcVtiy72y90Ppb5fa8wD/bPXWR5JWhb/1Gs/Z
-w3+aNidReMA9kb2KRFZwXq3/6A4=
-=ORBM
+iKEEARYKAEoWIQTUWc7JaxtMFWicK75PY+IR7Ng11gUCazABbCwcNDUzOTIyOTgr
+YWJoaTEyM3ZqQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbQAKCRBPY+IR7Ng11ivO
+APjSVOtKYKA1ica1UktE79zNbNoQ/QZsnvFzkwThrM34AQDnrOmnSM5hY6jwb3Ji
+/42OySgsTNiztkjsakVooWQNDA==
+=KOA4
 -----END PGP SIGNATURE-----
