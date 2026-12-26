@@ -111,6 +111,11 @@ This keeps your history and settings. To delete them too, along with the autosta
     rm -r ~/.local/share/pakarppu ~/.config/pakarppu
     rm -f ~/.config/autostart/io.github.abhi123vj.Pakarppu.desktop
 
+## Large pictures
+
+- Pictures of up to 64 MB are kept. Pakarppu tells you when one was larger.
+- Pictures above about 40 megapixels are kept without a preview, because showing them would take too much memory.
+
 ## Graphics cards
 
 On computers with an Intel or AMD card as the primary one and an additional NVIDIA card, Pakarppu does not load the

@@ -40,7 +40,7 @@ use x11rb::{
 };
 
 use super::{
-    Capture, ClipboardBackend, ClipboardError, Format, Rules, SizeLimits,
+    Capture, ClipboardBackend, ClipboardError, Format, Rules, SizeLimits, TooLarge,
     formats::{Selection, Wanted, is_image, offered_targets, select},
 };
 
@@ -106,7 +106,7 @@ struct Link {
 impl X11Backend {
     /// Starts watching the clipboard.
     pub fn spawn(
-        captures: Sender<Capture>,
+        captures: Sender<Result<Capture, TooLarge>>,
         limits: SizeLimits,
         rules: Rules,
     ) -> Result<Self, ClipboardError> {
@@ -196,8 +196,10 @@ enum X11Error {
 
 /// Why a single read did not produce data.
 enum ReadError {
-    /// The owner refused, stalled or sent too much. Other formats may work.
+    /// The owner refused or stalled. Other formats may work.
     Skipped(&'static str),
+    /// The same, but because of the size limit.
+    TooLarge,
     /// A newer copy, a command to replace the content, or a pause arrived.
     Superseded,
     Fatal(X11Error),
@@ -218,7 +220,7 @@ enum Wake {
 
 struct Worker {
     outage: Outage,
-    captures: Sender<Capture>,
+    captures: Sender<Result<Capture, TooLarge>>,
     commands: Receiver<Command>,
     wake: PipeReader,
     limits: SizeLimits,
@@ -509,12 +511,17 @@ impl<'a> Session<'a> {
             Ok(Some(_)) if source.is_some_and(|s| self.is_excluded(&s)) => Ok(()),
             Ok(Some(capture)) => {
                 // A closed receiver means the application is shutting down.
-                let _ = self.worker.captures.send(capture);
+                let _ = self.worker.captures.send(Ok(capture));
                 Ok(())
             }
             Ok(None) | Err(ReadError::Superseded) => Ok(()),
             Err(ReadError::Skipped(reason)) => {
                 debug!(reason, "copy not captured");
+                Ok(())
+            }
+            Err(ReadError::TooLarge) => {
+                info!("skipped a picture above the size limit");
+                let _ = self.worker.captures.send(Err(TooLarge));
                 Ok(())
             }
             Err(ReadError::Fatal(error)) => Err(error),
@@ -558,10 +565,11 @@ impl<'a> Session<'a> {
                 Ok(data) if data.is_empty() => {}
                 Ok(data) => formats.push(Format::new(mime, data)),
                 // The other formats only describe the picture.
-                Err(ReadError::Skipped(reason)) if is_image(mime) => {
-                    return Err(ReadError::Skipped(reason));
+                Err(error @ (ReadError::Skipped(_) | ReadError::TooLarge)) if is_image(mime) => {
+                    return Err(error);
                 }
                 Err(ReadError::Skipped(reason)) => debug!(mime, reason, "format not captured"),
+                Err(ReadError::TooLarge) => debug!(mime, "format above the size limit"),
                 Err(error) => return Err(error),
             }
         }
@@ -624,7 +632,7 @@ impl<'a> Session<'a> {
                 return Ok(data);
             }
             if data.len() + chunk.len() > limit {
-                return Err(ReadError::Skipped("too large"));
+                return Err(ReadError::TooLarge);
             }
             data.extend(chunk);
         }
@@ -644,7 +652,7 @@ impl<'a> Session<'a> {
             .reply()?;
         if reply.bytes_after > 0 || reply.value.len() > limit {
             self.conn.delete_property(window, self.atoms.TRANSFER)?;
-            return Err(ReadError::Skipped("too large"));
+            return Err(ReadError::TooLarge);
         }
         self.conn.flush()?;
         Ok((reply.type_, reply.value))

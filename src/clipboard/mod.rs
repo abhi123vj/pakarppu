@@ -13,6 +13,10 @@ pub struct Capture {
     pub source_app: Option<String>,
 }
 
+/// A copied picture was larger than `SizeLimits` allows, so it is not recorded.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TooLarge;
+
 /// Larger formats are not captured.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SizeLimits {
@@ -62,7 +66,7 @@ pub enum ClipboardError {
 }
 
 /// A desktop-specific clipboard implementation. Captures are delivered on the
-/// channel given to the backend when it is created.
+/// channel given to the backend when it is created, as are pictures it left out.
 pub trait ClipboardBackend: Send + Sync {
     /// Makes `formats` the current clipboard content. The backend must stay
     /// alive to keep serving it.
