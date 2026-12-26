@@ -83,9 +83,11 @@ folder is used instead of the packaged one until `scripts/install-extension.sh -
 
 ## Update
 
-Install the new version, then restart the application, because the old one keeps running:
-
     sudo apt update && sudo apt install pakarppu
+
+The old version keeps running until it is restarted. From 0.2.3 on, the popup says **Pakarppu was updated** after an
+update: press **Restart** there. When updating from an older version, log out and in again, or run:
+
     gapplication action io.github.abhi123vj.Pakarppu quit
     pakarppu --background
 

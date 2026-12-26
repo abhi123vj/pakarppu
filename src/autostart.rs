@@ -4,7 +4,7 @@ use std::{fs, io, path::PathBuf};
 
 use gtk::glib;
 
-use crate::{app::APP_ID, config::write_private};
+use crate::{app::APP_ID, config::write_private, update::program};
 
 pub fn is_enabled() -> bool {
     path().is_file()
@@ -12,7 +12,7 @@ pub fn is_enabled() -> bool {
 
 pub fn set_enabled(enabled: bool) -> io::Result<()> {
     if enabled {
-        return write_private(&path(), &entry(&program()?));
+        return write_private(&path(), &entry(&program()?.to_string_lossy()));
     }
     match fs::remove_file(path()) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
@@ -24,15 +24,6 @@ fn path() -> PathBuf {
     glib::user_config_dir()
         .join("autostart")
         .join(format!("{APP_ID}.desktop"))
-}
-
-/// The path of this program, also after an update replaced its file.
-fn program() -> io::Result<String> {
-    let path = std::env::current_exe()?;
-    let path = path
-        .to_str()
-        .ok_or_else(|| io::Error::other("the program path is not valid text"))?;
-    Ok(path.strip_suffix(" (deleted)").unwrap_or(path).to_owned())
 }
 
 fn entry(program: &str) -> String {

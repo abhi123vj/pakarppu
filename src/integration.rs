@@ -28,6 +28,7 @@ use crate::{
     shortcut::{self, Conflict, DEFAULT_ACCELERATOR, Shortcut},
     tray::{self, TrayEvent, TrayHandle},
     ui::{Banner, Popup, Preferences},
+    update,
 };
 
 const PORTAL_NAME: &str = "org.freedesktop.portal.Desktop";
@@ -121,6 +122,16 @@ impl Integration {
             move |_, _| this.quit()
         ));
         app.add_action(&quit);
+        let restart = gio::SimpleAction::new("restart", None);
+        restart.connect_activate(clone!(
+            #[weak]
+            this,
+            move |_, _| {
+                update::request_restart();
+                this.quit();
+            }
+        ));
+        app.add_action(&restart);
 
         set_theme(this.settings.borrow().theme);
         this.popup.set_pastes(this.settings.borrow().auto_paste);
@@ -438,6 +449,12 @@ impl Integration {
             return self.popup.set_banner(Some(&Banner {
                 text: "Recording is paused".into(),
                 button: Some(("Resume", "app.pause")),
+            }));
+        }
+        if update::is_installed() {
+            return self.popup.set_banner(Some(&Banner {
+                text: "Pakarppu was updated".into(),
+                button: Some(("Restart", "app.restart")),
             }));
         }
         if !self.engine.is_connected() {

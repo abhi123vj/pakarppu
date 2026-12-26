@@ -7,6 +7,7 @@
 # DEB_ROOT=<unpacked package> tests the package instead of a build from target/debug.
 # OLD_APP=<ubuntu-clipboard program> is needed by rename.py, which tests moving from the old name.
 # companion.py place|paste|fallback turns on the GNOME Shell extension, from extension/ or DEB_ROOT, inside the sandbox.
+# update.py tests replacing the program while it runs.
 # recovery.py tests starting with damaged files; PANIC_APP=<see there>.
 # FREE_SUPER_V=1 releases GNOME's default Super+V binding inside the sandbox.
 S=$(dirname "$(dirname "$(readlink -f "$0")")"); R=$(mktemp -d); mkdir -m700 "$R/rt" "$R/home"
