@@ -10,7 +10,8 @@ libadwaita.
 
 ![The popup in the dark theme](docs/screenshots/dark.png)
 
-Developed and tested on Ubuntu 26.04 with GNOME 50 on Wayland. Other systems are untested.
+Developed and tested on Ubuntu 26.04 with GNOME 50 on Wayland. Pasting and placing the popup were also tested with
+GNOME 51. Other GNOME systems are untested.
 
 ## Install
 
@@ -68,7 +69,7 @@ An optional extension does what GNOME does not let an application do itself:
 - **Paste Automatically** works without the "Remote Desktop" permission.
 - Terminals get Ctrl+Shift+V by themselves. Other applications get the keys chosen under **Paste With**.
 
-It is part of the package but off at first, and is made for GNOME 50. After installing the package, log out and in
+It is part of the package but off at first, and is made for GNOME 50 and 51. After installing the package, log out and in
 again, then turn it on:
 
     gnome-extensions enable pakarppu@abhi123vj.github.io

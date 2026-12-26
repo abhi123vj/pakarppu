@@ -100,7 +100,7 @@ export default class PakarppuCompanion extends Extension {
             invocation.return_value(new GLib.Variant('(b)', [false]));
             return;
         }
-        this._keyboard ??= Clutter.get_default_backend().get_default_seat()
+        this._keyboard ??= global.stage.context.get_backend().get_default_seat()
             .create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
         this._paste = {
             invocation,
