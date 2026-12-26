@@ -19,6 +19,24 @@ def cpu(pid): # milliseconds of CPU of all threads
     except OSError: pass
   return t/1e6
 def wakes(pid): return sum(int(l.split()[1]) for f in glob.glob('/proc/%d/task/*/status'%pid) for l in open(f) if l.startswith('voluntary'))
+def tree(pid): # the process and all its descendants: CopyQ runs its clipboard monitor and provider as children
+  r=[pid]
+  for p in r:
+    for f in glob.glob('/proc/%d/task/*/children'%p):
+      try: r+=map(int,open(f).read().split())
+      except OSError: pass
+  return r
+def each(f):
+  r=[]
+  for p in tree(app.pid):
+    try: r.append(f(p))
+    except (OSError,StopIteration,KeyError): p==app.pid and fin('the program ended',1)
+  return r
+def reaped(pid): # milliseconds of CPU of children that have ended, in steps of 10
+  s=open('/proc/%d/stat'%pid).read().rpartition(')')[2].split(); return (int(s[13])+int(s[14]))*1000/os.sysconf('SC_CLK_TCK')
+def appmem(): m=each(mem); return {k:round(sum(x[k] for x in m),1) for k in m[0]}
+def appcpu(): return sum(each(cpu))+sum(each(reaped))
+def appwakes(): return sum(each(wakes))
 random.seed(7); W='alpha river stone window garden project meeting budget launch server client review forest letter number yellow silver market'.split()
 def text(i):
   k=i%20
@@ -52,6 +70,19 @@ def seed_copyous():
   json.dump(dict(version=2,entries=e),open(D+'/clipboard.json','w'))
   S_=HOME+'/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/schemas'
   for k,v in(('history-length',str(max(N,10))),('clipboard-history','keep-all')): sp.run(['gsettings','--schemadir',S_,'set','org.gnome.shell.extensions.copyous',k,v],check=True)
+def qenv(): return dict(os.environ,**wl,DISPLAY=disp,XAUTHORITY=glob.glob(os.environ['XDG_RUNTIME_DIR']+'/.mutter-Xwaylandauth*')[0],TMPDIR=R,**({'QT_QPA_PLATFORM':os.environ['COPYQ_PLATFORM']} if os.environ.get('COPYQ_PLATFORM') else {}))
+def copyq(script): # runs a script in the server
+  r=sp.run(['copyq','eval','-'],input=script,env=qenv(),capture_output=True,text=True,timeout=60); return r.stdout.strip() if r.returncode==0 else None
+def start_copyq():
+  p=sp.Popen(['copyq'],env=qenv(),stdout=log,stderr=open(R+'/app.log','a')); procs.append(p)
+  wait(lambda:copyq('isClipboardMonitorRunning()')=='true',15) or fin('CopyQ did not start',1); return p
+def seed_copyq():
+  # Without a tray, as here, CopyQ would minimize its window instead of hiding it.
+  p=start_copyq(); s=["config('maxitems',%d);config('hide_main_window',true);config('confirm_exit',false);"%max(N,10)]
+  for i in reversed(range(N)):
+    if IMG: f=R+'/seed%d.png'%i; open(f,'wb').write(png(i)); s.append("var f=new File(%s);f.openReadOnly();write(0,'image/png',f.readAll());f.close();"%json.dumps(f))
+    else: s.append("write(0,'text/plain',%s);"%json.dumps(text(i)))
+  copyq('\n'.join(s)); copyq('exit()'); p.wait(20)
 def start():
   e=dict(os.environ,**wl,DISPLAY=disp,XAUTHORITY=glob.glob(os.environ['XDG_RUNTIME_DIR']+'/.mutter-Xwaylandauth*')[0]); e.update(x.split('=',1) for x in os.environ.get('APPENV','').split() if '=' in x)
   p=sp.Popen([APP,'--background'],env=e,stdout=log,stderr=open(R+'/app.log','a')); procs.append(p); return p
@@ -61,32 +92,48 @@ wait(lambda:'bench.Probe' in str(bus.call_sync('org.gnome.Shell','/bench/Probe',
 cl=P([sys.executable,BENCH+'/client.py'],**wl); wait(lambda:'up' in cl.o,10); time.sleep(1)
 if not any('active True' in o for o in cl.o[-2:]): key(1); time.sleep(1)
 key(30); cl('clear',.2)
-app=None; COPY=COND=='copyous'
+app=None; COPY=COND=='copyous'; QT=COND=='copyq'; CLASS='copyq' if QT else 'io.github.abhi123vj.Pakarppu'
 shell0=cpu(sh.pid)
 if COPY:
   seed_copyous(); r=js("return await lib.stall(()=>lib.enable('copyous@boerdereinar.dev'))"); out(metric='start',ms=round(r['ms'],1),shell_stall=round(r['stall'],1))
 elif COND=='pakarppu':
   js("lib.Main.extensionManager.enableExtension('pakarppu@abhi123vj.github.io'); await lib.sleep(300)")
   seed_pakarppu(); w=watching(); t=now(); app=start(); wait(lambda:watching()>w,10); out(metric='start',ms=round(now()-t,1),cpu=round(cpu(app.pid),1))
+elif QT:
+  seed_copyq(); t=now(); app=start_copyq(); out(metric='start',ms=round(now()-t,1),cpu=round(appcpu(),1))
+  c=copyq('count()'); c==str(N) or fin('CopyQ has %s entries instead of %d'%(c,N),1)
+  # Opening needs a second process, as with a GNOME shortcut. This is its share.
+  for i in range(10): t=now(); copyq('1'); out(metric='command',ms=round(now()-t,1))
 time.sleep(4)
 def snap(name,gc=True):
   if gc: js('lib.gc(); await lib.sleep(500); lib.gc();')
   time.sleep(.5); s=mem(sh.pid); r=dict(shell=s)
-  if app: r.update(app=mem(app.pid),hwm=round(hwm(app.pid),1),threads=len(os.listdir('/proc/%d/task'%app.pid)))
+  if app: r.update(app=appmem(),hwm=round(sum(each(hwm)),1),threads=sum(each(lambda p:len(os.listdir('/proc/%d/task'%p)))),processes=len(tree(app.pid)))
   out(metric='memory',at=name,**r)
-def total(): return cpu(sh.pid),(cpu(app.pid) if app else 0)
+def total(): return cpu(sh.pid),(appcpu() if app else 0)
 def span(name,f,**k):
   a=total(); r=f() or {}; b=total(); out(metric=name,shell_cpu=round(b[0]-a[0],1),app_cpu=round(b[1]-a[1],1),**r,**k)
-isopen=lambda:js("return lib.copyous().clipboardDialog.visible") if COPY else js("return global.get_window_actors().some(a=>a.meta_window.get_wm_class()==='io.github.abhi123vj.Pakarppu')")
-def open_(): r=js("return await lib.stall(()=>lib.%s())"%('openCopyous' if COPY else 'openPakarppu')); time.sleep(.35); return dict(ms=round(r['ms'],1),shell_stall=round(r['stall'],1))
-def close(): key(1); wait(lambda:not isopen(),4); time.sleep(.35)
+isopen=lambda:js("return lib.copyous().clipboardDialog.visible") if COPY else js("return global.get_window_actors().some(a=>a.visible&&a.meta_window.get_wm_class()==='%s')"%CLASS)
+def open_(): r=js("return await lib.stall(()=>lib.%s)"%('openCopyous()' if COPY else 'openCopyq(%s)'%json.dumps({k:v for k,v in qenv().items() if k in('DISPLAY','XAUTHORITY','TMPDIR','QT_QPA_PLATFORM')}) if QT else 'openPakarppu()')); time.sleep(.35); return dict(ms=round(r['ms'],1),shell_stall=round(r['stall'],1))
+def close(): key(1); QT and time.sleep(.3); QT and isopen() and key(1); wait(lambda:not isopen(),4); time.sleep(.35)
 def shot(n): bus.call_sync('org.gnome.Shell.Screenshot','/org/gnome/Shell/Screenshot','org.gnome.Shell.Screenshot','Screenshot',GLib.Variant('(bbs)',(False,False,R+'/'+n+'.png')),None,0,8000,None)
 def idle(sec,name='idle'):
-  w=wakes(app.pid) if app else 0
+  w=appwakes() if app else 0
   def f(): time.sleep(sec); return {}
-  a=total(); f(); b=total(); out(metric=name,seconds=sec,shell_cpu=round(b[0]-a[0],2),app_cpu=round(b[1]-a[1],2),app_wakes=(wakes(app.pid)-w) if app else 0)
+  a=total(); f(); b=total(); out(metric=name,seconds=sec,shell_cpu=round(b[0]-a[0],2),app_cpu=round(b[1]-a[1],2),app_wakes=(appwakes()-w) if app else 0)
 def flood(n,ms,tag): c=cl.o.count('flooded'); cl('flood %d %d %s'%(n,ms,tag),0); wait(lambda:cl.o.count('flooded')>c,n*ms/1000*3+10); time.sleep(1.5)
 bus.call_sync('org.freedesktop.DBus','/','org.freedesktop.DBus','RequestName',GLib.Variant('(su)',('org.gnome.SettingsDaemon.MediaKeys',0)),None,0,2000,None)
+def recorded(start): # entries whose text starts like this, so that a program that missed copies is noticed
+  if QT: return int(copyq("var n=0;for(var i=0;i<count();++i)if(str(read(i)).indexOf(%s)==0)++n;n"%json.dumps(start)))
+  if COND!='pakarppu': return None
+  c=sqlite3.connect(HOME+'/.local/share/pakarppu/history.db'); return c.execute('select count(*) from entries where substr(preview,1,?)=?',(len(start),start)).fetchone()[0]
+def allow_paste(): # CopyQ's simulated keys make GNOME ask for permission, at the first or second paste
+  ask=lambda:js("return global.get_window_actors().some(a=>a.visible&&a.meta_window.get_wm_class()==='xdg-desktop-portal-gnome')")
+  for _ in range(3):
+    open_(); time.sleep(.2); key(28)
+    if wait(ask,2): break
+  else: fin('GNOME did not ask for permission to paste',1)
+  time.sleep(1); key(57); time.sleep(.5); key(15); key(15); time.sleep(.3); key(28); time.sleep(1); shot('allowed'); ask() and fin('the permission dialog is still open',1)
 def main():
   snap('idle, never opened'); idle(10)
   if COND!='none':
@@ -97,10 +144,12 @@ def main():
       span('keystroke',lambda:(key(k),time.sleep(.35)) and {},i=i)
     shot('search'); [key(1) for _ in range(2 if COPY and isopen() else 1)]; time.sleep(.6)
     if isopen(): close()
-    for i in range(6):
+    if QT and not IMG: allow_paste()
+    for i in range(0 if IMG else 6):
       cl('clear',.2); open_(); time.sleep(.2); c=len(cl.o); t=now(); key(28); ok=wait(lambda:any(o.startswith('text') for o in cl.o[c:]),4)
       out(metric='paste',ms=round(float(next(o for o in cl.o[c:] if o.startswith('text')).split()[1])-t,1) if ok else None); time.sleep(.5)
   span('100 copies',lambda:flood(100,50,'one'))
+  out(metric='recorded of 100',copies=recorded('one '))
   snap('after 100 copies')
 def big():
   global PIC4K
@@ -110,8 +159,9 @@ def big():
   for k,a in(('text',10_000_000),('file',PIC4K)):
     peak=[0,0]; stop=[0]
     def watch():
-      while not stop[0]: peak[0]=max(peak[0],mem(sh.pid)['anon']); peak[1]=max(peak[1],mem(app.pid)['anon'] if app else 0); time.sleep(.02)
-    th=threading.Thread(target=watch); th.start(); span(k,lambda:(cl('%s %s'%(k,a),0),time.sleep(3)) and {}); stop[0]=1; th.join(); out(metric='peak',what=k,shell_anon=peak[0],app_anon=peak[1]); snap('after '+k)
+      while not stop[0]: peak[0]=max(peak[0],mem(sh.pid)['anon']); peak[1]=max(peak[1],appmem()['anon'] if app else 0); time.sleep(.02)
+    th=threading.Thread(target=watch); th.start(); span(k,lambda:(cl('%s %s'%(k,a),0),time.sleep(10 if k=='file' else 3)) and {}); stop[0]=1; th.join(); out(metric='peak',what=k,shell_anon=peak[0],app_anon=peak[1]); snap('after '+k)
+  if COND in('copyq','pakarppu'): out(metric='recorded of 2',copies=(int(copyq('count()')) if QT else sqlite3.connect(HOME+'/.local/share/pakarppu/history.db').execute('select count(*) from entries').fetchone()[0])-N)
 def soak():
   snap('0'); 
   for r in range(1,7):

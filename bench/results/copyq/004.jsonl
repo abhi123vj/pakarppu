@@ -1,0 +1,33 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "start", "ms": 100.9, "cpu": 93.5}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "memory", "at": "idle, never opened", "shell": {"rss": 263.6, "pss": 121.1, "uss": 107.4, "anon": 104.0}, "app": {"rss": 53.2, "pss": 19.1, "uss": 17.7, "anon": 10.1}, "hwm": 53.2, "threads": 13, "processes": 1}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "idle", "seconds": 10, "shell_cpu": 67.67, "app_cpu": 0.41, "app_wakes": 20}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "open", "shell_cpu": 30.5, "app_cpu": 142.9, "ms": 184.8, "shell_stall": 3.3, "i": 0}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "memory", "at": "open", "shell": {"rss": 264.9, "pss": 120.3, "uss": 108.5, "anon": 104.6}, "app": {"rss": 137.6, "pss": 43.0, "uss": 33.3, "anon": 32.8}, "hwm": 137.6, "threads": 24, "processes": 1}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "open", "shell_cpu": 31.5, "app_cpu": 46.0, "ms": 61.3, "shell_stall": 2.3, "i": 1}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "open", "shell_cpu": 35.4, "app_cpu": 40.1, "ms": 64.1, "shell_stall": 1.4, "i": 2}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "open", "shell_cpu": 30.6, "app_cpu": 37.9, "ms": 64.3, "shell_stall": 2.0, "i": 3}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "open", "shell_cpu": 33.6, "app_cpu": 31.8, "ms": 62.2, "shell_stall": 2.0, "i": 4}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "open", "shell_cpu": 34.4, "app_cpu": 31.1, "ms": 62.4, "shell_stall": 2.1, "i": 5}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "open", "shell_cpu": 32.6, "app_cpu": 30.4, "ms": 58.0, "shell_stall": 2.2, "i": 6}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "open", "shell_cpu": 31.4, "app_cpu": 33.4, "ms": 62.6, "shell_stall": 1.5, "i": 7}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "memory", "at": "hidden after 8 openings", "shell": {"rss": 262.7, "pss": 117.7, "uss": 105.8, "anon": 102.4}, "app": {"rss": 129.9, "pss": 35.2, "uss": 25.6, "anon": 25.1}, "hwm": 136.5, "threads": 24, "processes": 1}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "idle-after", "seconds": 10, "shell_cpu": 150.81, "app_cpu": -0.35, "app_wakes": 40}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "keystroke", "shell_cpu": 13.7, "app_cpu": 43.4, "i": 0}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "keystroke", "shell_cpu": 11.8, "app_cpu": 27.1, "i": 1}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "keystroke", "shell_cpu": 16.4, "app_cpu": 39.7, "i": 2}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "keystroke", "shell_cpu": 11.8, "app_cpu": 36.5, "i": 3}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "keystroke", "shell_cpu": 9.8, "app_cpu": 33.3, "i": 4}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "keystroke", "shell_cpu": 16.6, "app_cpu": 41.7, "i": 5}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "paste", "ms": 32.9}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "paste", "ms": 37.4}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "paste", "ms": 31.9}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "paste", "ms": 37.4}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "paste", "ms": 35.1}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "paste", "ms": 37.2}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "100 copies", "shell_cpu": 214.9, "app_cpu": 128.1}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "recorded of 100", "copies": 100}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "memory", "at": "after 100 copies", "shell": {"rss": 260.9, "pss": 115.9, "uss": 104.0, "anon": 100.6}, "app": {"rss": 131.3, "pss": 35.8, "uss": 26.7, "anon": 26.3}, "hwm": 136.5, "threads": 19, "processes": 1}
+{"label": "pakarppu", "n": 1000, "task": "main", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[110467]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

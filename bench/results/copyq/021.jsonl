@@ -1,0 +1,37 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "start", "ms": 180.4, "cpu": 236.6}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 18.0}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 18.3}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 18.7}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 20.1}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 16.9}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 17.1}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 18.5}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 18.0}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 18.0}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "command", "ms": 18.8}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "memory", "at": "idle, never opened", "shell": {"rss": 258.8, "pss": 114.1, "uss": 102.4, "anon": 99.1}, "app": {"rss": 142.1, "pss": 38.8, "uss": 23.5, "anon": 22.9}, "hwm": 142.2, "threads": 20, "processes": 2}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "idle", "seconds": 10, "shell_cpu": 40.19, "app_cpu": 0.04, "app_wakes": 1}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 33.5, "app_cpu": 14.5, "ms": 82.3, "shell_stall": 21.7, "i": 0}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "memory", "at": "open", "shell": {"rss": 260.1, "pss": 114.9, "uss": 102.8, "anon": 99.5}, "app": {"rss": 144.8, "pss": 59.4, "uss": 36.3, "anon": 24.1}, "hwm": 144.8, "threads": 24, "processes": 2}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 25.5, "app_cpu": 3.5, "ms": 55.4, "shell_stall": 10.1, "i": 1}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 22.1, "app_cpu": 3.3, "ms": 54.6, "shell_stall": 9.3, "i": 2}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 19.8, "app_cpu": 3.4, "ms": 51.4, "shell_stall": 8.0, "i": 3}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 20.9, "app_cpu": 3.9, "ms": 55.0, "shell_stall": 7.9, "i": 4}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 29.1, "app_cpu": 4.2, "ms": 51.4, "shell_stall": 7.6, "i": 5}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 25.6, "app_cpu": 4.1, "ms": 54.0, "shell_stall": 10.6, "i": 6}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "open", "shell_cpu": 22.0, "app_cpu": 3.7, "ms": 49.6, "shell_stall": 7.0, "i": 7}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "memory", "at": "hidden after 8 openings", "shell": {"rss": 259.5, "pss": 114.3, "uss": 102.2, "anon": 98.8}, "app": {"rss": 144.8, "pss": 59.4, "uss": 36.4, "anon": 24.2}, "hwm": 144.8, "threads": 24, "processes": 2}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "idle-after", "seconds": 10, "shell_cpu": 161.76, "app_cpu": 0.31, "app_wakes": 3}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 3.1, "app_cpu": 3.1, "i": 0}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 2.9, "app_cpu": 1.4, "i": 1}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 3.3, "app_cpu": 1.8, "i": 2}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 3.6, "app_cpu": 2.2, "i": 3}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 2.4, "app_cpu": 1.4, "i": 4}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "keystroke", "shell_cpu": 2.4, "app_cpu": 1.4, "i": 5}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "100 copies", "shell_cpu": 302.6, "app_cpu": 2631.1}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "recorded of 100", "copies": 100}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "memory", "at": "after 100 copies", "shell": {"rss": 259.2, "pss": 113.9, "uss": 101.9, "anon": 98.6}, "app": {"rss": 148.9, "pss": 63.4, "uss": 40.3, "anon": 27.7}, "hwm": 148.9, "threads": 24, "processes": 2}
+{"label": "copyq", "n": 100, "task": "mainimg", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[134238]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting
