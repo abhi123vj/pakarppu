@@ -11,7 +11,8 @@ libadwaita.
 ![The popup in the dark theme](docs/screenshots/dark.png)
 
 Developed and tested on Ubuntu 26.04 with GNOME 50 on Wayland. Pasting and placing the popup were also tested with
-GNOME 51. Other GNOME systems are untested.
+GNOME 51. Other GNOME systems are untested. KDE Plasma, Sway and Hyprland are not supported yet: most copies would not
+be recorded there, and Pakarppu says so.
 
 ## Install
 

@@ -446,6 +446,13 @@ impl Integration {
                 button: None,
             }));
         }
+        if hides_copies() {
+            return self.popup.set_banner(Some(&Banner {
+                text: "Most copies are not recorded: Pakarppu does not support this desktop yet"
+                    .into(),
+                button: None,
+            }));
+        }
         let default = shortcut::label(DEFAULT_ACCELERATOR);
         let banner = match self.accelerator() {
             Some(accelerator) => {
@@ -718,4 +725,18 @@ fn names(conflicts: &[Conflict]) -> String {
         .map(|c| format!("“{}”", c.name))
         .collect::<Vec<_>>()
         .join(", ")
+}
+
+/// Whether the desktop shows copies from Wayland applications to X11 programs
+/// only while one of those has the focus. The clipboard connection works then,
+/// but misses most copies. KDE Plasma, Sway and Hyprland do this. They can be
+/// told by a protocol for clipboard managers, which GNOME does not have.
+fn hides_copies() -> bool {
+    const PROTOCOLS: [&str; 2] = [
+        "ext_data_control_manager_v1",
+        "zwlr_data_control_manager_v1",
+    ];
+    gtk::gdk::Display::default()
+        .and_downcast::<gdk_wayland::WaylandDisplay>()
+        .is_some_and(|display| PROTOCOLS.iter().any(|p| display.query_registry(p)))
 }
