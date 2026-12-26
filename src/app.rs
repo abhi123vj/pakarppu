@@ -133,6 +133,7 @@ fn start(app: &adw::Application) -> Result<Running, Box<dyn Error>> {
             let Some(popup) = weak.upgrade() else { break };
             match change {
                 Change::Stored => popup.history_changed(),
+                Change::TooLarge => popup.notify("A copied picture was too large to keep"),
                 Change::Failed => popup.notify("A copy could not be saved"),
             }
         }

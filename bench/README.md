@@ -1,10 +1,11 @@
 # Benchmark
 
-Compares Pakarppu with Copyous in private, headless GNOME Shell sessions. The real desktop, clipboard and history are
+Compares Pakarppu with Copyous and CopyQ in private, headless GNOME Shell sessions. The real desktop, clipboard and history are
 not touched. The findings are in [docs/performance-audit.md](../docs/performance-audit.md).
 
 Needs GNOME Shell 50, Python 3 with GTK 4 bindings and Pillow, `dbus-run-session`, and Xwayland. For Copyous, download
 version 2.1.2 from its GitHub releases, unpack it, and point `COPYOUS` to the folder with `metadata.json`.
+For CopyQ, install the packages `copyq` and `copyq-plugins`. The runs use their own settings and history, not yours.
 
 ## Run
 
@@ -16,6 +17,9 @@ version 2.1.2 from its GitHub releases, unpack it, and point `COPYOUS` to the fo
       COPYOUS=/path/to/copyous OUT=/tmp/bench-results bench/matrix.sh
     python3 bench/report.py /tmp/bench-results
 
+    # CopyQ, as in the audit: main with 200 and 1000 entries, mainimg with 100, big with 5
+    HW=1 bench/run.sh copyq 200 main
+
 Repeat each line at least three times and compare medians. Do not run more than three sessions at once.
 
 | Task | Measures |
@@ -24,13 +28,14 @@ Repeat each line at least three times and compare medians. Do not run more than 
 | `mainimg` | The same with images; paste is not measured |
 | `start` | Start, six openings and search. Use it to compare builds |
 | `big` | A 10 MB text and a 4K picture |
-| `scroll`, `scrollimg` | Smoothness of scrolling, and of enlarging a picture. Needs `MONITOR` and `APPENV=GDK_DEBUG=frames` |
+| `scroll`, `scrollimg` | Smoothness of scrolling, and of enlarging a picture. Needs `MONITOR` and `APPENV=GDK_DEBUG=frames`. Not for CopyQ |
 | `soak` | 1,800 copies and 60 openings. Set `LIMIT=280` |
 
 | Variable | Meaning |
 |---|---|
 | `APP` | Program to test, by default `target/release/pakarppu` |
 | `HW=1` | Use the real graphics card instead of software rendering |
+| `COPYQ_PLATFORM` | Qt platform for CopyQ, by default `xcb`. With `wayland` it misses copies on GNOME |
 | `MONITOR`, `SCALE` | Screen for the scrolling tasks, such as `MONITOR=2560x1600@165 SCALE=1.6667` |
 | `APPENV` | Variables for the application, such as `APPENV=GSK_RENDERER=cairo` |
 
@@ -47,6 +52,7 @@ Repeat each line at least three times and compare medians. Do not run more than 
 `results/` has the raw data: `main`, `img`, `big`, `soak`, `soak2`, and `variants` for the comparison of changes.
 `after-p1-p2` compares the build before and after the first two memory and speed changes.
 `after-p3` compares leaving out the NVIDIA driver with loading it.
+`copyq` compares CopyQ 13.0.0 with Pakarppu 0.2.2. CPU and memory of CopyQ include its child processes.
 `renderer` compares Vulkan and Cairo one run at a time, and `renderer-parallel` with three at once and more scales.
 `variants-first` is an earlier, incomplete set without all baselines. `engine.txt` and `faults.txt` are the output of the
 storage and fault programs, from before the reliability fixes. In `big`, the results used a different 4K picture than the one the script now generates.

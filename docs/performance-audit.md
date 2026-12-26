@@ -5,6 +5,9 @@ No application code was changed. The benchmark and raw results are in [bench/](.
 
 Every number is **measured** unless it is marked *estimate* or *not proven*.
 
+**Update, 26 December 2026:** R4, R5 and P12 are fixed for 0.2.3. Image files are written completely or not at all, and
+decoding is limited to 160 MB. Larger pictures are kept without a preview.
+
 **Update, same day:** R1, R2, R3, R8 and R9 are fixed. The findings below describe the state before that. Opening now
 includes SQLite's `quick_check`, which took about 1 ms for a normal history and 0.8 s for one of 1 GB, both read from
 disk for the first time. `spikes/harness/run.sh recovery.py` tests the fixes.
@@ -135,6 +138,48 @@ history and work that blocks the desktop. Pakarppu should keep its separate proc
 
 **Fairness.** Copyous ran with its JSON storage, as it does here without the optional Gda package, and without its
 optional code highlighting. With Gda, storage results may differ. Its default history is 50 entries and its maximum 500.
+
+## 2b. Comparison with CopyQ
+
+Added on 26 December 2026: Pakarppu 0.2.2 (`61de608`) and CopyQ 13.0.0 from Ubuntu 26.04. Medians of 3 runs, three at a
+time, on the real graphics card. Do not compare these figures with section 2, which used an older build and software
+rendering. Memory is anonymous memory, for CopyQ the sum of its two or three processes.
+
+| | CopyQ, 200 | Pakarppu, 200 | CopyQ, 1,000 | Pakarppu, 1,000 |
+|---|---:|---:|---:|---:|
+| Memory before first opening | 23 MB | **10 MB** | 23 MB | **10 MB** |
+| Memory after 8 openings, hidden | 24 MB | 24 MB | 24 MB | 25 MB |
+| Memory after 100 more copies | 37 MB | **25 MB** | 38 MB | **26 MB** |
+| First opening | **68 ms** | 161 ms | **66 ms** | 185 ms |
+| Later openings | **54 ms** | 63 ms | **53 ms** | 63 ms |
+| CPU of the program for a later opening | **5 ms** | 34 ms | **4 ms** | 36 ms |
+| CPU of the program for a later search key | **5 ms** | 30 ms | **8 ms** | 37 ms |
+| Enter to pasted text | 114 ms | **34 ms** | 112 ms | **35 ms** |
+| CPU of the program for 100 copies | 2,672 ms | **86 ms** | 2,644 ms | **128 ms** |
+
+| | CopyQ | Pakarppu |
+|---|---:|---:|
+| 100 images: memory hidden after 8 openings | **24 MB** | 31 MB |
+| 100 images: first and later openings | **81** and **55 ms** | 166 and 62 ms |
+| Copy of a 10 MB text: CPU, highest memory | 579 ms, 265 MB | **31 ms, 38 MB** |
+| Copy of a 4K picture: CPU, highest memory | 7,014 ms, 243 MB | **102 ms, 76 MB** |
+| Memory after both large copies | 183 MB | **53 MB** |
+
+- **Pakarppu is much cheaper when something is copied**, above all something large, and pastes sooner.
+- **CopyQ opens faster and uses less CPU for opening and searching.** About 19 ms of each opening is the `copyq` command
+  that a GNOME shortcut has to start.
+- **Memory is a draw** once the window has been opened, except after many or large copies.
+
+**Fairness.** CopyQ ran through Xwayland. As a native Wayland program it recorded none of 5 copies made in another
+window, because GNOME gives programs in the background no access to the clipboard. Its default settings were kept, except
+for the history size, no question on exit, and hiding instead of minimizing its window, as there is no tray in the
+sandbox. GNOME's permission to paste was granted before measuring. Pakarppu used its extension, which needs none.
+Search differs: Pakarppu also finds words with letters left out. All 100 copies were recorded by both programs in every
+run. The memory of Xwayland is not included.
+
+**Newer CopyQ versions were not tested.** 13.0.0 is what Ubuntu 26.04 has. Since 14.0.0, CopyQ brings a GNOME Shell
+extension that watches the clipboard, so it may no longer need Xwayland, and these results may not apply. The current
+version is 17.0.0.
 
 ## 3. Memory and CPU findings
 

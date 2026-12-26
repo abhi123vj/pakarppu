@@ -62,7 +62,7 @@ impl NewEntry {
         })
     }
 
-    /// Decodes an image. Returns false when it cannot be shown.
+    /// Decodes an image. Returns false when it is damaged or unsupported.
     pub fn load_image(&mut self) -> bool {
         if self.summary.kind != EntryKind::Image || self.thumbnail.is_some() {
             return true;
@@ -113,9 +113,12 @@ impl Repository {
     /// Moves the entry with the same content to the top and returns its id, or
     /// `None` if there is none. A copy with formatting replaces the old one.
     pub fn refresh(&mut self, entry: &NewEntry) -> Result<Option<i64>, HistoryError> {
-        // An image whose files were lost has to be stored again.
+        // An image whose files were lost or cut short has to be stored again.
         let name = ImageStore::name(&entry.summary.hash);
-        if entry.summary.kind == EntryKind::Image && !self.images.is_complete(&name) {
+        let image = entry.capture.formats.iter().find(|f| is_image(&f.mime));
+        if entry.summary.kind == EntryKind::Image
+            && !image.is_some_and(|f| self.images.is_complete(&name, f.data.len()))
+        {
             return Ok(None);
         }
         let tx = self.conn.transaction()?;
@@ -746,7 +749,7 @@ mod tests {
         let image = entry.image.ok_or("no image")?;
         assert_eq!((image.width, image.height), (800, 600));
         assert_eq!(image.bytes, png.len() as u64);
-        assert!(image.thumbnail.is_file());
+        assert!(image.thumbnail.is_some_and(|t| t.is_file()));
         assert!(repo.formats(id)?.contains(&Format::new("image/png", png)));
         assert_eq!(files(&images)?, 2);
         for file in std::fs::read_dir(&images)? {
@@ -769,6 +772,41 @@ mod tests {
         assert!(repo.formats(id).is_err());
         assert_eq!(repo.add(picture(sample_png(9, 9)))?, Some(id));
         assert!(repo.formats(id).is_ok());
+        Ok(())
+    }
+
+    #[test]
+    fn an_image_cut_short_by_a_crash_is_repaired_by_copying_it_again() -> TestResult {
+        let dir = tempfile::tempdir()?;
+        let mut repo = Repository::open(&dir.path().join("history.db"))?;
+        let png = sample_png(300, 300);
+        let id = repo.add(picture(png.clone()))?.ok_or("not stored")?;
+        let hash = NewEntry::new(picture(png.clone())).ok_or("empty")?;
+        let file = dir
+            .path()
+            .join("images")
+            .join(ImageStore::name(&hash.summary.hash));
+        std::fs::write(&file, &png[..20])?;
+        assert_eq!(repo.add(picture(png.clone()))?, Some(id));
+        assert_eq!(std::fs::read(&file)?, png);
+        assert_eq!(files(&dir.path().join("images"))?, 2);
+        Ok(())
+    }
+
+    #[test]
+    fn an_image_too_large_to_decode_is_kept_without_a_thumbnail() -> TestResult {
+        let dir = tempfile::tempdir()?;
+        let mut repo = Repository::open(&dir.path().join("history.db"))?;
+        let mut png = std::io::Cursor::new(Vec::new());
+        image::GrayImage::new(13_000, 13_000).write_to(&mut png, image::ImageFormat::Png)?;
+        let png = png.into_inner();
+        let id = repo.add(picture(png.clone()))?.ok_or("not stored")?;
+        assert_eq!(repo.add(picture(png.clone()))?, Some(id));
+        let entry = repo.list("", Filter::All, 10)?.pop().ok_or("not listed")?;
+        let image = entry.image.ok_or("no image")?;
+        assert_eq!((image.width, image.height), (13_000, 13_000));
+        assert_eq!(image.thumbnail, None);
+        assert!(repo.formats(id)?.contains(&Format::new("image/png", png)));
         Ok(())
     }
 

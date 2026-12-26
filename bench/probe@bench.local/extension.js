@@ -1,5 +1,5 @@
 // Benchmark sandbox only. Runs scripts sent over the private session bus and
-// times painted frames, the same way for both programs.
+// times painted frames, the same way for all programs.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import System from 'system';
@@ -48,19 +48,33 @@ const lib = {
             await new Promise(r => { const id = dialog.connect('notify::opened', () => (dialog.disconnect(id), r())); });
         return {ms: await painted() - start};
     },
-    async openPakarppu() {
-        const start = now();
-        const first = new Promise(resolve => {
+    // Resolves when a new window of the program has shown its first frame.
+    firstFrame(wmClass) {
+        return new Promise(resolve => {
             const id = global.display.connect('window-created', (_d, window) => {
                 const actor = window.get_compositor_private();
                 const f = actor.connect('first-frame', () => {
                     actor.disconnect(f);
-                    if (window.get_wm_class() !== APP) return;
+                    if (window.get_wm_class() !== wmClass) return;
                     global.display.disconnect(id);
                     resolve();
                 });
             });
         });
+    },
+    // `copyq toggle` is what a GNOME shortcut for CopyQ runs, so its process counts.
+    async openCopyq(env) {
+        const start = now();
+        const first = lib.firstFrame('copyq');
+        const launcher = new Gio.SubprocessLauncher({flags: Gio.SubprocessFlags.STDOUT_SILENCE});
+        for (const [name, value] of Object.entries(env)) launcher.setenv(name, value, true);
+        launcher.spawnv(['copyq', 'toggle']);
+        await first;
+        return {ms: await painted() - start};
+    },
+    async openPakarppu() {
+        const start = now();
+        const first = lib.firstFrame(APP);
         // The same request that `pakarppu --toggle` sends, without starting a second process.
         Gio.DBus.session.call(APP, '/io/github/abhi123vj/Pakarppu', 'org.gtk.Application', 'CommandLine',
             new GLib.Variant('(oaaya{sv})', ['/bench', [new TextEncoder().encode('pakarppu\0'), new TextEncoder().encode('--toggle\0')],

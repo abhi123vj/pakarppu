@@ -8,6 +8,9 @@ use pakarppu::history::{Content, Entry, EntryKind, Query, link_host};
 
 use super::{item::Item, time};
 
+/// Shown for pictures that are too large to decode.
+const NO_THUMBNAIL: &str = "Too large for a preview";
+
 /// Half of the stored thumbnail size.
 const MAX_WIDTH: u32 = 220;
 const MAX_HEIGHT: u32 = 88;
@@ -145,7 +148,8 @@ impl Row {
         set_class(&self.preview, "code", is_code);
         set_class(&self.preview, "quiet", !(is_code || is_prose));
 
-        self.frame.set_visible(entry.image.is_some());
+        let thumbnail = entry.image.as_ref().and_then(|i| i.thumbnail.clone());
+        self.frame.set_visible(thumbnail.is_some());
         self.picture.set_paintable(None::<&gdk::Paintable>);
         if let Some(image) = &entry.image {
             let (width, height) = shown_size(image.width, image.height);
@@ -153,12 +157,11 @@ impl Row {
             self.frame.set_tightening_threshold(width);
             self.picture.set_size_request(width, height);
         }
-        self.thumbnail
-            .replace(entry.image.as_ref().map(|i| i.thumbnail.clone()));
+        let can_open = entry.kind == EntryKind::Text || thumbnail.is_some();
+        self.thumbnail.replace(thumbnail);
 
         self.show_time(item, glib::real_time() / 1000);
-        self.open
-            .set_visible(matches!(entry.kind, EntryKind::Text | EntryKind::Image));
+        self.open.set_visible(can_open);
         let (icon, tooltip) = if entry.kind == EntryKind::Image {
             ("image-x-generic-symbolic", "Enlarge (Space)")
         } else {
@@ -209,7 +212,11 @@ impl Shown {
     fn new(entry: &Entry, query: &Query) -> Self {
         let text = entry.preview.as_str();
         let (icon, title, preview) = match entry.content {
-            Content::Image => ("image-x-generic-symbolic", String::new(), String::new()),
+            Content::Image => {
+                let has_thumbnail = entry.image.as_ref().is_some_and(|i| i.thumbnail.is_some());
+                let preview = if has_thumbnail { "" } else { NO_THUMBNAIL };
+                ("image-x-generic-symbolic", String::new(), preview.into())
+            }
             Content::Link => (
                 "insert-link-symbolic",
                 link_host(text).unwrap_or_default().to_owned(),

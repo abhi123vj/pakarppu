@@ -28,6 +28,7 @@ use crate::{
     shortcut::{self, Conflict, DEFAULT_ACCELERATOR, Shortcut},
     tray::{self, TrayEvent, TrayHandle},
     ui::{Banner, Popup, Preferences},
+    update,
 };
 
 const PORTAL_NAME: &str = "org.freedesktop.portal.Desktop";
@@ -121,6 +122,16 @@ impl Integration {
             move |_, _| this.quit()
         ));
         app.add_action(&quit);
+        let restart = gio::SimpleAction::new("restart", None);
+        restart.connect_activate(clone!(
+            #[weak]
+            this,
+            move |_, _| {
+                update::request_restart();
+                this.quit();
+            }
+        ));
+        app.add_action(&restart);
 
         set_theme(this.settings.borrow().theme);
         this.popup.set_pastes(this.settings.borrow().auto_paste);
@@ -296,7 +307,14 @@ impl Integration {
     // --- Preferences --------------------------------------------------------
 
     fn open_preferences(self: &Rc<Self>) {
-        if let Some(open) = &*self.preferences.borrow() {
+        let open = self.preferences.borrow().clone();
+        if let Some(open) = open {
+            // GNOME does not raise a window that is already open, so it would
+            // stay behind the popup. A window that appears gets the focus.
+            let window = open.dialog.root().and_downcast::<gtk::Window>();
+            if let Some(window) = window.filter(|w| !w.is_active()) {
+                window.set_visible(false);
+            }
             open.dialog.present(None::<&gtk::Widget>);
             return;
         }
@@ -433,9 +451,22 @@ impl Integration {
                 button: Some(("Resume", "app.pause")),
             }));
         }
+        if update::is_installed() {
+            return self.popup.set_banner(Some(&Banner {
+                text: "Pakarppu was updated".into(),
+                button: Some(("Restart", "app.restart")),
+            }));
+        }
         if !self.engine.is_connected() {
             return self.popup.set_banner(Some(&Banner {
                 text: "Copies are not recorded: no connection to the clipboard".into(),
+                button: None,
+            }));
+        }
+        if hides_copies() {
+            return self.popup.set_banner(Some(&Banner {
+                text: "Most copies are not recorded: Pakarppu does not support this desktop yet"
+                    .into(),
                 button: None,
             }));
         }
@@ -711,4 +742,18 @@ fn names(conflicts: &[Conflict]) -> String {
         .map(|c| format!("“{}”", c.name))
         .collect::<Vec<_>>()
         .join(", ")
+}
+
+/// Whether the desktop shows copies from Wayland applications to X11 programs
+/// only while one of those has the focus. The clipboard connection works then,
+/// but misses most copies. KDE Plasma, Sway and Hyprland do this. They can be
+/// told by a protocol for clipboard managers, which GNOME does not have.
+fn hides_copies() -> bool {
+    const PROTOCOLS: [&str; 2] = [
+        "ext_data_control_manager_v1",
+        "zwlr_data_control_manager_v1",
+    ];
+    gtk::gdk::Display::default()
+        .and_downcast::<gdk_wayland::WaylandDisplay>()
+        .is_some_and(|display| PROTOCOLS.iter().any(|p| display.query_registry(p)))
 }

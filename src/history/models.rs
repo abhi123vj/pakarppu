@@ -51,8 +51,8 @@ pub struct Entry {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ImageInfo {
-    /// Small PNG version.
-    pub thumbnail: std::path::PathBuf,
+    /// Small PNG version. Images that are too large to decode have none.
+    pub thumbnail: Option<std::path::PathBuf>,
     pub width: u32,
     pub height: u32,
     /// Size of the original file.

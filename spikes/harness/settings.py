@@ -65,6 +65,15 @@ def tray():
   pick(201); gone(); check('tray quits the application',u.p.poll()==0,u.p.poll())
   u=start(); check('history is still there',names()==['from before'],names())
   sp.run(['gapplication','action','io.github.abhi123vj.Pakarppu','quit'],timeout=5); gone(); check('quits from the command line',u.p.poll()==0,u.p.poll())
+def again():
+  # choosing Preferences while they are open already, behind the popup
+  do('copy some text','some text'); toggled=lambda y,s:(click(825,y),ends(lambda:s in conf()))[1]
+  prefs(); check('preferences open',toggled(248,'tray = false'),conf())
+  for i,s in enumerate(('true','false','true')):
+    run('--toggle'); time.sleep(1); menu(4); time.sleep(.8); shot('again%d'%i); check('chosen again, they come to the front %d'%(i+1),toggled(248,'tray = '+s),conf())
+  move(640,500); scroll(30); shot('again-end'); check('and can be scrolled',toggled(345,'images = false'),conf())
+  run('--toggle'); time.sleep(1); menu(4); time.sleep(.8); check('their contents stay as they were',toggled(345,'images = true'),conf())
+  key(ESC); check('Escape closes them, and the popup is gone too',closed()); prefs(); check('they open again',toggled(248,'tray = false'),conf()); leave()
 def window():
   global u,h,pr,before
   do('copy some text','some text'); key(30); h=a('png 1600 700',.8)[0].split()[-1]; ends(lambda:names()[0]=='Image 1600 × 700'); do('png 24 24','Image 24 × 24')
@@ -99,7 +108,7 @@ def window():
   prefs(True); click(640,690); time.sleep(.6); shot('delete'); key(ESC); time.sleep(.5); check('cancelling keeps the history',len(rows())==11,len(rows()))
   click(640,690); time.sleep(.6); key(TAB); key(ENTER); check('delete all removes everything',ends(lambda:rows()==[]),rows()); leave()
   check('image files are gone',os.listdir(os.path.dirname(DB)+'/images')==[])
-{'tray':tray,'window':window}[sys.argv[3]]()
+{'tray':tray,'window':window,'again':again}[sys.argv[3]]()
 # zbus may report its closed connection when the tray icon goes away on quit.
 log=''.join(l for l in open(R+'/err.log') if 'file monitor' not in l and 'Failed to parse `NameLost` signal' not in l); check('no warnings or clipboard text in the log',not re.search('CRITICAL|WARN|panicked|visible|from before|ignored',log),log[-1500:])
 print('elapsed %.0fs'%(time.time()-T0)); fin('%d failed'%len(bad),1 if bad else 0)

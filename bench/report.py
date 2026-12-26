@@ -12,7 +12,7 @@ for d in sys.argv[1:]:
         for p in('shell','app'):
           if p in r:
             for q,x in r[p].items(): v[k+('mem %s | %s %s'%(r['at'],p,q),)].append(x)
-        for q in('hwm','threads'):
+        for q in('hwm','threads','processes'):
           if q in r: v[k+('mem %s | %s'%(r['at'],q),)].append(r[q])
       elif m in('alive','js-errors'): (m=='alive' and not r['ok']) and print('DIED',f)
       else:

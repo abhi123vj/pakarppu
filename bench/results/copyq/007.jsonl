@@ -1,0 +1,23 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+{"label": "copyq", "n": 5, "task": "big", "metric": "start", "ms": 294.4, "cpu": 349.6}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 23.7}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 23.0}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 23.7}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 23.4}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 22.7}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 22.8}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 23.9}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 24.3}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 23.3}
+{"label": "copyq", "n": 5, "task": "big", "metric": "command", "ms": 24.2}
+{"label": "copyq", "n": 5, "task": "big", "metric": "memory", "at": "before", "shell": {"rss": 260.8, "pss": 116.9, "uss": 105.1, "anon": 101.7}, "app": {"rss": 142.0, "pss": 41.3, "uss": 23.4, "anon": 22.8}, "hwm": 142.0, "threads": 20, "processes": 2}
+{"label": "copyq", "n": 5, "task": "big", "metric": "text", "shell_cpu": 230.5, "app_cpu": 630.5}
+{"label": "copyq", "n": 5, "task": "big", "metric": "peak", "what": "text", "shell_anon": 121.4, "app_anon": 264.8}
+{"label": "copyq", "n": 5, "task": "big", "metric": "memory", "at": "after text", "shell": {"rss": 275.0, "pss": 131.2, "uss": 119.3, "anon": 115.9}, "app": {"rss": 266.2, "pss": 165.2, "uss": 147.1, "anon": 146.4}, "hwm": 379.6, "threads": 20, "processes": 2}
+{"label": "copyq", "n": 5, "task": "big", "metric": "file", "shell_cpu": 120.1, "app_cpu": 7013.6}
+{"label": "copyq", "n": 5, "task": "big", "metric": "peak", "what": "file", "shell_anon": 120.5, "app_anon": 242.2}
+{"label": "copyq", "n": 5, "task": "big", "metric": "memory", "at": "after file", "shell": {"rss": 280.1, "pss": 135.8, "uss": 123.7, "anon": 120.4}, "app": {"rss": 303.0, "pss": 201.4, "uss": 183.2, "anon": 182.5}, "hwm": 379.6, "threads": 24, "processes": 2}
+{"label": "copyq", "n": 5, "task": "big", "metric": "recorded of 2", "copies": 2}
+{"label": "copyq", "n": 5, "task": "big", "metric": "alive", "ok": true}
+
+gnome-shell-calendar-server[143722]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

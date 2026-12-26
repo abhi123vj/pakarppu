@@ -1,6 +1,6 @@
 [package]
 name = "pakarppu"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2024"
 rust-version = "1.92"
 description = "Native clipboard history for Ubuntu"
@@ -12,6 +12,7 @@ adw = { package = "libadwaita", version = "0.9", features = ["v1_7"] }
 ashpd = { version = "0.14", default-features = false, features = ["async-io", "global_shortcuts", "remote_desktop", "screencast"] }
 async-channel = "2.5"
 futures-util = { version = "0.3", default-features = false }
+gdk-wayland = { package = "gdk4-wayland", version = "0.11" }
 gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }
 image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "tiff", "webp"] }
 ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }

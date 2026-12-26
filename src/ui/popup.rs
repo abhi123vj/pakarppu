@@ -1163,6 +1163,9 @@ impl Popup {
         let Some(entry) = self.entry(position).filter(|e| e.kind == EntryKind::Image) else {
             return;
         };
+        if entry.image.as_ref().is_none_or(|i| i.thumbnail.is_none()) {
+            return self.notify("This picture is too large to show, but can be pasted");
+        }
         let id = entry.id;
         let details = details(&entry, glib::real_time() / 1000).join(" · ");
         let show = preview::open(

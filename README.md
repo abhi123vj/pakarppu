@@ -10,7 +10,9 @@ libadwaita.
 
 ![The popup in the dark theme](docs/screenshots/dark.png)
 
-Developed and tested on Ubuntu 26.04 with GNOME 50 on Wayland. Other systems are untested.
+Developed and tested on Ubuntu 26.04 with GNOME 50 on Wayland. Pasting and placing the popup were also tested with
+GNOME 51. Other GNOME systems are untested. KDE Plasma, Sway and Hyprland are not supported yet: most copies would not
+be recorded there, and Pakarppu says so.
 
 ## Install
 
@@ -27,7 +29,7 @@ New versions then arrive with the other updates of the system. The package is al
 
     sudo apt install libgtk-4-dev libadwaita-1-dev dpkg-dev    # needed for building only
     scripts/build-deb.sh
-    sudo apt install ./target/deb/pakarppu_0.2.2_amd64.deb
+    sudo apt install ./target/deb/pakarppu_0.2.3_amd64.deb
 
 Rust 1.92 or newer is required to build.
 
@@ -68,7 +70,7 @@ An optional extension does what GNOME does not let an application do itself:
 - **Paste Automatically** works without the "Remote Desktop" permission.
 - Terminals get Ctrl+Shift+V by themselves. Other applications get the keys chosen under **Paste With**.
 
-It is part of the package but off at first, and is made for GNOME 50. After installing the package, log out and in
+It is part of the package but off at first, and is made for GNOME 50 and 51. After installing the package, log out and in
 again, then turn it on:
 
     gnome-extensions enable pakarppu@abhi123vj.github.io
@@ -81,9 +83,11 @@ folder is used instead of the packaged one until `scripts/install-extension.sh -
 
 ## Update
 
-Install the new version, then restart the application, because the old one keeps running:
-
     sudo apt update && sudo apt install pakarppu
+
+The old version keeps running until it is restarted. From 0.2.3 on, the popup says **Pakarppu was updated** after an
+update: press **Restart** there. When updating from an older version, log out and in again, or run:
+
     gapplication action io.github.abhi123vj.Pakarppu quit
     pakarppu --background
 
@@ -108,6 +112,11 @@ This keeps your history and settings. To delete them too, along with the autosta
 
     rm -r ~/.local/share/pakarppu ~/.config/pakarppu
     rm -f ~/.config/autostart/io.github.abhi123vj.Pakarppu.desktop
+
+## Large pictures
+
+- Pictures of up to 64 MB are kept. Pakarppu tells you when one was larger.
+- Pictures above about 40 megapixels are kept without a preview, because showing them would take too much memory.
 
 ## Graphics cards
 

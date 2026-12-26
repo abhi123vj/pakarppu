@@ -1,12 +1,13 @@
 #!/bin/bash
 # popup.py look|pick|delete|select|filters|image|edit|menu|small|long|reopen|longselect|damaged|quick|meanwhile|load tests one part of the popup.
 # Run at most three tests at once: each one draws a whole desktop in software.
-# Usage: run.sh portal.py shortcut|paste|keys, run.sh settings.py window|tray, or run.sh ui.py|engine.py|clipboard.py|shortcut.py|remote_paste.py
+# Usage: run.sh portal.py shortcut|paste|keys, run.sh settings.py window|tray|again, or run.sh ui.py|engine.py|clipboard.py|shortcut.py|remote_paste.py
 # Runs a test in a headless GNOME Shell with private runtime dir, home, session
 # bus and system bus, so the real desktop and clipboard are not touched.
 # DEB_ROOT=<unpacked package> tests the package instead of a build from target/debug.
 # OLD_APP=<ubuntu-clipboard program> is needed by rename.py, which tests moving from the old name.
 # companion.py place|paste|fallback turns on the GNOME Shell extension, from extension/ or DEB_ROOT, inside the sandbox.
+# update.py tests replacing the program while it runs.
 # recovery.py tests starting with damaged files; PANIC_APP=<see there>.
 # FREE_SUPER_V=1 releases GNOME's default Super+V binding inside the sandbox.
 S=$(dirname "$(dirname "$(readlink -f "$0")")"); R=$(mktemp -d); mkdir -m700 "$R/rt" "$R/home"

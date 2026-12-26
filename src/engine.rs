@@ -9,7 +9,7 @@ use std::{
 use tracing::{error, warn};
 
 use crate::{
-    clipboard::{Capture, ClipboardBackend, ClipboardError, Rules, TEXT, is_image},
+    clipboard::{Capture, ClipboardBackend, ClipboardError, Rules, TEXT, TooLarge, is_image},
     history,
     history::{Entry, Filter, HistoryError, NewEntry, Picture, Repository, Retention},
 };
@@ -33,6 +33,8 @@ pub enum Change {
     Stored,
     /// It is not in the history because of an error.
     Failed,
+    /// It was a picture above the size limit and is not in the history.
+    TooLarge,
 }
 
 /// Except for `set_rules` and `is_connected`, all methods touch the disk or
@@ -50,7 +52,7 @@ impl Engine {
     pub fn start(
         mut repository: Repository,
         backend: Box<dyn ClipboardBackend>,
-        captures: Receiver<Capture>,
+        captures: Receiver<Result<Capture, TooLarge>>,
         retention: Retention,
         on_change: impl Fn(Change) + Send + 'static,
     ) -> Result<Self, EngineError> {
@@ -65,6 +67,10 @@ impl Engine {
             .name("history".into())
             .spawn(move || {
                 for capture in captures {
+                    let Ok(capture) = capture else {
+                        on_change(Change::TooLarge);
+                        continue;
+                    };
                     // Image decoders get untrusted data. A panic in one must
                     // not end the recording of everything after it.
                     let stored =
@@ -273,10 +279,10 @@ mod tests {
             rich.clone(),
             vec![Format::new(TEXT, "3")],
         ] {
-            capture.send(Capture {
+            capture.send(Ok(Capture {
                 formats,
                 source_app: None,
-            })?;
+            }))?;
             changes.recv_timeout(Duration::from_secs(5))?;
         }
         let entries = engine.list("", Filter::All, 10)?;
@@ -299,6 +305,27 @@ mod tests {
             max_age: None,
         })?;
         assert_eq!(engine.list("", Filter::All, 10)?.len(), 1);
+        Ok(())
+    }
+
+    #[test]
+    fn a_picture_that_was_left_out_is_reported() -> Result<(), Box<dyn Error>> {
+        let dir = tempfile::tempdir()?;
+        let (capture, captures) = mpsc::channel();
+        let (changed, changes) = mpsc::channel();
+        let engine = Engine::start(
+            Repository::open(&dir.path().join("h.db"))?,
+            Box::new(FakeClipboard::default()),
+            captures,
+            Retention::default(),
+            move |change| {
+                let _ = changed.send(change);
+            },
+        )?;
+        capture.send(Err(TooLarge))?;
+        let change = changes.recv_timeout(Duration::from_secs(5))?;
+        assert_eq!(change, Change::TooLarge);
+        assert!(engine.list("", Filter::All, 10)?.is_empty());
         Ok(())
     }
 
@@ -341,10 +368,10 @@ mod tests {
             },
         )?;
         for text in [PANIC, "after"] {
-            capture.send(Capture {
+            capture.send(Ok(Capture {
                 formats: vec![Format::new(TEXT, text)],
                 source_app: None,
-            })?;
+            }))?;
         }
         let next = || changes.recv_timeout(Duration::from_secs(5));
         assert_eq!(next()?, Change::Failed);
